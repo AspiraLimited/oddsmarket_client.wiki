@@ -28,6 +28,16 @@ BookmakerEvent": _//object that contains information of the event_
 |nameRu|Event name in Russian taken from the bookmaker (if exists).|String||
 |swapTeams|Returns true if team names are swapped in a fixture event (mostly valid for some American sports).|Bool||
 |currentScore|Returns scores for Live events|String|"1:0 (6:2, 1:2) 0:0"|
+|startedAt|Event start time|String|2019-02-15T08:00:00Z|
+|sportId|ID of a sport in our system|Integer||
+|sportName|Name of a sport in our system|String|Baseball|
+|leagueName|Name of a league in our system|String|Champions league|
+|rawId|return raw (original) event Id from a bookmaker???|Long||
+|directLink|Shows the id of the event that can be used to form a URL that leads to an event|String||
+|updatedAt|Shows the timestamp when the last update was made|String|2019-02-15T08:00:00Z|
+
+
+
 
 
 "Odd": _//object that contains information regarding the outcome_
