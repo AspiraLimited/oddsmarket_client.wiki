@@ -19,10 +19,15 @@ BookmakerEvent": _//object that contains information of the event_
 "updatedAt"<br>
 ]
 
-|*Name*|*Description*|*Format*|
-|id|ID of the event in our system.|Long|
-|bookmakerId|ID of the bookmaker in our system.|Long|
-|active|Status of the event. True means that the event is running, and false means that the event is finished.|Bool|
+|*Name*|*Description*|*Format*|*Example*|
+|id|ID of the event in bookmaker's system.|Long||
+|bookmakerId|ID of the bookmaker in our system.|Long||
+|active|Status of the event. True means that the event is running, and false means that the event is finished.|Bool||
+|eventId|ID of the event in our system.|Long||
+|name|Event name taken from the bookmaker.|String||
+|nameRu|Event name in Russian taken from the bookmaker (if exists).|String||
+|swapTeams|Returns true if team names are swapped in a fixture event (mostly valid for some American sports).|Bool||
+|currentScore|Returns scores for Live events|String|"1:0 (6:2, 1:2) 0:0"|
 
 
 "Odd": _//object that contains information regarding the outcome_
