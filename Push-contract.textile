@@ -19,6 +19,12 @@ BookmakerEvent": _//object that contains information of the event_
 "updatedAt"<br>
 ]
 
+|*Name*|*Description*|*Format*|
+|id|ID of the event in our system.|Long|
+|bookmakerId|ID of the bookmaker in our system.|Long|
+|active|Status of the event. True means that the event is running, and false means that the event is finished.|Bool|
+
+
 "Odd": _//object that contains information regarding the outcome_
 <br>
 [   
