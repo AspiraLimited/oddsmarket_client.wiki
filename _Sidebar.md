@@ -1,1 +1,1 @@
-[Home](https://github.com/AspiraLimited/oddsmarket_client/wiki/Odds-Market-Documentation-Home-Page)
+[Home](https://github.com/AspiraLimited/oddsmarket_client/wiki)
