@@ -1,40 +1,46 @@
-BookmakerEvent": [
-"id", 
-"bookmakerId", 
-"active", 
-"eventId", 
-"name", 
-"nameRu", 
-"swapTeams", 
-"currentScore", 
-"startedAt", 
-"sportId", 
-"sportName", 
-"leagueName", 
-"rawId", 
-"directLink", 
-"updatedAt"
+BookmakerEvent": _//object that contains information of the event_
+<br>
+[
+<br>
+"id", <br>
+"bookmakerId", <br>
+"active", <br>
+"eventId", <br>
+"name", <br>
+"nameRu", <br>
+"swapTeams", <br>
+"currentScore", <br>
+"startedAt", <br>
+"sportId", <br>
+"sportName", <br>
+"leagueName", <br>
+"rawId", <br>
+"directLink", <br>
+"updatedAt"<br>
 ]
 
-"Odd":[
-"id", 
-"bookmakerEventId", 
-"periodId", 
-"periodIdentifier", 
-"periodName", 
-"betCombinationId", 
-"betCombination", 
-"marketAndBetTypeId", 
-"marketAndBetTypeTitle", 
-"marketAndBetTypeParameterValue", 
-"playerId1", 
-"playerName1", 
-"playerId2", 
-"playerName2", 
-"active", 
-"odd", 
-"oddLay", 
-"marketDepth", 
-"directLink", 
-"updatedAt"
+"Odd": _//object that contains information regarding the outcome_
+<br>
+[   
+<br>
+"id", <br>
+"bookmakerEventId", <br>
+"periodId", <br>
+"periodIdentifier", <br>
+"periodName", <br>
+"betCombinationId", <br>
+"betCombination", <br>
+"marketAndBetTypeId", <br>
+"marketAndBetTypeTitle", <br>
+"marketAndBetTypeParameterValue", <br>
+"playerId1", <br>
+"playerName1", <br>
+"playerId2", <br>
+"playerName2", <br>
+"active", <br>
+"odd", <br>
+"oddLay", <br>
+"marketDepth", <br>
+"directLink", <br>
+"updatedAt"<br>
 ]
