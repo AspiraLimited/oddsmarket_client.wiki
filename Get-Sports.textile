@@ -11,5 +11,3 @@
 |id|ID of a sport in our system|integer|1|
 
 3) Map all sports you are interested in.
-
-
