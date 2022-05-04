@@ -1,0 +1,22 @@
+УРЛ для подключения: wss://api-pr.oddsmarket.org/v3/odds_ws
+
+Пример первого сообщения с авторизацией:
+{"msg":"API_KEY","cmd":"AUTHORIZATION"}
+
+Пример второго сообщения с подпиской:
+{"msg":{"bookmakerIds":[1]},"cmd":"SUBSCRIBE"}
+
+### Браузерный тест для клиентов жалующихся на частые отключения 
+
+Чтобы исключить влияние реализации клиента, прошу Вас провести тестирование браузерным клиентом.
+Шаги:
+1. Зайти на https://www.piesocket.com/websocket-tester
+2. Location = wss://api-pr.oddsmarket.org/v3/odds_ws
+    press Connect
+3. Message = {"msg":"ваш API ключ","cmd":"AUTHORIZATION"}
+    press Send
+4. Message = {"msg":{"bookmakerIds":[1]},"cmd":"SUBSCRIBE"}
+    press Send
+5. Замеряем сколько прожило соединение до закрытия
+
+Время жизни соединения можно также увидеть на консоли разработчика Chrome в вкладке Network (нужно открыть консоль Developer tools перед тестом).
