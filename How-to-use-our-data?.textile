@@ -1,0 +1,21 @@
+The most common use case of using Odds Market data is to receive real-time odds updates to the events you are interested in.
+
+Below is the best way to start getting the data you need:
+
+1) First you should download the main library marketsAndBetTypes that you will be using to map the most common fields. You should send REST request to the following URL at the start of your application: https://api-mst.oddsmarket.org/v1/market_and_bet_types.
+
+In the response you will get the following list of properties:
+type marketsAndBetType = <br>
+{<br>
+"id":"1",<br>
+"title":"ML-ML1", <br>
+"marketId":"5", <br>
+"betTypeId":"1", <br>
+"swapId":"2"
+}
+
+|*Name*|*Description*|*Type*|*Example*|
+|id|ID of an outcome type in our system|integer|1|
+|title|Name of an outcome type in our system|string|ML-ML1|
+|marketId|ID of a market in our system|integer|5|
+|swapId|A reference to another marketsAndBetType object that should be found by marketsAndBetType.id property that should be used in case the teams are swapped in the event. Check swapTeams=true in the bookmakerEvent object in the websocket feed. Ignore this field if bookmakerEvent.swapTeams=false. Can also be NULL if "draw", for example.|integer|2|
