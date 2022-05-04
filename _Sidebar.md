@@ -4,6 +4,16 @@
 
 [Push contract](https://github.com/AspiraLimited/oddsmarket_client/wiki/Push-contract)
 
+Libraries:
+
+Get Markets
+
+Get Outcome types
+
+Get Sports
+
+Get Leagues
+
 Other:
 
 [How to check the connection using browser?](https://github.com/AspiraLimited/oddsmarket_client/wiki/How-to-check-the-connection-with-the-browser-client%3F)
