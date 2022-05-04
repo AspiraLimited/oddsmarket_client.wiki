@@ -8,7 +8,7 @@ Libraries:
 
 [Get Markets](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-markets)
 
-Get Outcome types
+[Get Outcome types](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-Outcome-Types)
 
 Get Sports
 
