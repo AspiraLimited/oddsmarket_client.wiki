@@ -6,4 +6,4 @@
 
 Other:
 
-How to check the connection with the browser client?
+[How to check the connection with the browser client?](https://github.com/AspiraLimited/oddsmarket_client/wiki/How-to-check-the-connection-with-the-browser-client%3F)
