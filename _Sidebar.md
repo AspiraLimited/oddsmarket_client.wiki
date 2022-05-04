@@ -10,7 +10,7 @@ Libraries:
 
 [Get Outcome types](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-Outcome-Types)
 
-Get Sports
+[Get Sports](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-Sports)
 
 Get Leagues
 
