@@ -1,0 +1,14 @@
+1) Send a request to the following endpoint: https://api-mst.oddsmarket.org/v1/markets.
+2) Get the following response object:
+         "id":1,
+         "shortTitle":"1X2",
+         "title":"1X2"
+
+|*Name*|*Description*|*Type*|*Example*|
+|id|ID of the market in our system|integer|1|
+|shortTitle|Short name of the market in our system|String|EH|
+|title|Full name of the market in our system|String|European Handicap|
+
+3) Map all markets you are interested in.
+
+
