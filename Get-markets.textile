@@ -1,4 +1,4 @@
-1) Send a request to the following endpoint: https://api-mst.oddsmarket.org/v1/markets.
+1) Send REST request to the following endpoint: https://api-mst.oddsmarket.org/v1/markets.
 2) Get the following response object:
 
 {
