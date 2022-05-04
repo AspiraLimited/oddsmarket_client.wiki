@@ -20,10 +20,10 @@ BookmakerEvent": _//object that contains information of the event_
 ]
 
 |*Name*|*Description*|*Format*|*Example*|
-|id|ID of the event in bookmaker's system.|Long||
+|id|Internal ID of the URL of the page on bookmaker's website|Long||
 |bookmakerId|ID of the bookmaker in our system.|Long||
 |active|Status of the event. True means that the event is running, and false means that the event is finished.|Bool||
-|eventId|ID of the event in our system.|Long||
+|eventId|Internal ID of the event in our system.|Long||
 |name|Event name taken from the bookmaker.|String||
 |nameRu|Event name in Russian taken from the bookmaker (if exists).|String||
 |swapTeams|Returns true if team names are swapped in a fixture event (mostly valid for some American sports).|Bool||
@@ -32,7 +32,7 @@ BookmakerEvent": _//object that contains information of the event_
 |sportId|ID of a sport in our system|Integer||
 |sportName|Name of a sport in our system|String|Baseball|
 |leagueName|Name of a league in our system|String|Champions league|
-|rawId|return raw (original) event Id from a bookmaker???|Long||
+|rawId|ID of the event in bookmaker's system|Long||
 |directLink|Shows the id of the event that can be used to form a URL that leads to an event|String||
 |updatedAt|Shows the timestamp when the last update was made|String|2019-02-15T08:00:00Z|
 
