@@ -6,7 +6,7 @@
 
 Libraries:
 
-Get Markets
+[Get Markets](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-markets)
 
 Get Outcome types
 
