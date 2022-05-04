@@ -65,3 +65,13 @@ BookmakerEvent": _//object that contains information of the event_
 "directLink", <br>
 "updatedAt"<br>
 ]
+
+|*Name*|*Description*|*Format*|*Example*|
+|id||||
+|||||
+|||||
+|||||
+|||||
+|||||
+|||||
+|||||
