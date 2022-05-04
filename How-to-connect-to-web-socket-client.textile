@@ -1,9 +1,9 @@
-УРЛ для подключения: wss://api-pr.oddsmarket.org/v3/odds_ws
+URL: wss://api-pr.oddsmarket.org/v3/odds_ws
 
-Пример первого сообщения с авторизацией:
+Example of the first authorization message:
 {"msg":"API_KEY","cmd":"AUTHORIZATION"}
 
-Пример второго сообщения с подпиской:
+Example of the second subscription message:
 {"msg":{"bookmakerIds":[1]},"cmd":"SUBSCRIBE"}
 
 ### Браузерный тест для клиентов жалующихся на частые отключения 
