@@ -43,5 +43,9 @@ Subscribe to the feed with the following message:
 
 <b>Step 3</b>
 
-Listen to bookmakerEvent object updates to get events related data updates.<br>
-Listen to Odd object updates to get outcomes-related data updates.
+Firt of all FIELDS command is sent into feed. This command contains data about fields structure of objects.
+Then server starts sending initial state of events. After initial state for event is sent out, next event updates are sent only in case if something changes.
+Next commands are used to fill initial events and outcomes state and to keep this state up-to-date later on:
+* "BookmakerEvents" - events-related data update<br>
+* "Odds" - outcomes-related data update
+* "REMOVED" - events removal list<br>
