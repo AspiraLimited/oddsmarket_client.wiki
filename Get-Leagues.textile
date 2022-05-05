@@ -1,0 +1,16 @@
+1) Send REST request to the following endpoint: https://api-mst.oddsmarket.org/v1/leagues
+
+2) Get the following response object:
+
+type league =
+
+{
+id: integer; <br>
+name: string
+}
+
+|*Name*|*Description*|*Type*|*Example*|
+|id|Internal ID of a league in our system|integer|5|
+|name|Internal name of a league in our system|string|Champions league|
+
+3) Map all leagues you are interested in.
