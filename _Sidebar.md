@@ -16,6 +16,8 @@ Libraries:
 
 [Get Leagues](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-Leagues)
 
+Get periods
+
 Other:
 
 [How to check the connection using a browser?](https://github.com/AspiraLimited/oddsmarket_client/wiki/How-to-check-the-connection-with-the-browser-client%3F)
