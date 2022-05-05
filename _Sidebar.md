@@ -14,7 +14,7 @@ Libraries:
 
 [Get Sports](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-Sports)
 
-Get Leagues
+[Get Leagues](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-Leagues)
 
 Other:
 
