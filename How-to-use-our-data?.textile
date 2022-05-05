@@ -21,6 +21,7 @@ type marketsAndBetType = <br>
 |id|ID of an outcome type in our system|integer|1|
 |title|Name of an outcome type in our system|string|ML-ML1|
 |marketId|ID of a market in our system|integer|5|
+|betTypeId|ID of a bet type in our system|integer|5|
 |swapId|A reference to another marketsAndBetType object that should be found by marketsAndBetType.id property that should be used in case the teams are swapped in the event. Check swapTeams=true in the bookmakerEvent object in the websocket feed. Ignore this field if bookmakerEvent.swapTeams=false. Can also be NULL if "draw", for example.|integer|2|
 
 *We recommend updating this library every hour to keep it up to date.
@@ -38,7 +39,7 @@ Authorize with the following message:
 Subscribe to the feed with the following message:
 {"msg":{"bookmakerIds":[1, 2, 3,...]},“cmd”:"SUBSCRIBE"}
 
-*We strongly recommend keeping one connection per bookmaker. This will minimize the risk of connection drops.
+*We strongly recommend keeping one connection per bookmaker. This will speed up receiving the initial state of bookmaker events and minimize the risk of losing the up-to-date market state of other bookmakers in case of losing a websocket connection.
 
 <b>Step 3</b>
 
