@@ -69,7 +69,7 @@ BookmakerEvent": _//object that contains information of the event_
 |*Name*|*Description*|*Format*|*Example*|
 |id|ID of the outcome in our system|||
 |bookmakerEventId|ID of the event in bookmaker's system|||
-|periodIdentifier|Identifies different group of period names. See detailed example under this table. To get a list of periods you have to load <b>periods</b> dictionary.|integer|2|
+|periodIdentifier|Identifies different groups of period names. See detailed example under this table.|integer|2|
 |periodName||||
 |betCombinationId||||
 |betCombination||||
