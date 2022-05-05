@@ -16,7 +16,7 @@ Libraries:
 
 [Get Leagues](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-Leagues)
 
-Get periods
+[Get period names](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-Period-Name)
 
 Other:
 
