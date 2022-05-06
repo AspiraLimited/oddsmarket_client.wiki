@@ -2,11 +2,11 @@
 2) Get the following response object:
 
 {
-         "changeSign":false,<br>
+         "changeSign":"false",<br>
          "name":"ML1",<br>
-         "reverseId":2,<br>
+         "reverseId":"2",<br>
          "description":"Home team wins (with overtime)",<br>
-         "id":1
+         "id":"1"
 }
 
 |*Name*|*Description*|*Type*|*Example*|
