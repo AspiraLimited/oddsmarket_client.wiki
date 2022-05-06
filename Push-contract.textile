@@ -80,12 +80,12 @@ BookmakerEvent": _//object that contains information of the event_
 |playerName1|Name of the first player/team in our system.|||
 |playerId2|Id of the second player/team in our system.|||
 |playerName2|Name of the second player/team in our system.|||
-|active||||
-|odd||||
-|oddLay||||
+|active|If true, identifies that this selection/outcome is closed.|||
+|odd|Odds value of this outcome. Decimal format.|||
+|oddLay|Lay odds value of this outcome. Valid only for betting exchanges.|||
 |marketDepth||||
-|directLink||||
-|updatedAt||||
+|directLink|Link to the selection/outcome at the sportsbook's/exchange's website.|||
+|updatedAt|Update date/time.|||
 
 *periodIdentifier examples:
 
