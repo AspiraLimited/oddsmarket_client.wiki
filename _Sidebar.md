@@ -2,8 +2,6 @@
 
 [How to use our data?](https://github.com/AspiraLimited/oddsmarket_client/wiki/How-to-use-our-data%3F)
 
-[How to connect to web socket client?](https://github.com/AspiraLimited/oddsmarket_client/wiki/How-to-connect-to-web-socket-client%3F)
-
 [Push contract (Odds and bookmakerEvent updates)](https://github.com/AspiraLimited/oddsmarket_client/wiki/Push-contract)
 
 [marketAndBetType dictionary](https://...)
