@@ -69,17 +69,17 @@ BookmakerEvent": _//object that contains information of the event_
 |*Name*|*Description*|*Format*|*Example*|
 |id|ID of the outcome in our system|||
 |bookmakerEventId|ID of the event in bookmaker's system|||
-|periodIdentifier|Identifies different groups of period names. See detailed example under this table.|integer|2|
-|periodName||||
+|periodIdentifier|Identifies different groups of period names. One can create own period names or do translations with use of this property. See detailed example under this table.|integer|2|
+|periodName|Returns the period name how it is defined in our system.|string|match|
 |betCombinationId||||
 |betCombination||||
 |marketAndBetTypeId||||
 |marketAndBetTypeTitle||||
 |marketAndBetTypeParameterValue||||
-|playerId1||||
-|playerName1||||
-|playerId2||||
-|playerName2||||
+|playerId1|Id of the first player/team in our system.|||
+|playerName1|Name of the first player/team in our system.|||
+|playerId2|Id of the second player/team in our system.|||
+|playerName2|Name of the second player/team in our system.|||
 |active||||
 |odd||||
 |oddLay||||
