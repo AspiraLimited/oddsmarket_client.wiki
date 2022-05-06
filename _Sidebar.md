@@ -4,7 +4,7 @@
 
 [How to connect to web socket client?](https://github.com/AspiraLimited/oddsmarket_client/wiki/How-to-connect-to-web-socket-client%3F)
 
-[Push contract](https://github.com/AspiraLimited/oddsmarket_client/wiki/Push-contract)
+[Push contract (Odds and bookmakerEvent updates)](https://github.com/AspiraLimited/oddsmarket_client/wiki/Push-contract)
 
 Libraries:
 
