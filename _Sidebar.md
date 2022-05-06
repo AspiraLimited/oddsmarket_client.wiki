@@ -6,6 +6,8 @@
 
 [Push contract (Odds and bookmakerEvent updates)](https://github.com/AspiraLimited/oddsmarket_client/wiki/Push-contract)
 
+[marketAndBetType dictionary](https://...)
+
 Libraries:
 
 [Get Markets](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-markets)
