@@ -2,7 +2,7 @@
 
 [How to use our data?](https://github.com/AspiraLimited/oddsmarket_client/wiki/How-to-use-our-data%3F)
 
-[Push contract (Odds and bookmakerEvent updates)](https://github.com/AspiraLimited/oddsmarket_client/wiki/Push-contract)
+[Push contract (Odds and bookmakerEvent updates)](https://github.com/AspiraLimited/oddsmarket_client/wiki/Push-contract-(Odds-and-bookmakerEvent-updates))
 
 [marketAndBetType dictionary](https://github.com/AspiraLimited/oddsmarket_client/wiki/marketAndBetType-dictionary)
 
