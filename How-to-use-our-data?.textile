@@ -34,7 +34,7 @@ Prematch events - wss://api-pr.oddsmarket.org/v3/odds_ws
 Live events - wss://api-lv.oddsmarket.org/v3/odds_ws
 
 Authorize with the following message:
-@{"msg":“API_KEY”,“cmd”:"AUTHORIZATION"}@
+@{"msg":“your API key”,“cmd”:"AUTHORIZATION"}@
 
 Subscribe to the feed with the following message:
 @{"msg":{"bookmakerIds":[1, 2, 3,...]},“cmd”:"SUBSCRIBE"}@
