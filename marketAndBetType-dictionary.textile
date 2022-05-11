@@ -9,7 +9,7 @@ type marketsAndBetType = <br>
 "swapId":"2"
 }
 
-|*Name*|*Description*|*Type*|*Example*|
+|*Name*|*Description*|"*Type*":https://mariadb.com/kb/en/data-types/|*Example*|
 |id|ID of an outcome type in our system|SMALLINT|1|
 |title|Name of an outcome type in our system|VARCHAR|ML-ML1|
 |marketId|ID of a market in our system|SMALLINT|5|
