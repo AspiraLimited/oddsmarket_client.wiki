@@ -7,7 +7,7 @@
 }
 
 |*Name*|*Description*|*Type*|*Example*|
-|name|Name of a sport|string|Baseball|
-|id|ID of a sport in our system|integer|1|
+|id|ID of a sport in our system|SMALLINT|1|
+|name|Name of a sport|VARCHAR|Baseball|
 
 3) Map all sports you are interested in.

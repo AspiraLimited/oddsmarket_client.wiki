@@ -8,9 +8,9 @@
 }
 
 |*Name*|*Description*|*Type*|*Example*|
-|id|ID of the market in our system|int16|1|
-|shortTitle|Short name of the market in our system|String|EH|
-|title|Full name of the market in our system|String|European Handicap|
+|id|ID of the market in our system|SMALLINT|1|
+|shortTitle|Short name of the market in our system|VARCHAR|EH|
+|title|Full name of the market in our system|VARCHAR|European Handicap|
 
 3) Map all markets you are interested in.
 
