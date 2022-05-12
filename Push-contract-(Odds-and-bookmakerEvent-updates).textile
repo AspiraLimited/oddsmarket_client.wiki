@@ -1,7 +1,7 @@
 
 BookmakerEvent is the object that contains information about the sports event on a site of a specific bookmaker.
 
-BookmakerEvent fields:
+"BookmakerEvent" fields:
 
 
 |*Name*|*Description*|*Format*|*Example*|
@@ -22,11 +22,10 @@ BookmakerEvent fields:
 |updatedAt|Shows the timestamp when the last update was made|LONG (milliseconds from epoch)|1652250598516|
 
 
+"Odd" is the object that contains information about an outcome (selection).
 
 
-
-"Odd": _//object that contains information regarding the outcome_
-
+"Odd" fields:
 
 |*Name*|*Description*|*Format*|*Example*|
 |id|ID of the outcome in our system|VARCHAR||
