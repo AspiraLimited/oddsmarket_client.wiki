@@ -2,8 +2,8 @@ Data types used in this wiki documentation are compatible to types used in Maria
 
 Business domain terms used in this documentation and for naming endpoints, commands, field names are listed below.
 
-*Odd* - selection
+**Odd** - selection
 
-*Bookmaker event* - sports event webpage on the website of the certain bookmaker
+**Bookmaker event** - sports event webpage on the website of the certain bookmaker
 
-*Event* - internal event
+**Event** - internal event
