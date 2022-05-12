@@ -1,5 +1,7 @@
 This is the main dictionary that should be used to map data from bookmakerEvent and Odd objects in WebSocket feed.
 
+REST endpoint: https://api-mst.oddsmarket.org/v1/market_and_bet_types
+
 type marketsAndBetType = <br>
 {<br>
 "id":"1",<br>
