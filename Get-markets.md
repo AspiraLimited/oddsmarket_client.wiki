@@ -8,10 +8,10 @@
     }
 
 | *Name*     | *Description*                          | [*Type*](https://mariadb.com/kb/en/data-types/) | *Example*         |
-|------------|----------------------------------------|-------------------------------------------------|-------------------|
-| id         | ID of the market in our system         | SMALLINT                                        | 1                 |
-| shortTitle | Short name of the market in our system | VARCHAR                                         | EH                |
-| title      | Full name of the market in our system  | VARCHAR                                         | European Handicap |
+|------------|----------|-------------------|---------|
+| id         | ID of the market in our system         | SMALLINT        | 1                 |
+| shortTitle | Short name of the market in our system | VARCHAR         | EH                |
+| title      | Full name of the market in our system  | VARCHAR         | European Handicap |
 
 3) Map all markets you are interested in.
 

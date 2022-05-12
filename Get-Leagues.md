@@ -10,8 +10,8 @@ League object example:
     }
 
 | *Name* | *Description*                           | [*Type*](https://mariadb.com/kb/en/data-types/) | *Example*        |
-|--------|-----------------------------------------|-------------------------------------------------|------------------|
-| id     | Internal ID of a league in our system   | INT                                             | 5                |
-| name   | Internal name of a league in our system | VARCHAR                                         | Champions league |
+|--------|-----------|-------------------|--------|
+| id     | Internal ID of a league in our system   | INT             | 5                |
+| name   | Internal name of a league in our system | VARCHAR         | Champions league |
 
 3) Map all leagues you are interested in.

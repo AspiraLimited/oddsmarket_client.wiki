@@ -8,8 +8,8 @@
 
 
 | Name | Description                 | [Type](https://mariadb.com/kb/en/data-types/) | Example  |
-|------|-----------------------------|-----------------------------------------------|----------|
-| id   | ID of a sport in our system | SMALLINT                                      | 1        |
-| name | Name of a sport             | VARCHAR                                       | Baseball |
+|------|---------|-----------------|----------|
+| id   | ID of a sport in our system | SMALLINT      | 1        |
+| name | Name of a sport             | VARCHAR       | Baseball |
 
 3) Map all sports you are interested in.

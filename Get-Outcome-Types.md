@@ -11,12 +11,12 @@
 </pre>
 
 | *Name*      | *Description*                       | [*Type*](https://mariadb.com/kb/en/data-types/) | *Example*         |
-|-------------|-------------------------------------|-------------------------------------------------|-------------------|
-| id          | ID of an outcome type in our system | SHORTINT                                        | European Handicap |
-| changeSign  | ???                                 | BOOLEAN                                         | false             |
-| name        | Short name of an outcome type       | VARCHAR                                         | ML1               |
-| reverseId   || SHORTINT                            | 2                                               |
-| description | Full name of an outcome type        | VARCHAR                                         | European Handicap |
+|---|-----------------|-------------------|---------|
+| id          | ID of an outcome type in our system | SHORTINT        | European Handicap |
+| changeSign  | ???        | BOOLEAN         | false             |
+| name        | Short name of an outcome type       | VARCHAR         | ML1               |
+| reverseId   || SHORTINT                            | 2               |
+| description | Full name of an outcome type        | VARCHAR         | European Handicap |
 
 3) Map all outcome types you are interested in.
 
