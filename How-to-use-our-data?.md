@@ -9,17 +9,18 @@ First, you should download the main library marketsAndBetTypes that you will be 
 In the response you will get the following list of properties:
 
 Example of MarketsAndBetType object:
-<pre>
-{
-    "id":"1",
-    "title":"ML-ML1",
-    "marketId":"5",
-    "betTypeId":"1",
-    "swapId":"2"
-}
-</pre>
 
-|*Name*|*Description*|"*Type*":https://mariadb.com/kb/en/data-types/|*Example*|
+    {
+        "id":"1",
+        "title":"ML-ML1",
+        "marketId":"5",
+        "betTypeId":"1",
+       "swapId":"2"
+    }
+
+
+|*Name*|*Description*|[*Type*](https://mariadb.com/kb/en/data-types/)|*Example*|
+|------|--------------|-------|------|
 |id|ID of an outcome type in our system|SMALLINT|1|
 |title|Name of an outcome type in our system|VARCHAR|ML-ML1|
 |marketId|ID of a market in our system. Dictionary is available on endpoint https://api-mst.oddsmarket.org/v1/markets|SMALLINT|5|
@@ -32,22 +33,23 @@ Example of MarketsAndBetType object:
 
 Subscribe to the WebSocket feed:
 
-Prematch events - @wss://api-pr.oddsmarket.org/v3/odds_ws@
-Live events - @wss://api-lv.oddsmarket.org/v3/odds_ws@
+Prematch events - `wss://api-pr.oddsmarket.org/v3/odds_ws`
+
+Live events - `wss://api-lv.oddsmarket.org/v3/odds_ws`
 
 Authorize with the following message:
-@{"msg":"your API key","cmd":"AUTHORIZATION"}@
+    {"msg":"your API key","cmd":"AUTHORIZATION"}
 
 Subscribe to the feed with the following message:
-@{"msg":{"bookmakerIds":[1, 2, 3,...]},"cmd":"SUBSCRIBE"}@
+    {"msg":{"bookmakerIds":[1, 2, 3,...]},"cmd":"SUBSCRIBE"}
 
 *We strongly recommend keeping one connection per bookmaker. This will speed up receiving the initial state of bookmaker events and minimize the risk of losing the up-to-date market state of other bookmakers in case of losing a websocket connection.
 
 <b>Step 3</b>
 
-First of all @FIELDS@ command is sent into feed. This command contains data about fields structure of objects.
+First of all `FIELDS` command is sent into feed. This command contains data about fields structure of objects.
 Then server starts sending initial state of events. After initial state for event is sent out, next event updates are sent only in case if something changes.
 Next commands are used to fill initial events and outcomes state and to keep this state up-to-date later on:
-* @BookmakerEvents@ - events-related data update<br>
-* @Odds@ - outcomes-related data update
-* @REMOVED@ - events removal list<br>
+* `BookmakerEvents` - events-related data update<br>
+* `Odds` - outcomes-related data update
+* `REMOVED` - events removal list<br>
