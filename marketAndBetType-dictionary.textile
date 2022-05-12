@@ -2,14 +2,16 @@ This is the main dictionary that should be used to map data from bookmakerEvent 
 
 REST API endpoint: https://api-mst.oddsmarket.org/v1/market_and_bet_types
 
-type marketsAndBetType = <br>
-{<br>
-"id":"1",<br>
-"title":"ML-ML1", <br>
-"marketId":"5", <br>
-"betTypeId":"1", <br>
-"swapId":"2"
+MarketsAndBetType object example:
+<pre>
+{
+    "id":"1",
+    "title":"ML-ML1",
+    "marketId":"5",
+    "betTypeId":"1",
+    "swapId":"2"
 }
+</pre>
 
 |*Name*|*Description*|"*Type*":https://mariadb.com/kb/en/data-types/|*Example*|
 |id|ID of an outcome type in our system|SMALLINT|1|

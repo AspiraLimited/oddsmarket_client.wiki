@@ -4,12 +4,12 @@ Live data: https://api-lv.oddsmarket.org/v1/leagues/1,2,3
 
 2) Get the following response object:
 
-type league =
-
+League object example:
+<pre>
 {
-id: integer; <br>
-name: string
+TBD
 }
+</pre>
 
 |*Name*|*Description*|"*Type*":https://mariadb.com/kb/en/data-types/|*Example*|
 |id|Internal ID of a league in our system|INT|5|

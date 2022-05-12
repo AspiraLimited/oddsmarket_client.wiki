@@ -1,10 +1,11 @@
 1) Send REST request to the following endpoint: https://api-mst.oddsmarket.org/v1/sports.
 2) Get the following response object:
-
+<pre>
 {
-         "name":"Baseball",<br>
+         "name":"Baseball",
          "id":"1"
 }
+<pre>
 
 |*Name*|*Description*|"*Type*":https://mariadb.com/kb/en/data-types/|*Example*|
 |id|ID of a sport in our system|SMALLINT|1|
