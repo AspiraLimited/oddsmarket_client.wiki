@@ -19,13 +19,13 @@ Example of MarketsAndBetType object:
     }
 
 
-|*Name*|*Description*|[*Type*](https://mariadb.com/kb/en/data-types/)|*Example*|
-|------|--------------|-------|------|
-|id|ID of an outcome type in our system|SMALLINT|1|
-|title|Name of an outcome type in our system|VARCHAR|ML-ML1|
-|marketId|ID of a market in our system. Dictionary is available on endpoint https://api-mst.oddsmarket.org/v1/markets|SMALLINT|5|
-|betTypeId|ID of a bet type in our system. Dictionary is available on endpoint https://api-mst.oddsmarket.org/v1/bet_types|SMALLINT|1|
-|swapId|A reference to another marketsAndBetType object that should be found by marketsAndBetType.id property that should be used in case the teams are swapped in the event. Check swapTeams=true in the bookmakerEvent object in the websocket feed. Ignore this field if bookmakerEvent.swapTeams=false. Can also be NULL if "draw", for example.|SMALLINT|2|
+| *Name*    | *Description*                                                                                                                                                                                                                                                                                                                                | [*Type*](https://mariadb.com/kb/en/data-types/) | *Example* |
+|-----------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------|-----------|
+| id        | ID of an outcome type in our system                                                                                                                                                                                                                                                                                                          | SMALLINT                                        | 1         |
+| title     | Name of an outcome type in our system                                                                                                                                                                                                                                                                                                        | VARCHAR                                         | ML-ML1    |
+| marketId  | ID of a market in our system. Dictionary is available on endpoint https://api-mst.oddsmarket.org/v1/markets                                                                                                                                                                                                                                  | SMALLINT                                        | 5         |
+| betTypeId | ID of a bet type in our system. Dictionary is available on endpoint https://api-mst.oddsmarket.org/v1/bet_types                                                                                                                                                                                                                              | SMALLINT                                        | 1         |
+| swapId    | A reference to another marketsAndBetType object that should be found by marketsAndBetType.id property that should be used in case the teams are swapped in the event. Check swapTeams=true in the bookmakerEvent object in the websocket feed. Ignore this field if bookmakerEvent.swapTeams=false. Can also be NULL if "draw", for example. | SMALLINT                                        | 2         |
 
 *We recommend updating this library every hour to keep it up to date.
 
@@ -38,9 +38,11 @@ Prematch events - `wss://api-pr.oddsmarket.org/v3/odds_ws`
 Live events - `wss://api-lv.oddsmarket.org/v3/odds_ws`
 
 Authorize with the following message:
+
     {"msg":"your API key","cmd":"AUTHORIZATION"}
 
 Subscribe to the feed with the following message:
+
     {"msg":{"bookmakerIds":[1, 2, 3,...]},"cmd":"SUBSCRIBE"}
 
 *We strongly recommend keeping one connection per bookmaker. This will speed up receiving the initial state of bookmaker events and minimize the risk of losing the up-to-date market state of other bookmakers in case of losing a websocket connection.
