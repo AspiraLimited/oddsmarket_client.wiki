@@ -19,7 +19,7 @@ Example of MarketsAndBetType object:
     }
 
 
-| *Name*    | *Description*        | [*Type*](https://mariadb.com/kb/en/data-types/) | *Example* |
+| Name    | Description        | [Type](https://mariadb.com/kb/en/data-types/) | Example |
 |-----------|---------|-------------------|-----------|
 | id        | ID of an outcome type in our system      | SMALLINT        | 1         |
 | title     | Name of an outcome type in our system    | VARCHAR         | ML-ML1    |

@@ -10,7 +10,7 @@
 }
 </pre>
 
-| *Name*      | *Description*                       | [*Type*](https://mariadb.com/kb/en/data-types/) | *Example*         |
+| Name      | Description                       | [Type](https://mariadb.com/kb/en/data-types/) | Example         |
 |---|-----------------|-------------------|---------|
 | id          | ID of an outcome type in our system | SHORTINT        | European Handicap |
 | changeSign  | ???        | BOOLEAN         | false             |

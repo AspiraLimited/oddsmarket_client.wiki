@@ -4,7 +4,7 @@ BookmakerEvent is the object that contains information about the sports event on
 "BookmakerEvent" fields:
 
 
-| *Name*       | *Description*      | [*Type*](https://mariadb.com/kb/en/data-types/) | *Example*            |
+| Name       | Description      | [Type](https://mariadb.com/kb/en/data-types/) | Example            |
 |----|-----------|-------------------|------------|
 | id           | Internal ID of the URL of the page on bookmaker's website              | BIGINT          ||
 | bookmakerId  | ID of the bookmaker in our system.                 | SMALLINT        ||
@@ -28,7 +28,7 @@ BookmakerEvent is the object that contains information about the sports event on
 
 "Odd" fields:
 
-| *Name*                         | *Description*             | [*Type*](https://mariadb.com/kb/en/data-types/) | *Example*     |
+| Name                         | Description             | [Type](https://mariadb.com/kb/en/data-types/) | Example     |
 |------------|-----------------|-------------------|-----|
 | id    | ID of the outcome in our system                           | VARCHAR         ||
 | bookmakerEventId               | ID of the event in bookmaker's system                     | BIGINT          ||

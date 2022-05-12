@@ -9,7 +9,7 @@ League object example:
         TBD
     }
 
-| *Name* | *Description*                           | [*Type*](https://mariadb.com/kb/en/data-types/) | *Example*        |
+| Name | Description                           | [Type](https://mariadb.com/kb/en/data-types/) | Example        |
 |--------|-----------|-------------------|--------|
 | id     | Internal ID of a league in our system   | INT             | 5                |
 | name   | Internal name of a league in our system | VARCHAR         | Champions league |
