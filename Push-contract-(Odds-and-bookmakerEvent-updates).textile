@@ -1,23 +1,8 @@
-BookmakerEvent": _//object that contains information of the event_
-<br>
-[
-<br>
-"id", <br>
-"bookmakerId", <br>
-"active", <br>
-"eventId", <br>
-"name", <br>
-"nameRu", <br>
-"swapTeams", <br>
-"currentScore", <br>
-"startedAt", <br>
-"sportId", <br>
-"sportName", <br>
-"leagueName", <br>
-"rawId", <br>
-"directLink", <br>
-"updatedAt"<br>
-]
+
+BookmakerEvent is the object that contains information about the sports event on a site of a specific bookmaker.
+
+BookmakerEvent fields:
+
 
 |*Name*|*Description*|*Format*|*Example*|
 |id|Internal ID of the URL of the page on bookmaker's website|BIGINT||
@@ -28,43 +13,20 @@ BookmakerEvent": _//object that contains information of the event_
 |nameRu|Event name in Russian taken from the bookmaker (if exists).|VARCHAR||
 |swapTeams|Returns true if team names are swapped in a fixture event (mostly valid for some American sports).|BOOLEAN||
 |currentScore|Returns scores for Live events|VARCHAR|"1:0 (6:2, 1:2) 0:0"|
-|startedAt|Event start time|VARCHAR|2019-02-15T08:00:00Z|
+|startedAt|Event start timestamp|LONG (milliseconds from epoch)|1652250600000|
 |sportId|ID of a sport in our system|SMALLINT||
 |sportName|Name of a sport in our system|VARCHAR|Baseball|
 |leagueName|Name of a league in our system|VARCHAR|Champions league|
 |rawId|ID of the event in bookmaker's system|VARCHAR||
 |directLink|Shows the id of the event that can be used to form a URL that leads to an event|VARCHAR||
-|updatedAt|Shows the timestamp when the last update was made|VARCHAR|2019-02-15T08:00:00Z|
+|updatedAt|Shows the timestamp when the last update was made|LONG (milliseconds from epoch)|1652250598516|
 
 
 
 
 
 "Odd": _//object that contains information regarding the outcome_
-<br>
-[   
-<br>
-"id", <br>
-"bookmakerEventId", <br>
-"periodId", <br>
-"periodIdentifier", <br>
-"periodName", <br>
-"betCombinationId", <br>
-"betCombination", <br>
-"marketAndBetTypeId", <br>
-"marketAndBetTypeTitle", <br>
-"marketAndBetTypeParameterValue", <br>
-"playerId1", <br>
-"playerName1", <br>
-"playerId2", <br>
-"playerName2", <br>
-"active", <br>
-"odd", <br>
-"oddLay", <br>
-"marketDepth", <br>
-"directLink", <br>
-"updatedAt"<br>
-]
+
 
 |*Name*|*Description*|*Format*|*Example*|
 |id|ID of the outcome in our system|VARCHAR||
@@ -85,7 +47,7 @@ BookmakerEvent": _//object that contains information of the event_
 |oddLay|Lay odds value of this outcome. Valid only for betting exchanges.|FLOAT||
 |marketDepth|Amount of best bid/ask position on exchange|FLOAT||
 |directLink|Link to the selection/outcome at the sportsbook's/exchange's website.|VARCHAR||
-|updatedAt|Update date/time.|VARCHAR||
+|updatedAt|Update date/time.|LONG (milliseconds from epoch)|1652250598516|
 
 *periodIdentifier examples:
 
