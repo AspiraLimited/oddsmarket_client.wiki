@@ -4,19 +4,19 @@
 
 [Push contract (Odds and bookmakerEvent updates)](https://github.com/AspiraLimited/oddsmarket_client/wiki/Push-contract-(Odds-and-bookmakerEvent-updates))
 
-[marketAndBetType dictionary](https://github.com/AspiraLimited/oddsmarket_client/wiki/marketAndBetType-dictionary)
+REST dictionaries:
 
-Libraries:
+[MarketAndBetTypes](https://github.com/AspiraLimited/oddsmarket_client/wiki/marketAndBetType-dictionary)
 
-[Get Markets](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-markets)
+[Markets](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-markets)
 
-[Get Outcome types](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-Outcome-Types)
+[Outcome types](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-Outcome-Types)
 
-[Get Sports](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-Sports)
+[Sports](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-Sports)
 
-[Get Leagues](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-Leagues)
+[Leagues](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-Leagues)
 
-[Get period names](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-Period-Name)
+[Periods](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-Period-Name)
 
 Other:
 
