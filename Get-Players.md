@@ -9,10 +9,10 @@ Example: 'https://api-mst.oddsmarket.org/v1/players/64,31'
 
 obj Player =
 {
-      "sportId": 31,
+      "sportId": "31",
       "name": "Dahlmeier, Laura",
-      "id": 4
-}`
+      "id": "4"
+}
 
 
 | Name | Description                 | [Type](https://mariadb.com/kb/en/data-types/) | Example  |
