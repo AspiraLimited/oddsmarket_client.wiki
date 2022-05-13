@@ -17,5 +17,7 @@ League object example:
 |--------|-----------|-------------------|--------|
 | id     | Internal ID of a league in our system   | INT             | 5                |
 | name   | Internal name of a league in our system | VARCHAR         | Champions league |
+| sportId   | Sport ID | SHORTINT         | 7 |
+| countryIso3Code   | Country code as per [ISO 3166-1](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3) | VARCHAR         | GBR |
 
 3) Map all leagues you are interested in.
