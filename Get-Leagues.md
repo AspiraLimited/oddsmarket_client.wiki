@@ -5,8 +5,12 @@ Live data: `https://api-lv.oddsmarket.org/v1/leagues/1,2,3`
 2) Get the following response object:
 
 League object example:
+
     {
-        TBD
+        "id": 1,
+        "name": "Premier League",
+        "sportId": 7,
+        "countryIso3Code": "GBR"
     }
 
 | Name | Description                           | [Type](https://mariadb.com/kb/en/data-types/) | Example        |
