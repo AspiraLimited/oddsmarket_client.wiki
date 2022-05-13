@@ -18,6 +18,8 @@ REST dictionaries:
 
 [Periods](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-Period-Name)
 
+[Players](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-Players)
+
 Other:
 
 [How to check the connection using a browser?](https://github.com/AspiraLimited/oddsmarket_client/wiki/How-to-check-the-connection-with-the-browser-client%3F)
