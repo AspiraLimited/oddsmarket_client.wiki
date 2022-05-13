@@ -22,7 +22,7 @@ REST dictionaries:
 
 Other:
 
-[How to check the connection using a browser?](https://github.com/AspiraLimited/oddsmarket_client/wiki/How-to-check-the-connection-with-the-browser-client%3F)
+[How to check the connection using a browser?](https://github.com/AspiraLimited/oddsmarket_client/wiki/How-to-check-the-connection-using-browser%3F)
 
 [How do I know that the market is closed?](https://github.com/AspiraLimited/oddsmarket_client/wiki/How-do-I-know-that-market-is-closed%3F)
 
