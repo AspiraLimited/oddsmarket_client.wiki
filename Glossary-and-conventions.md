@@ -1,4 +1,4 @@
-Data types used in this wiki documentation are compatible to types used in MariaDB. See detailed explanation in "MariaDB data types documentation":https://mariadb.com/kb/en/data-types/.
+Data types used in this wiki documentation are compatible to types used in MariaDB. See detailed explanation in "MariaDB data types documentation": https://mariadb.com/kb/en/data-types/.
 
 Business domain terms used in this documentation and for naming endpoints, commands, field names are listed below.
 
