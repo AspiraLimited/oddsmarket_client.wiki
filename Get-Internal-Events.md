@@ -1,10 +1,12 @@
 1) Send REST request to the following endpoint: 
-Prematch data: `https://api-pr.oddsmarket.org/v1/internal_events/1,2,3`
-Live data: `https://api-lv.oddsmarket.org/v1/internal_events/1,2,3`
+* Prematch data: `https://api-pr.oddsmarket.org/v1/internal_events/{eventIds}`
+* Live data: `https://api-lv.oddsmarket.org/v1/internal_events/{eventIds}`
+
+  where `{eventIds}` is a comma-separated list of IDs
 
 2) Get the following response object:
 
-League object example:
+Event object example:
 
     {
         "id": 41322029,
@@ -22,4 +24,3 @@ League object example:
 | leagueId | Internal [league ID](Get-Leagues) in our system | INT          | 4729                        |
 | startDatetime  | Planned date/time of match start                | LONG (milliseconds from epoch)                  | 1652553900000 |
 
-3) Map all leagues you are interested in.
