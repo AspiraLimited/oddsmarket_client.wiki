@@ -7,7 +7,7 @@
         "title":"1X2"
     }
 
-| Name     | Description                          | [Type](https://mariadb.com/kb/en/data-types/) | Example         |
+| Name     | Description  | [Type](https://mariadb.com/kb/en/data-types/) | Example         |
 |------------|----------|-------------------|---------|
 | id         | ID of the market in our system         | SMALLINT        | 1                 |
 | shortTitle | Short name of the market in our system | VARCHAR         | EH                |
