@@ -4,30 +4,9 @@ Below is the best way to start getting the data you need:
 
 <b>Step 1</b>
 
-First, you should download the main library marketsAndBetTypes that you will be using to map the most common fields. You should send REST request to the following URL at the start of your application: https://api-mst.oddsmarket.org/v1/market_and_bet_types.
+First, you should download the main dictionary MarketsAndBetTypes that you will be using to map the most common fields. You should send REST request to the following URL at the start of your application: https://api-mst.oddsmarket.org/v1/market_and_bet_types.
 
-In the response you will get the following list of properties:
-
-Example of MarketsAndBetType object:
-
-    {
-        "id":"1",
-        "title":"ML-ML1",
-        "marketId":"5",
-        "betTypeId":"1",
-       "swapId":"2"
-    }
-
-
-| Name    | Description        | [Type](https://mariadb.com/kb/en/data-types/) | Example |
-|-----------|---------|-------------------|-----------|
-| id        | ID of an outcome type in our system      | SMALLINT        | 1         |
-| title     | Name of an outcome type in our system    | VARCHAR         | ML-ML1    |
-| marketId  | ID of a market in our system. Dictionary is available on endpoint https://api-mst.oddsmarket.org/v1/markets                  | SMALLINT        | 5         |
-| betTypeId | ID of a bet type in our system. Dictionary is available on endpoint https://api-mst.oddsmarket.org/v1/bet_types              | SMALLINT        | 1         |
-| swapId    | A reference to another marketsAndBetType object that should be found by marketsAndBetType.id property that should be used in case the teams are swapped in the event. Check swapTeams=true in the bookmakerEvent object in the websocket feed. Ignore this field if bookmakerEvent.swapTeams=false. Can also be NULL if "draw", for example. | SMALLINT        | 2         |
-
-*We recommend updating this dictionary every hour to keep it up to date.
+See [MarketsAndBetTypes dictionary documentation](MarketAndBetType-dictionary) for response details.
 
 <b>Step 2</b>
 

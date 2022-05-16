@@ -8,7 +8,7 @@
 
 ### REST dictionaries
 
-[MarketAndBetTypes](https://github.com/AspiraLimited/oddsmarket_client/wiki/marketAndBetType-dictionary)
+[MarketAndBetTypes](https://github.com/AspiraLimited/oddsmarket_client/wiki/MarketAndBetType-dictionary)
 
 [Markets](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-markets)
 

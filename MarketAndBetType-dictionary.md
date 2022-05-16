@@ -1,4 +1,4 @@
-This is the main dictionary that should be used to map data from bookmakerEvent and Odd objects in WebSocket feed.
+This is the main dictionary that should be used to map data from BookmakerEvent and Odd objects in websocket feed.
 
 REST API endpoint: `https://api-mst.oddsmarket.org/v1/market_and_bet_types`
 
@@ -21,4 +21,4 @@ MarketsAndBetType object example:
 | betTypeId | ID of a bet type in our system           | SMALLINT          | 1           |
 | swapId   | A reference to another marketsAndBetType object that should be found by marketsAndBetType.id property that should be used in case the teams are swapped in the event. Check swapTeams=true in the bookmakerEvent object in the WebSocket feed. Ignore this field if bookmakerEvent.swapTeams=false. Can also be NULL if "draw", for example. | SMALLINT          | 2           |
 
-*We recommend updating this library every hour to keep it up to date.
+*We recommend updating this dictionary every hour to keep it up to date.
