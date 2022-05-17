@@ -4,7 +4,7 @@
 
 ### Integration examples
 
-[Java client](https://github.com/AspiraLimited/oddsmarket_client/wiki/How-to-use-our-data%3F)
+[Java client](https://github.com/AspiraLimited/oddsmarket_client/wiki/Java-client-integration-example)
 
 ## Documentation
 
