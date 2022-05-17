@@ -42,3 +42,39 @@ client.subscribe(subscribe);
 *Please read how to get a list of bookmakers from [here](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-bookmakers).*
 
 *Please read how to get a list of sports from [here](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-Sports).*
+
+### Message processing example
+
+```
+OddsmarketClient.Handler handler = new OddsmarketClient.Handler() {
+    @Override
+    public void info(String msg) {
+        // ...
+    }
+
+    @Override
+    public void bookmakerEvent(BookmakerEvent bookmakerEvent) {
+        // ...
+    }
+
+    @Override
+    public void odds(Map<String, Odd> map) {
+        // ...
+    }
+
+    @Override
+    public void removeBookmakerEvents(Collection<Long> collection) {
+        // ...
+    }
+};
+client.handler(handler);
+```
+
+| Method | Description |
+|----------|---------|
+| client.handler	       | method of centralized processing of messages |
+| info| Event-related data processing | 
+| bookmakerEvent| Event-related data processing |
+| odds| Odds-related processing | 
+| removeBookmakerEvents | Event removal data processing | 
+
