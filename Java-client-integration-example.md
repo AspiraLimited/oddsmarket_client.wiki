@@ -25,6 +25,9 @@
 ```
 client = OddsmarketClient.connect("wss://api-pr.oddsmarket.org/v3/odds_ws", "YOUR_API_KEY");
 ```
+*wss://api-pr.oddsmarket.org/v3/odds_ws for prematch events*
+
+*wss://api-lv.oddsmarket.org/v3/odds_ws for live events*
 
 ### Subscription example:
 
