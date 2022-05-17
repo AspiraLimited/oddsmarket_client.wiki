@@ -1,6 +1,7 @@
-Include java client example:
+### Include java client example:
 
-`<repositories>
+```
+<repositories>
   <repository>
     <id>oddsmarket_client-mvn-repo</id>
     <url>https://raw.github.com/AspiraLimited/oddsmarket_client/mvn-repo/</url>
@@ -16,16 +17,25 @@ Include java client example:
       <artifactId>client</artifactId>
       <version>0.8.3</version>
   </dependency>
-</dependencies>`
+</dependencies>
+```
 
-Establish connection example:
+### Establish connection example:
 
-`client = OddsmarketClient.connect("wss://api-pr.oddsmarket.org/v3/odds_ws", "YOUR_API_KEY");`
+```
+client = OddsmarketClient.connect("wss://api-pr.oddsmarket.org/v3/odds_ws", "YOUR_API_KEY");
+```
 
-Subscription example:
+### Subscription example:
 
-`OddsmarketClient.Subscribe subscribe = new OddsmarketClient.Subscribe()
-.bookmakerIds(2) //Please read how to get a list of bookmakers from [here](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-bookmakers).
-.sportIds(2); //Please read how to get a list of sports from [here](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-Sports).
+```
+OddsmarketClient.Subscribe subscribe = new OddsmarketClient.Subscribe()
+.bookmakerIds(2)
+.sportIds(2);
 
-client.subscribe(subscribe);`
+client.subscribe(subscribe);
+```
+
+*Please read how to get a list of bookmakers from [here](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-bookmakers).*
+
+*Please read how to get a list of sports from [here](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-Sports).*
