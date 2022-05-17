@@ -6,13 +6,13 @@ Format should be json (default) or xml (should be added to the request URL).
 Example: 'https://api-mst.oddsmarket.org/v1/players/64,31'
 
 2) In the response you will get the array of requested players:
-
+```
    {
       "sportId": "31",
       "name": "Dahlmeier, Laura",
       "id": "4"
    }
-
+```
 
 | Name | Description                 | [Type](https://mariadb.com/kb/en/data-types/) | Example  |
 |------|---------|-----------------|----------|
