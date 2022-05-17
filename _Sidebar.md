@@ -24,6 +24,8 @@
 
 [Players](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-Players)
 
+[Bookmakers](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-bookmakers)
+
 ## FAQ
 
 [How to check the connection using a browser?](https://github.com/AspiraLimited/oddsmarket_client/wiki/How-to-check-the-connection-using-browser%3F)
