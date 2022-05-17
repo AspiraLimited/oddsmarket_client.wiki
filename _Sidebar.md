@@ -2,6 +2,10 @@
 
 [Quick start: How to use our data?](https://github.com/AspiraLimited/oddsmarket_client/wiki/How-to-use-our-data%3F)
 
+### Integration examples
+
+[Java client](https://github.com/AspiraLimited/oddsmarket_client/wiki/How-to-use-our-data%3F)
+
 ## Documentation
 
 [Push contract (Odds and bookmakerEvent updates)](https://github.com/AspiraLimited/oddsmarket_client/wiki/Push-contract-(Odds-and-bookmakerEvent-updates))
