@@ -9,7 +9,7 @@ BookmakerEvent is the object that contains information about the sports event on
 | id           | Internal ID of the URL of the page on bookmaker's website              | BIGINT          ||
 | bookmakerId  | ID of the bookmaker in our system.                 | SMALLINT        ||
 | active       | Status of the event. True means that the event is running, and false means that the event is finished. | BOOLEAN         ||
-| eventId      | Internal ID of the event in our system             | BIGINT          ||
+| eventId      | [Internal ID of the event in our system](Get-Internal-Events)             | BIGINT          ||
 | name         | Event name taken from the bookmaker                | VARCHAR         ||
 | nameRu       | Event name in Russian taken from the bookmaker (if exists)             | VARCHAR         ||
 | swapTeams    | Returns true if team names are swapped in a fixture event (mostly valid for some American sports).     | BOOLEAN         ||
