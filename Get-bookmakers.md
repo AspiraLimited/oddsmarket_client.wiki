@@ -20,6 +20,6 @@ The /bookmakers endpoint allows you to return the list of bookmakers available i
 | id         | ID of the bookmaker in our system         | SMALLINT        | 1                 |
 | name | Name of the bookmaker in our system | STRING | BookmakerName |
 
-3) Sign up to the odds food of all bookmakers you are interested in.
+3) Sign up to the odds feed of all bookmakers you are interested in.
 
 
