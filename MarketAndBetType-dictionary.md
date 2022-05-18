@@ -2,7 +2,7 @@ This is the main dictionary that should be used to map data from BookmakerEvent 
 
 REST API endpoint: `https://api-mst.oddsmarket.org/v1/market_and_bet_types`
 
-The response is an array of MarketsAndBetType objects. See example below:
+The response is an array of MarketsAndBetType objects. See the example below:
 
 
 ```
