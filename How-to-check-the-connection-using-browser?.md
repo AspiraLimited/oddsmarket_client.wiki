@@ -3,7 +3,7 @@ This will allow excluding the potential negative influence of your client applic
 
 Steps:
 1. Open the following page in your browser window https://www.piesocket.com/websocket-tester
-2. Location = wss://api-pr.oddsmarket.org/v3/odds_ws
+2. Location = `wss://api-pr.oddsmarket.org/v3/odds_ws`
     press Connect
 3. Message = `{"msg":"your API key","cmd":"AUTHORIZATION"}`
     press Send
