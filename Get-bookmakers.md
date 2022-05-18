@@ -1,7 +1,7 @@
 The /bookmakers endpoint allows you to return the list of bookmakers available in the system.
 
 1) Send REST request to the following endpoint: `https://api-mst.oddsmarket.org/v1/bookmakers`.
-2) Get the following response object:
+2) Get the array of the following response objects:
 
 
 ```
