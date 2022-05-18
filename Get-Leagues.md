@@ -1,19 +1,21 @@
 1) Send REST request to the following endpoint: 
-* Prematch data: `https://api-pr.oddsmarket.org/v1/leagues/{eventIds}`
-* Live data: `https://api-lv.oddsmarket.org/v1/leagues/{eventIds}`
+* Prematch data: `https://api-pr.oddsmarket.org/v1/leagues/{leagueIds}`
+* Live data: `https://api-lv.oddsmarket.org/v1/leagues/{leagueIds}`
 
-  where `{eventIds}` is a comma-separated list of IDs
+  where `{leagueIds}` is a comma-separated list of league IDs
 
-2) Get the following response object:
+2) The response is an array of League objects. See example below: 
 
-League object example:
-
+```
+[
     {
         "id": 1,
         "name": "Premier League",
         "sportId": 7,
         "countryIso3Code": "GBR"
     }
+]
+```
 
 | Name | Description   | [Type](https://mariadb.com/kb/en/data-types/) | Example        |
 |--------|-----------|-------------------|--------|
