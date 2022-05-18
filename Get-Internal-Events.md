@@ -4,7 +4,7 @@
 
   where `{eventIds}` is a comma-separated list of IDs
 
-2) Get the following response object:
+2) Get the array of the following response objects:
 
 Event object example:
 
