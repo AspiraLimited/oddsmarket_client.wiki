@@ -24,6 +24,8 @@ Event object example:
 | leagueId | Internal [league ID](Get-Leagues) in our system | INT          | 4729                        |
 | startDatetime  | Planned date/time of match start                | LONG (milliseconds from epoch)                  | 1652553900000 |
 
-3. Example:
+3. Query example:
 
-`https://api-pr.oddsmarket.org/v1/internal_events/361424334,373768726,373761742'
+```
+https://api-pr.oddsmarket.org/v1/internal_events/361424334,373768726,373761742
+```
