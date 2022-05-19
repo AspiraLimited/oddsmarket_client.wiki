@@ -11,4 +11,4 @@ Steps:
     press Send
 5. Measure the connection uptime until it drops.
 
-The connection uptime can be also checked in the developer's console in Chrome in the Network tab (the Development tools console should be openned before the start).
+The connection uptime can be also checked in the developer's console in Chrome in the Network tab (the Development tools console should be opened before the start).
