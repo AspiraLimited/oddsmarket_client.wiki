@@ -1,4 +1,99 @@
+We use JSON and UTF-8 for serializing/deserializing messages in websocket.  
+Each message has the following structure: 
+```
+{
+    "cmd": "{Request or Response command}", 
+    "msg":  < 
+                message payload object (may be scalar, object or array) 
+            >
+}
+```
 
+
+
+# Types of messages 
+
+Websocket API supports several message types which we also may call "commands" in this documentation. 
+
+Typical websocket session workflow is explained on the diagram below:
+
+```mermaid
+sequenceDiagram
+    Client->>Server: AUTHORIZATION
+    activate Server
+    Server->>Client: AUTHORIZED
+    deactivate Server
+    Client->>+Server: SUBSCRIBE
+    activate Server
+    Server->>Client: SUBSCRIBED
+    Server->>Client: FIELDS
+    loop Until websocket is closed
+        Server-->>Client: BookmakerEvents/Odds/REMOVED
+    end
+    deactivate Server
+```
+
+## Request messages
+
+### `AUTHORIZATION` message
+
+Verifies validity of your subscription. If subscription is valid, `AUTORIZED` message is
+returned from server. Otherwise `ERROR` message is returned with explanation.
+
+Expected payload of `AUTHORIZATION` command is your API key string. 
+
+Example:
+```
+{"cmd": "AUTHORIZATION", "msg": "your API key"}
+```
+
+### `SUBSCRIBE` message
+
+Subscribes client on specified [bookmaker IDs](Get-bookmakers) and [sport IDs](Get-Sports). 
+Although command support multiple bookmakerIds, we recommend keeping one connection per bookmaker. 
+This will speed up receiving the initial state of bookmaker events and minimize the risk of 
+losing the up-to-date market state of other bookmakers in case of losing a websocket connection.
+
+Expected payload of `AUTHORIZATION` command is object of following structure:
+
+```
+{
+    "bookmakerIds": [<bookmakerIDs>], 
+    "sportIds": [<sportIDs>]
+}
+```
+If "sportIds" list is not specified or empty, you are subscribed on all sports. 
+
+Examples:
+
+```
+{"cmd": "SUBSCRIBE", "msg": {"bookmakerIds": [3, 4], "sportIds": [4,5,6]}}
+```
+
+```
+{"cmd": "SUBSCRIBE", "msg": {"bookmakerIds": [3]}}
+```
+
+## Response messages
+
+### `AUTHORIZED` message
+
+Returned as response of successful authorization.
+
+### `SUBSCRIBED` message 
+
+successful subscription message 
+
+### `FIELDS` message
+message on BookmakerEvent + Odd field consistency 
+
+message on addition/editing bookmaker events
+
+### `ERROR`	response message
+
+## Data messages
+
+### `BookmakerEvents` message
 BookmakerEvent is the object that contains information about the sports event on a site of a specific bookmaker.
 
 "BookmakerEvent" fields:
@@ -23,6 +118,7 @@ BookmakerEvent is the object that contains information about the sports event on
 | updatedAt    | Shows the timestamp when the last update was made  | LONG (milliseconds from epoch)                  | 1652250598516        |
 
 
+### `Odds` message
 "Odd" is the object that contains information about an outcome (selection).
 
 
@@ -59,3 +155,6 @@ Example identifier=0 for<br>
 Example identifier=2 for<br>
 - football: periodName = "2 time"<br>
 - hockey: periodName = "2 period"
+
+### `REMOVED` message
+message on deleting bookmaker events

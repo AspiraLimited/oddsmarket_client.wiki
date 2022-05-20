@@ -8,7 +8,7 @@
 
 ## Documentation
 
-[Push contract (Odds and bookmakerEvent updates)](https://github.com/AspiraLimited/oddsmarket_client/wiki/Push-contract-(Odds-and-bookmakerEvent-updates))
+[Push contract (Odds and bookmakerEvent updates)](https://github.com/AspiraLimited/oddsmarket_client/wiki/Push-contract-(Websocket-API-specification))
 
 ### REST dictionaries
 

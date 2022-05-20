@@ -4,7 +4,7 @@
 
   where `{eventIds}` is a comma-separated list of IDs
 
-EventId value should be taken from bookmakerEvent.eventId from the [websocket feed](https://github.com/AspiraLimited/oddsmarket_client/wiki/Push-contract-(Odds-and-bookmakerEvent-updates)).
+EventId value should be taken from bookmakerEvent.eventId from the [websocket feed](https://github.com/AspiraLimited/oddsmarket_client/wiki/Push-contract-(Websocket-API-specification)).
 
 2) Get the array of the following response objects:
 

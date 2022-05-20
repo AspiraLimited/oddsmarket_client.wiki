@@ -22,9 +22,8 @@ Authorize with the following message:
 
 Subscribe to the feed with the following message:
 
-    {"msg":{"bookmakerIds":[1, 2, 3,...]},"cmd":"SUBSCRIBE"}
+    {"msg":{"bookmakerIds":[1, 2,...]},"cmd":"SUBSCRIBE"}
 
-*We strongly recommend keeping one connection per bookmaker. This will speed up receiving the initial state of bookmaker events and minimize the risk of losing the up-to-date market state of other bookmakers in case of losing a websocket connection.
 
 <b>Step 3</b>
 
