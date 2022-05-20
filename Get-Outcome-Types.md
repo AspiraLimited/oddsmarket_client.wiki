@@ -15,7 +15,7 @@
 
 | Name      | Description                       | [Type](https://mariadb.com/kb/en/data-types/) | Example         |
 |---|-----------------|-------------------|---------|
-| id          | ID of an outcome type in our system | SHORTINT        | European Handicap |
+| id          | ID of an outcome type in our system | SHORTINT        | 1 |
 | changeSign  | When constructing a reverse outcome: change sign of the marketAndBetTypeParam value | BOOLEAN         | false             |
 | name        | Short name of an outcome type       | VARCHAR         | ML1               |
 | reverseId   | When constructing a reverse outcome: ID of a reverse betType | SHORTINT    | 2               |
