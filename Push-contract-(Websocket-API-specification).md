@@ -17,21 +17,37 @@ Websocket API supports several message types which we also may call "commands" i
 
 Typical websocket session workflow is explained on the diagram below:
 
-```mermaid
-sequenceDiagram
-    Client->>Server: AUTHORIZATION
-    activate Server
-    Server->>Client: AUTHORIZED
-    deactivate Server
-    Client->>+Server: SUBSCRIBE
-    activate Server
-    Server->>Client: SUBSCRIBED
-    Server->>Client: FIELDS
-    loop Until websocket is closed
-        Server-->>Client: BookmakerEvents/Odds/REMOVED
-    end
-    deactivate Server
-```
+[//]: # (```mermaid)
+
+[//]: # (sequenceDiagram)
+
+[//]: # (    Client->>Server: AUTHORIZATION)
+
+[//]: # (    activate Server)
+
+[//]: # (    Server->>Client: AUTHORIZED)
+
+[//]: # (    deactivate Server)
+
+[//]: # (    Client->>+Server: SUBSCRIBE)
+
+[//]: # (    activate Server)
+
+[//]: # (    Server->>Client: SUBSCRIBED)
+
+[//]: # (    Server->>Client: FIELDS)
+
+[//]: # (    loop Until websocket is closed)
+
+[//]: # (        Server-->>Client: BookmakerEvents/Odds/REMOVED)
+
+[//]: # (    end)
+
+[//]: # (    deactivate Server)
+
+[//]: # (```)
+
+[![](https://mermaid.ink/img/pako:eNqVkT9PwzAQxb-KdStF3TNUahojIgGRkoYBeTH2Faw4dvGfIFT1u2PkpnSgA57Od7_3nuw7gLASoQCPHxGNwErxN8dHZkg6G63QhNvVqkM3oSvIut_eN239st7WzVNmuAhq4gFJZnIz10mYHX6FtMqAxD9158CbObHry27T1iX9T9pZVF0B7mr6UHV5qK3dk94EpcknvnorBgxEeSK09Sgzc2Fy4VJaO4x8QEendPfLRkq_bOlj8zwHo5FX3gsLGNGNXMn0-YcfiEF4xxEZFKmUuONRBwbMHBMa9zJJqVTBOih2XHtcAI_Bdl9GQBFcxBk6LfBEHb8BzSOd_g)](https://mermaid.live/edit#pako:eNqVkT9PwzAQxb-KdStF3TNUahojIgGRkoYBeTH2Faw4dvGfIFT1u2PkpnSgA57Od7_3nuw7gLASoQCPHxGNwErxN8dHZkg6G63QhNvVqkM3oSvIut_eN239st7WzVNmuAhq4gFJZnIz10mYHX6FtMqAxD9158CbObHry27T1iX9T9pZVF0B7mr6UHV5qK3dk94EpcknvnorBgxEeSK09Sgzc2Fy4VJaO4x8QEendPfLRkq_bOlj8zwHo5FX3gsLGNGNXMn0-YcfiEF4xxEZFKmUuONRBwbMHBMa9zJJqVTBOih2XHtcAI_Bdl9GQBFcxBk6LfBEHb8BzSOd_g)
 
 ## Request messages
 
