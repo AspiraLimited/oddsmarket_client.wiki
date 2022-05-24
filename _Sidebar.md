@@ -14,7 +14,7 @@
 
 [MarketAndBetTypes](https://github.com/AspiraLimited/oddsmarket_client/wiki/MarketAndBetType-dictionary)
 
-[Markets](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-markets)
+[Markets](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-Markets)
 
 [Outcome types](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-Outcome-Types)
 

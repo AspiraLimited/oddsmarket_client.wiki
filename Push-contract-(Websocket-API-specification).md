@@ -1,5 +1,6 @@
 Oddsmarket websocket API uses JSON and UTF-8 for serializing/deserializing messages.  
-Each message has the following structure: 
+Each message has the following structure:
+
 ```
 {
     "cmd": "{message type}", 
@@ -8,7 +9,8 @@ Each message has the following structure:
             >
 }
 ```
-Websocket API supports several message types which are explained below in this document. 
+
+Websocket API supports several message types which are explained below in this document.
 
 Typical websocket session workflow is explained on the diagram below:
 
@@ -53,24 +55,25 @@ _Request messages_ are sent from client to server
 Verifies validity of your subscription. If subscription is valid, `AUTORIZED` message is
 returned from server. Otherwise `ERROR` message is returned with explanation.
 
-Expected payload of `AUTHORIZATION` command is your API key string. 
+Expected payload of `AUTHORIZATION` command is your API key string.
 
 Example:
+
 ```
 {"cmd": "AUTHORIZATION", "msg": "your API key"}
 ```
 
 ### `SUBSCRIBE` request message
 
-Subscribes client on specified [bookmaker IDs](Get-bookmakers) and [sport IDs](Get-Sports). 
-Although command support multiple bookmakerIds, we recommend keeping one connection per bookmaker. 
-This will speed up receiving the initial state of bookmaker events and minimize the risk of 
+Subscribes client on specified [bookmaker IDs](Get-bookmakers) and [sport IDs](Get-Sports).
+Although command support multiple bookmakerIds, we recommend keeping one connection per bookmaker.
+This will speed up receiving the initial state of bookmaker events and minimize the risk of
 losing the up-to-date market state of other bookmakers in case of losing a websocket connection.
 
-In response to `SUBSCRIBE` message server sends `SUBSCRIBED` message, then `FIELDS` message, 
-then starts sending sports data in _data messages_.  
+In response to `SUBSCRIBE` message server sends `SUBSCRIBED` message, then `FIELDS` message,
+then starts sending sports data in _data messages_.
 
-Server may respond with `ERROR` message if request contains invalid parameters. 
+Server may respond with `ERROR` message if request contains invalid parameters.
 
 Expected payload of `SUBSCRIBE` message is object of following structure:
 
@@ -80,7 +83,8 @@ Expected payload of `SUBSCRIBE` message is object of following structure:
     "sportIds": [<sportIDs>]
 }
 ```
-If "sportIds" list is not specified or empty, the subscription is requested on all sports. 
+
+If "sportIds" list is not specified or empty, the subscription is requested on all sports.
 
 Examples:
 
@@ -103,33 +107,37 @@ Returned as response of successful authorization. Account's e-mail address is re
 ```
 {"cmd": "AUTHORIZED", "msg": "your account's e-mail"}
 ```
+
 Example:
+
 ```
 {"cmd": "AUTHORIZED", "msg": "your.email@domain.com"}
 ```
 
-### `SUBSCRIBED` response message 
+### `SUBSCRIBED` response message
 
 Sent by the server as successful response on `SUBSCRIBE` message.
 The payload "msg" property repeats thr payload from `SUBSCRIBE` message.
 
 Example:
+
 ```
 {"cmd":"SUBSCRIBED", "msg":{"bookmakerIds":[1,2,3],"sportIds":[4,5,6]}}
 ```
 
 ### `FIELDS` response message
 
-Message contains information about fields in BookmakerEvent and Odd entities which are sent 
-in `BookmakerEvents` and `Odds` data 
-messages. To reduce traffic, data in these messages is sent as arrays without field 
-names, and `FIELDS` message is here to map position in array to field name. 
+Message contains information about fields in BookmakerEvent and Odd entities which are sent
+in `BookmakerEvents` and `Odds` data
+messages. To reduce traffic, data in these messages is sent as arrays without field
+names, and `FIELDS` message is here to map position in array to field name.
 
-If you don't use [Java client](Java-client-integration-example), in your implementation 
-you **MUST** tolerate changing the order of fields and adding new fields, because such 
+If you don't use [Java client](Java-client-integration-example), in your implementation
+you **MUST** tolerate changing the order of fields and adding new fields, because such
 non-breaking API changes may be performed without additional notice.
 
 Example:
+
 ```
 {
     "cmd":"FIELDS", 
@@ -139,7 +147,25 @@ Example:
     }
 ```
 
-### `ERROR`	response message
+### `ERROR`    response message
+
+Message may be sent as immediate response to `AUTHORIZATION` and `SUBSCRIBE` requests.
+As well, message may be sent after sending of data messages is started, for example if
+subscription has expired.
+
+The payload of message contains message explaining error.
+
+Example of failed auth response:
+
+```
+{"cmd": "ERROR", "msg": "User with api key 'submitted API key' not found"}
+```
+
+Example of failed subscribe response:
+
+```
+{"cmd": "ERROR", "msg": "Access not granted: Your subscription to the service you are trying to use is not active. Please buy access or prolong your subscription to use this service."}
+```
 
 ## Data messages
 
@@ -147,68 +173,86 @@ _Data messages_ contain sports data you have requested with `SUBSCRIBE` message.
 
 ### `BookmakerEvents` data message
 
-Message contains array of "BookmakerEvent" arrays. Mapping of array position to field name is sent in `FIELDS` message. 
+Message contains array of "BookmakerEvent" array-objects. Mapping of array position to field name is sent in `FIELDS`
+message.
 "BookmakerEvent" is the object that contains information about the sports event on a site of a specific bookmaker.
 
 "BookmakerEvent" object fields:
 
-| Name       | Description      | [Type](https://mariadb.com/kb/en/data-types/) | Example            |
-|----|-----------|-------------------|------------|
-| id           | Internal ID of the URL of the page on bookmaker's website              | BIGINT          ||
-| bookmakerId  | ID of the bookmaker in our system.                 | SMALLINT        ||
-| active       | Status of the event. True means that the event is running, and false means that the event is finished. | BOOLEAN         ||
-| eventId      | [Internal ID of the event in our system](Get-Internal-Events)             | BIGINT          ||
-| name         | Event name taken from the bookmaker                | VARCHAR         ||
-| nameRu       | Event name in Russian taken from the bookmaker (if exists)             | VARCHAR         ||
-| swapTeams    | Returns true if team names are swapped in a fixture event (mostly valid for some American sports).     | BOOLEAN         ||
-| currentScore | Returns scores for Live events                     | VARCHAR         | "1:0 (6:2, 1:2) 0:0" |
-| startedAt    | Event start timestamp     | LONG (milliseconds from epoch)                  | 1652250600000        |
-| sportId      | ID of a sport in our system| SMALLINT        ||
-| sportName    | Name of a sport in our system                      | VARCHAR         | Baseball             |
-| leagueName   | Name of a league in our system                     | VARCHAR         | Champions league     |
-| rawId        | ID of the event in bookmaker's system              | VARCHAR         ||
-| directLink   | Shows the id of the event that can be used to form a URL that leads to an event| VARCHAR         ||
-| updatedAt    | Shows the timestamp when the last update was made  | LONG (milliseconds from epoch)                  | 1652250598516        |
+| Name       | Description                                                                                                                                                                                          | [Type](https://mariadb.com/kb/en/data-types/) | Example            |
+|----|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------|------------|
+| id           | Internal ID of the URL of the page on bookmaker's website                                                                                                                                            | BIGINT          ||
+| bookmakerId  | ID of the bookmaker in our system.                                                                                                                                                                   | SMALLINT        ||
+| active       | Status of the event. True means that the event is running, and false means that the event is finished or not available on bookmaker's website.                                                       | BOOLEAN         ||
+| eventId      | [Internal ID of the event in our system](Get-Internal-Events)                                                                                                                                        | BIGINT          ||
+| name         | Event name taken from the bookmaker                                                                                                                                                                  | VARCHAR         ||
+| nameRu       | Event name in Russian taken from the bookmaker (if exists)                                                                                                                                           | VARCHAR         ||
+| swapTeams    | Returns true if [internal event](Get-Internal-Events) has teams swapped (home team in BookmakerEvemt is away team in Internal Event, and away team in BookmakerEvemt is home team in Internal Event) | BOOLEAN         ||
+| currentScore | Returns score for Live event                                                                                                                                                                         | VARCHAR         | "1:0 (6:2, 1:2) 0:0" |
+| startedAt    | Event start timestamp                                                                                                                                                                                | LONG (milliseconds from epoch)                  | 1652250600000        |
+| sportId      | ID of a sport in our system                                                                                                                                                                          | SMALLINT        ||
+| sportName    | Name of a sport in our system                                                                                                                                                                        | VARCHAR         | Baseball             |
+| leagueName   | Name of a league in our system                                                                                                                                                                       | VARCHAR         | Champions league     |
+| rawId        | ID of the event in bookmaker's system                                                                                                                                                                | VARCHAR         ||
+| directLink   | Shows the id of the event that can be used to contruct a URL that leads to an event                                                                                                                  | VARCHAR         ||
+| updatedAt    | Shows the timestamp when the last update was made                                                                                                                                                    | LONG (milliseconds from epoch)                  | 1652250598516        |
 
+Example:
+
+```
+{"cmd":"BookmakerEvents", "msg":[...]}
+```
 
 ### `Odds` data message
 
-Message contains array of "Odd" arrays. Mapping of array position to field name is sent in `FIELDS` message.
+Message contains array of "Odd" array-objects. Mapping of array position to field name is sent in `FIELDS` message.
 "Odd" is the object that contains information about an outcome (selection).
 
 "Odd" object fields:
 
-| Name | Description                                                                                                                                                                                 | [Type](https://mariadb.com/kb/en/data-types/) | Example     |
-|------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------|-----|
-| id    | ID of the outcome in our system                                                                                                                                                             | VARCHAR         ||
-| bookmakerEventId               | ID of the event in bookmaker's system                                                                                                                                                       | BIGINT          ||
-| periodIdentifier               | Identifies a period. One can use periodIdentifier and sportId to generate own period names or do period name translation. See detailed example under this table. | SMALLINT        | 2             |
-| periodName                     | Returns the period name how it is defined in our system.                                                                                                                                    | VARCHAR         | match         |
-| betCombinationId               | Being deprecated                                                                                                                                                                            |||
-| betCombination                 | Being deprecated                                                                                                                                                                            |||
-| marketAndBetTypeId             || SMALLINT                                                                                                                                                                                    ||
-| marketAndBetTypeTitle          || VARCHAR                                                                                                                                                                                     ||
-| marketAndBetTypeParameterValue || FLOAT                                                                                                                                                                                       ||
-| playerId1                      | Id of the first player/team in our system                                                                                                                                                   | INT             ||
-| playerName1                    | Name of the first player/team in our system                                                                                                                                                 | VARCHAR         ||
-| playerId2                      | Id of the second player/team in our system                                                                                                                                                  | INT             ||
-| playerName2                    | Name of the second player/team in our system                                                                                                                                                | VARCHAR         ||
-| active | If true, identifies that this selection/outcome is closed                                                                                                                                   | BOOLEAN         ||
-| odd    | Odds value of this outcome. Decimal format.                                                                                                                                                 | FLOAT           ||
-| oddLay | Lay odds value of this outcome. Valid only for betting exchanges                                                                                                                            | FLOAT           ||
-| marketDepth                    | Amount of best bid/ask position on exchange                                                                                                                                                 | FLOAT           ||
-| directLink                     | Link to the selection/outcome at the sportsbook's/exchange's website                                                                                                                        | VARCHAR         ||
-| updatedAt                      | Update date/time                                                                                                                                                                            | LONG (milliseconds from epoch)                  | 1652250598516 |
+| Name | Description                                                                                                                                  | [Type](https://mariadb.com/kb/en/data-types/) | Example     |
+|------------|----------------------------------------------------------------------------------------------------------------------------------------------|-------------------|-----|
+| id    | ID of the outcome in our system                                                                                                              | VARCHAR         ||
+| bookmakerEventId               | References BookmakerEvent object by it's "id" property                                                                                       | BIGINT          ||
+| periodIdentifier               | Identifies a period. One can [use periodIdentifier and sportId to generate own period names or do period name translation](Get-Period-Name). | SMALLINT        | 2             |
+| periodName                     | Returns the period name how it is defined in our system.                                                                                     | VARCHAR         | match         |
+| betCombinationId               | Being deprecated                                                                                                                             |||
+| betCombination                 | Being deprecated                                                                                                                             |||
+| marketAndBetTypeId             | [Outcome type](MarketAndBetType-dictionary) ID in out system                                                                                 | SMALLINT                                                                                                                                                         ||
+| marketAndBetTypeTitle          | [Outcome type](MarketAndBetType-dictionary) title                                                                                            | VARCHAR                                                                                                                                                          ||
+| marketAndBetTypeParameterValue | Parameter value for some outcome types (such as handicaps, totals, etc)                                                                      | FLOAT                                                                                                                                                            ||
+| playerId1                      | Id of the first player/team in our system                                                                                                    | INT             ||
+| playerName1                    | Name of the first player/team in our system                                                                                                  | VARCHAR         ||
+| playerId2                      | Id of the second player/team in our system                                                                                                   | INT             ||
+| playerName2                    | Name of the second player/team in our system                                                                                                 | VARCHAR         ||
+| active | If true, identifies that this selection/outcome is active. If Odd object arrives with active=false, such selection/outcome must be removed.  | BOOLEAN         ||
+| odd    | Odds (price) value of this outcome in decimal format                                                                                         | FLOAT           ||
+| oddLay | Lay odds (price) value of this outcome in decimal format. Valid only for betting exchanges.                                                  | FLOAT           ||
+| marketDepth                    | Amount of best bid/ask position on exchange                                                                                                  | FLOAT           ||
+| directLink                     | Data which can be used to construct link to the selection/outcome at the sportsbook's/exchange's website                                     | VARCHAR         ||
+| updatedAt                      | Update date/time                                                                                                                             | LONG (milliseconds from epoch)                  | 1652250598516 |
 
-*periodIdentifier examples:
+Example:
 
-Example identifier=0 for<br>
-- football: periodName = "match"<br>
-- hockey: periodName = "regular time"<br>
-
-Example identifier=2 for<br>
-- football: periodName = "2 time"<br>
-- hockey: periodName = "2 period"
+```
+{"cmd":"Odds", "msg":[...]}
+```
 
 ### `REMOVED` data message
-message on deleting bookmaker events
+
+Message is sent when bookmaker events must be removed. Payload of this message is JSON object with
+property "bookmakerEventIds" which defines array of IDs of "BookmakerEvent" objects.
+
+For removal of Odds check the `Odd.active` property. If "Odd" object arrives with field `active`=false, such
+selection/outcome must be removed.
+
+Example:
+
+```
+{
+    "cmd":"REMOVED", 
+    "mag": {
+        "bookmakerEventIds":[123456,234567]
+    }
+}
+```
