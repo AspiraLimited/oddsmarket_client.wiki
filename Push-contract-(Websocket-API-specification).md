@@ -10,7 +10,7 @@ Each message has the following structure:
 }
 ```
 
-Websocket API supports several message types which are explained below in this document.
+Supported message types are explained below in this document.
 
 Typical websocket session workflow is explained on the diagram below:
 
