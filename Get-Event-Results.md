@@ -76,9 +76,9 @@ Example:
 
 | Field name | 	[Type](https://mariadb.com/kb/en/data-types/) | 	Required |	Description |
 |------------|------------------------------------------------|-----------------|----------|
-|id | 	LONG                                          |	true |	Id |
+|id | 	SHORT                                         |	true |	Id |
 | name | VARCHAR                                        |	true	| sport name |
-| countries | 	Array of Countries                       |	true |	Countries container |
+| countries | 	Array of Countries                            |	true |	Countries container |
 
 ### Country type
 
