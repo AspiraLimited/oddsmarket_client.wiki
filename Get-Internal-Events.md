@@ -8,6 +8,12 @@ EventId value should be taken from bookmakerEvent.eventId from the [websocket fe
 
 2) Get an array of Event objects as a response.
 
+Query example:
+
+```
+https://api-pr.oddsmarket.org/v1/internal_events/41322029,373768726,373761742
+```
+
 Response example:
 ```
 [
@@ -17,9 +23,12 @@ Response example:
         "sportId": 2,
         "leagueId": 4729,
         "startDatetime": 1652553900000
-    }
+    },
+    ...
 ]
 ```
+
+## Event object fields specification
 
 | Name     | Description                                     | [Type](https://mariadb.com/kb/en/data-types/) | Example                    |
 |----------|-------------------------------------------------|---|------|
@@ -29,8 +38,3 @@ Response example:
 | leagueId | Internal [league ID](Get-Leagues) in our system | INT          | 4729                        |
 | startDatetime  | Planned date/time of match start                | LONG (milliseconds from epoch)                  | 1652553900000 |
 
-3. Query example:
-
-```
-https://api-pr.oddsmarket.org/v1/internal_events/361424334,373768726,373761742
-```
