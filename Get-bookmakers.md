@@ -5,13 +5,16 @@ The /bookmakers endpoint allows you to return the list of bookmakers available i
 
 
 ```
-[
-    {
-        "id":"1",
-        "name":"BookmakerName"
-    },
-    ...
-]
+{
+    "response":
+        [
+            {
+                "id":"1",
+                "name":"BookmakerName"
+            },
+            ...
+        ]
+}
 ```
 
 

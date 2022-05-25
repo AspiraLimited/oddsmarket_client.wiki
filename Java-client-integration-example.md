@@ -85,9 +85,9 @@ client.subscribe(subscribe);
 ```
 
 *Please read how to get a list of bookmakers
-from [here](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-bookmakers).*
+from [here](Get-bookmakers).*
 
-*Please read how to get a list of sports from [here](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-Sports)
+*Please read how to get a list of sports from [here](Get-Sports)
 .*
 
 

@@ -1,16 +1,19 @@
 1) Send REST request to the following endpoint: https://api-mst.oddsmarket.org/v1/bet_types.
 2) The response is an array of BetType objects. See the example below:
 ```
-[
-    {
-         "changeSign":"false",
-         "name":"ML1",
-         "reverseId":"2",
-         "description":"Home team wins (with overtime)",
-         "id":"1"
-    },
-    ...
-]
+{
+    "response":
+        [
+            {
+                 "changeSign":"false",
+                 "name":"ML1",
+                 "reverseId":"2",
+                 "description":"Home team wins (with overtime)",
+                 "id":"1"
+            },
+            ...
+        ]
+}
 ```
 
 | Name      | Description                       | [Type](https://mariadb.com/kb/en/data-types/) | Example         |

@@ -3,14 +3,17 @@
 
 
 ```
-[
-    {
-        "id":"1",
-        "shortTitle":"1X2",
-        "title":"1X2"
-    },
-    ...
-]
+{
+    "response":
+        [
+            {
+                "id":"1",
+                "shortTitle":"1X2",
+                "title":"1X2"
+            },
+            ...
+        ]
+}
 ```
 
 

@@ -1,7 +1,6 @@
-1) Send REST request to the following endpoint: `GET https://api-mst.oddsmarket.org/v1/players/{playerIds}?format={format}`.
+1) Send REST request to the following endpoint: `GET https://api-mst.oddsmarket.org/v1/players/{playerIds}`.
 
 Players' IDs should be taken from **Odd** object from websocket feed.
-Format should be json (default) or xml (should be added to the request URL).
 
 Example: 'https://api-mst.oddsmarket.org/v1/players/64,31'
 

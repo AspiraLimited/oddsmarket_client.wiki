@@ -1,40 +1,42 @@
 [Home](https://github.com/AspiraLimited/oddsmarket_client/wiki)
 
-[Quick start: How to use our data?](https://github.com/AspiraLimited/oddsmarket_client/wiki/How-to-use-our-data%3F)
+[Quick start: How to use our data?](How-to-use-our-data%3F)
 
 ### Integration examples
 
-[Java client](https://github.com/AspiraLimited/oddsmarket_client/wiki/Java-client-integration-example)
+[Java client](Java-client-integration-example)
 
 ## Documentation
 
-[Push contract (Odds and bookmakerEvent updates)](https://github.com/AspiraLimited/oddsmarket_client/wiki/Push-contract-(Websocket-API-specification))
+[Push contract (Odds and BookmakerEvents updates)](Push-contract-(Websocket-API-specification))
+
+[Event Results REST API](Get-Event-Results)
 
 ### REST dictionaries
 
-[MarketAndBetTypes](https://github.com/AspiraLimited/oddsmarket_client/wiki/MarketAndBetType-dictionary)
+[MarketAndBetTypes](MarketAndBetType-dictionary)
 
-[Markets](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-Markets)
+[Markets](Get-Markets)
 
-[Outcome types](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-Outcome-Types)
+[Outcome types](Get-Outcome-Types)
 
-[Sports](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-Sports)
+[Sports](Get-Sports)
 
 [Internal events](Get-Internal-Events)
 
-[Leagues](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-Leagues)
+[Leagues](Get-Leagues)
 
-[Periods](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-Period-Name)
+[Periods](Get-Period-Name)
 
-[Players](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-Players)
+[Players](Get-Players)
 
-[Bookmakers](https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-bookmakers)
+[Bookmakers](Get-bookmakers)
 
 ## FAQ
 
-[How to check the connection using a browser?](https://github.com/AspiraLimited/oddsmarket_client/wiki/How-to-check-the-connection-using-browser%3F)
+[How to check the connection using a browser?](How-to-check-the-connection-using-browser%3F)
 
-[How do I know that the market is closed?](https://github.com/AspiraLimited/oddsmarket_client/wiki/How-do-I-know-that-market-is-closed%3F)
+[How do I know that the market is closed?](How-do-I-know-that-market-is-closed%3F)
 
 ## Other
 
