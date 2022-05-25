@@ -13,6 +13,7 @@ https://api-mst.oddsmarket.org/v1/eventResults?sportIds=1&leagueId=2&startedFrom
 https://api-mst.oddsmarket.org/v1/eventResults?sportIds=21&apiKey=your_API_key_here
 ```
 
+Check the [request parameters specification](Get-Event-Results#request-parameters-specification) below in this document.
 
 2) In the response you will get a hierarchy of objects which contain arrays of requested events.
 
@@ -59,6 +60,8 @@ Example:
   "errors": {}
 }
 ```
+Check the [response objects structure specification](Get-Event-Results#response-objects-structure-specification) below in this document.
+
 ## Request parameters specification
 
 | Parameter | 	 [Type](https://mariadb.com/kb/en/data-types/) |	Required | 	Description                                                                                                                                                                                                      |
