@@ -6,10 +6,11 @@
 
 EventId value should be taken from bookmakerEvent.eventId from the [websocket feed](Push-contract-(Websocket-API-specification)).
 
-2) Get the array of the following response objects:
+2) Get an array of Event objects as a response.
 
-Event object example:
-
+Response example:
+```
+[
     {
         "id": 41322029,
         "name": "UCAM Murcia - CAI Zaragoza",
@@ -17,6 +18,8 @@ Event object example:
         "leagueId": 4729,
         "startDatetime": 1652553900000
     }
+]
+```
 
 | Name     | Description                                     | [Type](https://mariadb.com/kb/en/data-types/) | Example                    |
 |----------|-------------------------------------------------|---|------|
