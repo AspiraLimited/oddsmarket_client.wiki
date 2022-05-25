@@ -142,7 +142,7 @@ Example:
 {
     "cmd":"FIELDS", 
     "msg": {
-        "BookmakerEvent": ["id", "bookmakerId", "active", "eventId", "name", "nameRu", "swapTeams", "currentScore", "startedAt", "sportId", "sportName", "leagueName", "rawId", "directLink", "updatedAt"],
+        "BookmakerEvent": ["id", "bookmakerId", "active", "eventId", "name", "nameRu", "swapTeams", "currentScore", "startedAt", "sportId", "sportName", "leagueName", "leagueId", "rawId", "directLink", "updatedAt"],
         "Odd":["id", "bookmakerEventId", "periodId", "periodIdentifier", "periodName", "betCombinationId", "betCombination", "marketAndBetTypeId", "marketAndBetTypeTitle", "marketAndBetTypeParameterValue", "playerId1", "playerName1", "playerId2", "playerName2", "active", "odd", "oddLay", "marketDepth", "directLink", "updatedAt"]
     }
 ```
@@ -193,6 +193,7 @@ message.
 | sportId      | ID of a sport in our system                                                                                                                                                                          | SMALLINT        ||
 | sportName    | Name of a sport in our system                                                                                                                                                                        | VARCHAR         | Baseball             |
 | leagueName   | Name of a league in our system                                                                                                                                                                       | VARCHAR         | Champions league     |
+| leagueId | Internal ID of a league in our system | SMALLINT | 7 |
 | rawId        | ID of the event in bookmaker's system                                                                                                                                                                | VARCHAR         ||
 | directLink   | Shows the id of the event that can be used to contruct a URL that leads to an event                                                                                                                  | VARCHAR         ||
 | updatedAt    | Shows the timestamp when the last update was made                                                                                                                                                    | LONG (milliseconds from epoch)                  | 1652250598516        |
