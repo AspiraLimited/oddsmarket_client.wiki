@@ -227,7 +227,7 @@ Message contains array of "Odd" array-objects. Mapping of array position to fiel
 | playerName2                    | Name of the second player/team in our system                                                                                                 | VARCHAR         ||
 | active | If true, identifies that this selection/outcome is active. If Odd object arrives with active=false, such selection/outcome must be removed.  | BOOLEAN         ||
 | odd    | Odds (price) value of this outcome in decimal format                                                                                         | FLOAT           ||
-| oddLay | Lay odds (price) value of this outcome in decimal format. Valid only for betting exchanges.                                                  | FLOAT           ||
+| oddLay | Lay odds (price) value of this outcome in decimal format. Valid only for betting exchanges. See more information below the table.            | FLOAT           ||
 | marketDepth                    | Amount of best bid/ask position on exchange                                                                                                  | FLOAT           ||
 | directLink                     | Data which can be used to construct link to the selection/outcome at the sportsbook's/exchange's website                                     | VARCHAR         ||
 | updatedAt                      | Update date/time                                                                                                                             | LONG (milliseconds from epoch)                  | 1652250598516 |
@@ -237,6 +237,41 @@ Example:
 ```
 {"cmd":"Odds", "msg":[...]}
 ```
+
+#### `oddsLay` field details  
+
+Betting exchanges have [back price and lay price]((https://betting.betfair.com/how-to-use-betfair-exchange/beginner-guides/placing-a-lay-bet-010819-51.html)) on each outcome.
+So, each outcome on exchange produces 2 outcomes in our system. 
+
+To distinguish back and lay outcomes, the criterion of `oddsLay` field value positivity is used. In other words, if `oddsLay > 0` then this outcome is for lay price.   
+
+To have all prices delivered to our customers in uniform format, for the backer's side, we
+put _reverse price_ into `odds` field on reverse outcome. To have price without precision loss, 
+original lay price goes unaltered into `oddsLay` field on reverse outcome.   
+The _reverse price_ is calculated using following formula: 
+
+```
+{back price} = 1 / (1 - 1 / {lay price})
+```
+
+**Example:**
+
+Let's assume following 2 outcomes are being traded on betting exchange:
+
+| Outcome | Back price | Lay price |
+| --- |------------|-----------|
+| Team 1 wins | 1.49       | 1.51      |
+| Team 2 wins | 3.00       | 3.08      |
+
+These 2 exchange outcomes produce 4 outcomes in our system:
+
+| #   | Outcome           | `odds` field value           | `oddsLay` field value |
+|-----|-------------------|------------------------------|----------------------|
+| 1   | Team 1 wins       | 1.49                         | 0                    | 
+| 2   | Team 1 wins (lay) | 1.48<br>_(1 / (1 - 1 / 3.08))_ | 3.08                 |
+| 3   | Team 2 wins       | 3.00                         | 0                    |
+| 4   | Team 2 wins (lay) | 2.96<br>_(1 / (1 - 1 / 1.51))_ | 1.51                 |
+
 
 ### `REMOVED` data message
 
