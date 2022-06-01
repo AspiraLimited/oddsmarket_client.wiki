@@ -210,27 +210,27 @@ Message contains array of "Odd" array-objects. Mapping of array position to fiel
 
 "Odd" object fields:
 
-| Name | Description                                                                                                                                  | [Type](https://mariadb.com/kb/en/data-types/) | Example     |
-|------------|----------------------------------------------------------------------------------------------------------------------------------------------|-------------------|-----|
-| id    | ID of the outcome in our system                                                                                                              | VARCHAR         ||
-| bookmakerEventId               | References BookmakerEvent object by it's "id" property                                                                                       | BIGINT          ||
-| periodIdentifier               | Identifies a period. One can [use periodIdentifier and sportId to generate own period names or do period name translation](Get-Period-Name). | SMALLINT        | 2             |
-| periodName                     | Returns the period name how it is defined in our system.                                                                                     | VARCHAR         | match         |
-| betCombinationId               | Being deprecated                                                                                                                             |||
-| betCombination                 | Being deprecated                                                                                                                             |||
-| marketAndBetTypeId             | [Outcome type](MarketAndBetType-dictionary) ID in out system                                                                                 | SMALLINT                                                                                                                                                         ||
-| marketAndBetTypeTitle          | [Outcome type](MarketAndBetType-dictionary) title                                                                                            | VARCHAR                                                                                                                                                          ||
-| marketAndBetTypeParameterValue | Parameter value for some outcome types (such as handicaps, totals, etc)                                                                      | FLOAT                                                                                                                                                            ||
-| playerId1                      | Id of the first player/team in our system                                                                                                    | INT             ||
-| playerName1                    | Name of the first player/team in our system                                                                                                  | VARCHAR         ||
-| playerId2                      | Id of the second player/team in our system                                                                                                   | INT             ||
-| playerName2                    | Name of the second player/team in our system                                                                                                 | VARCHAR         ||
-| active | If true, identifies that this selection/outcome is active. If Odd object arrives with active=false, such selection/outcome must be removed.  | BOOLEAN         ||
-| odd    | Odds (price) value of this outcome in decimal format                                                                                         | FLOAT           ||
-| oddLay | Lay odds (price) value of this outcome in decimal format. Valid only for betting exchanges. See more information below the table.            | FLOAT           ||
-| marketDepth                    | Amount of best bid/ask position on exchange                                                                                                  | FLOAT           ||
-| directLink                     | Data which can be used to construct link to the selection/outcome at the sportsbook's/exchange's website                                     | VARCHAR         ||
-| updatedAt                      | Update date/time                                                                                                                             | LONG (milliseconds from epoch)                  | 1652250598516 |
+| Name | Description                                                                                                                                       | [Type](https://mariadb.com/kb/en/data-types/) | Example     |
+|------------|---------------------------------------------------------------------------------------------------------------------------------------------------|-------------------|-----|
+| id    | ID of the outcome in our system                                                                                                                   | VARCHAR         ||
+| bookmakerEventId               | References BookmakerEvent object by it's "id" property                                                                                            | BIGINT          ||
+| periodIdentifier               | Identifies a period. One can [use periodIdentifier and sportId to generate own period names or do period name translation](Get-Period-Name).      | SMALLINT        | 2             |
+| periodName                     | Returns the period name how it is defined in our system.                                                                                          | VARCHAR         | match         |
+| betCombinationId               | Being deprecated                                                                                                                                  |||
+| betCombination                 | Being deprecated                                                                                                                                  |||
+| marketAndBetTypeId             | [Outcome type](MarketAndBetType-dictionary) ID in out system                                                                                      | SMALLINT                                                                                                                                                         ||
+| marketAndBetTypeTitle          | [Outcome type](MarketAndBetType-dictionary) title                                                                                                 | VARCHAR                                                                                                                                                          ||
+| marketAndBetTypeParameterValue | Parameter value for some outcome types (such as handicaps, totals, etc)                                                                           | FLOAT                                                                                                                                                            ||
+| playerId1                      | Id of the first player/team in our system                                                                                                         | INT             ||
+| playerName1                    | Name of the first player/team in our system                                                                                                       | VARCHAR         ||
+| playerId2                      | Id of the second player/team in our system                                                                                                        | INT             ||
+| playerName2                    | Name of the second player/team in our system                                                                                                      | VARCHAR         ||
+| active | If true, identifies that this selection/outcome is active. If Odd object arrives with active=false, such selection/outcome must be removed.       | BOOLEAN         ||
+| odd    | Odds (price) value of this outcome in decimal format                                                                                              | FLOAT           ||
+| oddLay | Lay odds (price) value of the reverse outcome in decimal format. Valid only for betting exchanges. See more detailed explanation below the table. | FLOAT           ||
+| marketDepth                    | Amount of best bid/ask position on exchange                                                                                                       | FLOAT           ||
+| directLink                     | Data which can be used to construct link to the selection/outcome at the sportsbook's/exchange's website                                          | VARCHAR         ||
+| updatedAt                      | Update date/time                                                                                                                                  | LONG (milliseconds from epoch)                  | 1652250598516 |
 
 Example:
 
