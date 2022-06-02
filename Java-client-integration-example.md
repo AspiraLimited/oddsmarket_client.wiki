@@ -15,6 +15,10 @@ Example of basic Oddsmarket client Java application is published [here](https://
   <repository>
     <id>oddsmarket_client</id>
     <url>https://maven.pkg.github.com/AspiraLimited/oddsmarket_client</url>
+    <snapshots>
+      <enabled>true</enabled>
+      <updatePolicy>always</updatePolicy>
+    </snapshots>
   </repository>
 </repositories>
 ```
@@ -27,7 +31,15 @@ repositories {
         url "https://maven.pkg.github.com/AspiraLimited/oddsmarket_client"
     }
 }
+
+configurations.all {
+    // check for updates every build
+    resolutionStrategy.cacheChangingModulesFor 60, 'seconds'
+}
 ```
+
+When using Gradle, please mark dependencies with "-SNAPSHOT" version suffix as `changing: true` in your dependencies list.
+
 
 ## 2. Add oddsmarket library to your dependencies
 
