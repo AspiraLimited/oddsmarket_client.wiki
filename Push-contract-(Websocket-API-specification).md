@@ -65,7 +65,7 @@ Example:
 
 ### `SUBSCRIBE` request message
 
-Subscribes client on specified [bookmaker IDs](Get-bookmakers) and [sport IDs](Get-Sports).
+Subscribes client on specified [bookmaker IDs](Get-Bookmakers) and [sport IDs](Get-Sports).
 Although command support multiple bookmakerIds, we recommend keeping one connection per bookmaker.
 This will speed up receiving the initial state of bookmaker events and minimize the risk of
 losing the up-to-date market state of other bookmakers in case of losing a websocket connection.

@@ -103,7 +103,7 @@ client.subscribe(subscribe);
 ```
 
 *Please read how to get a list of bookmakers
-from [here](Get-bookmakers).*
+from [here](Get-Bookmakers).*
 
 *Please read how to get a list of sports from [here](Get-Sports)
 .*

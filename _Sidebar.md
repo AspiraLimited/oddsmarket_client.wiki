@@ -30,7 +30,7 @@
 
 [Players](Get-Players)
 
-[Bookmakers](Get-bookmakers)
+[Bookmakers](Get-Bookmakers)
 
 ## FAQ
 
