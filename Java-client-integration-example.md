@@ -14,7 +14,7 @@ Example of basic Oddsmarket client Java application is published [here](https://
   ...
   <repository>
     <id>oddsmarket_client</id>
-    <url>https://maven.pkg.github.com/AspiraLimited/oddsmarket_client</url>
+    <url>https://public:&#103;hp_U8EDZgjmRsd2BIWznz3UQLcSDW14gV4LGDRF@maven.pkg.github.com/AspiraLimited/oddsmarket_client</url>
     <snapshots>
       <enabled>true</enabled>
       <updatePolicy>always</updatePolicy>
@@ -27,8 +27,11 @@ Example of basic Oddsmarket client Java application is published [here](https://
 ```
 repositories {
     ...
-    maven {
-        url "https://maven.pkg.github.com/AspiraLimited/oddsmarket_client"
+    maven("https://maven.pkg.github.com/AspiraLimited/oddsmarket_client") {
+        credentials {
+            username = "public"
+            password = "\u0067hp_U8EDZgjmRsd2BIWznz3UQLcSDW14gV4LGDRF"
+        }
     }
 }
 
