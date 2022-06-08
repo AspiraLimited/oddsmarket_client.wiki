@@ -102,10 +102,29 @@ OddsmarketClient.Subscribe subscribe = new OddsmarketClient.Subscribe()
 client.subscribe(subscribe);
 ```
 
-*Please read how to get a list of bookmakers
-from [here](Get-Bookmakers).*
+## 6. Use dictionaries client if needed
 
-*Please read how to get a list of sports from [here](Get-Sports)
-.*
+Usage example:
+```
+        OddsmarketRestHttpClient oddsmarketRestHttpClient = new OddsmarketRestHttpClient(
+            "https://api-mst.oddsmarket.org",
+            "https://api-lv.oddsmarket.org",
+            "https://api-pr.oddsmarket.org",
+            5000L
+        );
+
+        List<MarketAndBetTypeDto> marketAndBetTypeDtos = oddsmarketRestHttpClient.getMarketAndBetTypes().get();
+
+        List<BetTypeDto> betTypeDtos = oddsmarketRestHttpClient.getBetTypes().get();
+
+        List<SportDto> sportDtos = oddsmarketRestHttpClient.getSports().get();
+
+        List<BookmakerDto> bookmakerDtos = oddsmarketRestHttpClient.getBookmakers().get();
+
+```
+
+*Please read how to get a list of bookmakers from [here](Get-Bookmakers).*
+
+*Please read how to get a list of sports from [here](Get-Sports).*
 
 
