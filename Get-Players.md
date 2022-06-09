@@ -4,15 +4,17 @@ Players' IDs should be taken from **Odd** object from websocket feed.
 
 Example: 'https://api-mst.oddsmarket.org/v1/players/64,31'
 
-2) In the response you will get the array of requested players:
+2) In the response you will get an array of requested players:
 ```
-[
-   {
-      "sportId": "31",
-      "name": "Dahlmeier, Laura",
-      "id": "4"
-   }
-]
+{
+   "response": [
+      {
+         "sportId": "31",
+         "name": "Dahlmeier, Laura",
+         "id": "4"
+      }
+   ]
+}
 ```
 
 | Name | Description                 | [Type](https://mariadb.com/kb/en/data-types/) | Example  |
