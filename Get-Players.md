@@ -18,7 +18,7 @@ Example: 'https://api-mst.oddsmarket.org/v1/players/64,31'
 | Name | Description                 | [Type](https://mariadb.com/kb/en/data-types/) | Example  |
 |------|---------|-----------------|----------|
 | sportId   | [ID of a sport](Get-Sports) in our system | SHORT | 31 |
-| name | Name of a player | string | Dahlmeier, Laura |
+| name | Name of a player | VARCHAR | Dahlmeier, Laura |
 | id | Id of a player | LONG | 4 |
 
 3) Map all players you are interested in.
