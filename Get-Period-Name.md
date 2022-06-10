@@ -137,3 +137,6 @@ The method for converting identifier + sportId in periodName presented below (JA
         }
     }
 ```
+
+You can download latest version of the above method or include it into your codebase as dependency. 
+See [compiled periods JAR file with sources](https://github.com/AspiraLimited/oddsmarket_client/packages/1457411). 

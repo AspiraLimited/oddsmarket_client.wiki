@@ -89,7 +89,7 @@ client.handler(handler);
 | info                  | Method is called when FIELDS, SUBSCRIBED or unknown command are received from server. May be used for debugging and logging.                            | 
 | bookmakerEvent        | Method is called when BookmakerEvent message arrives from server. In this method you should implement updating of your internal bookmaker events state. |
 | odds                  | Method is called when Odds message arrives from server. In this method you should implement updating of your internal outcomes state.                   | 
-| removeBookmakerEvents | Method is called when bookmaker event removal command `REMOVED` arrives from server.                                                                    | 
+| removeBookmakerEvents | Method is called when bookmaker event removal command `removed` arrives from server.                                                                    | 
 
 
 ## 5. Subscribe on updates

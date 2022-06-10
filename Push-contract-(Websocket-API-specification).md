@@ -50,32 +50,32 @@ Typical websocket session workflow is explained on the diagram below:
 
 _Request messages_ are sent from client to server
 
-### `AUTHORIZATION` request message
+### `authorization` request message
 
-Verifies validity of your subscription. If subscription is valid, `AUTORIZED` message is
-returned from server. Otherwise `ERROR` message is returned with explanation.
+Verifies validity of your subscription. If subscription is valid, `autorized` message is
+returned from server. Otherwise `error` message is returned with explanation.
 
-Expected payload of `AUTHORIZATION` command is your API key string.
+Expected payload of `authorization` command is your API key string.
 
 Example:
 
 ```
-{"cmd": "AUTHORIZATION", "msg": "your API key"}
+{"cmd": "authorization", "msg": "your API key"}
 ```
 
-### `SUBSCRIBE` request message
+### `subscribe` request message
 
 Subscribes client on specified [bookmaker IDs](Get-Bookmakers) and [sport IDs](Get-Sports).
 Although command support multiple bookmakerIds, we recommend keeping one connection per bookmaker.
 This will speed up receiving the initial state of bookmaker events and minimize the risk of
 losing the up-to-date market state of other bookmakers in case of losing a websocket connection.
 
-In response to `SUBSCRIBE` message server sends `SUBSCRIBED` message, then `FIELDS` message,
+In response to `subscribe` message server sends `subscribed` message, then `fields` message,
 then starts sending sports data in _data messages_.
 
-Server may respond with `ERROR` message if request contains invalid parameters.
+Server may respond with `error` message if request contains invalid parameters.
 
-Expected payload of `SUBSCRIBE` message is object of following structure:
+Expected payload of `subscribe` message is object of following structure:
 
 ```
 {
@@ -89,48 +89,48 @@ If "sportIds" list is not specified or empty, the subscription is requested on a
 Examples:
 
 ```
-{"cmd": "SUBSCRIBE", "msg": {"bookmakerIds": [3, 4], "sportIds": [4,5,6]}}
+{"cmd": "subscribe", "msg": {"bookmakerIds": [3, 4], "sportIds": [4,5,6]}}
 ```
 
 ```
-{"cmd": "SUBSCRIBE", "msg": {"bookmakerIds": [3]}}
+{"cmd": "subscribe", "msg": {"bookmakerIds": [3]}}
 ```
 
 ## Response messages
 
 _Response messages_ are sent as immediate response to one of _request messages_.
 
-### `AUTHORIZED` response message
+### `authorized` response message
 
 Returned as response of successful authorization. Account's e-mail address is returned as payload.
 
 ```
-{"cmd": "AUTHORIZED", "msg": "your account's e-mail"}
+{"cmd": "authorized", "msg": "your account's e-mail"}
 ```
 
 Example:
 
 ```
-{"cmd": "AUTHORIZED", "msg": "your.email@domain.com"}
+{"cmd": "authorized", "msg": "your.email@domain.com"}
 ```
 
-### `SUBSCRIBED` response message
+### `subscribed` response message
 
-Sent by the server as successful response on `SUBSCRIBE` message.
-The payload "msg" property repeats thr payload from `SUBSCRIBE` message.
+Sent by the server as successful response on `subscribe` message.
+The payload "msg" property repeats thr payload from `subscribe` message.
 
 Example:
 
 ```
-{"cmd":"SUBSCRIBED", "msg":{"bookmakerIds":[1,2,3],"sportIds":[4,5,6]}}
+{"cmd":"subscribed", "msg":{"bookmakerIds":[1,2,3],"sportIds":[4,5,6]}}
 ```
 
-### `FIELDS` response message
+### `fields` response message
 
 Message contains information about fields in BookmakerEvent and Odd entities which are sent
-in `BookmakerEvents` and `Odds` data
+in `bookmakerevents` and `odds` data
 messages. To reduce traffic, data in these messages is sent as arrays without field
-names, and `FIELDS` message is here to map position in array to field name.
+names, and `fields` message is here to map position in array to field name.
 
 If you don't use [Java client](Java-client-integration-example), in your implementation
 you **MUST** tolerate changing the order of fields and adding new fields, because such
@@ -140,16 +140,16 @@ Example:
 
 ```
 {
-    "cmd":"FIELDS", 
+    "cmd":"fields", 
     "msg": {
         "BookmakerEvent": ["id", "bookmakerId", "active", "eventId", "name", "nameRu", "swapTeams", "currentScore", "startedAt", "sportId", "sportName", "leagueName", "rawId", "directLink", "updatedAt"],
         "Odd":["id", "bookmakerEventId", "periodId", "periodIdentifier", "periodName", "betCombinationId", "betCombination", "marketAndBetTypeId", "marketAndBetTypeTitle", "marketAndBetTypeParameterValue", "playerId1", "playerName1", "playerId2", "playerName2", "active", "odd", "oddLay", "marketDepth", "directLink", "updatedAt"]
     }
 ```
 
-### `ERROR`    response message
+### `error`    response message
 
-Message may be sent as immediate response to `AUTHORIZATION` and `SUBSCRIBE` requests.
+Message may be sent as immediate response to `authorization` and `subscribe` requests.
 As well, message may be sent after sending of data messages is started, for example if
 subscription has expired.
 
@@ -158,22 +158,22 @@ The payload of message contains message explaining error.
 Example of failed auth response:
 
 ```
-{"cmd": "ERROR", "msg": "User with api key 'submitted API key' not found"}
+{"cmd": "error", "msg": "User with api key 'submitted API key' not found"}
 ```
 
 Example of failed subscribe response:
 
 ```
-{"cmd": "ERROR", "msg": "Access not granted: Your subscription to the service you are trying to use is not active. Please buy access or prolong your subscription to use this service."}
+{"cmd": "error", "msg": "Access not granted: Your subscription to the service you are trying to use is not active. Please buy access or prolong your subscription to use this service."}
 ```
 
 ## Data messages
 
-_Data messages_ contain sports data you have requested with `SUBSCRIBE` message.
+_Data messages_ contain sports data you have requested with `subscribe` message.
 
-### `BookmakerEvents` data message
+### `bookmakerevents` data message
 
-Message contains array of "BookmakerEvent" array-objects. Mapping of array position to field name is sent in `FIELDS`
+Message contains array of "BookmakerEvent" array-objects. Mapping of array position to field name is sent in `fields`
 message.
 "BookmakerEvent" is the object that contains information about the sports event on a site of a specific bookmaker.
 
@@ -200,12 +200,12 @@ message.
 Example:
 
 ```
-{"cmd":"BookmakerEvents", "msg":[...]}
+{"cmd":"bookmakerevents", "msg":[...]}
 ```
 
-### `Odds` data message
+### `odds` data message
 
-Message contains array of "Odd" array-objects. Mapping of array position to field name is sent in `FIELDS` message.
+Message contains array of "Odd" array-objects. Mapping of array position to field name is sent in `fields` message.
 "Odd" is the object that contains information about an outcome (selection).
 
 "Odd" object fields:
@@ -235,7 +235,7 @@ Message contains array of "Odd" array-objects. Mapping of array position to fiel
 Example:
 
 ```
-{"cmd":"Odds", "msg":[...]}
+{"cmd":"odds", "msg":[...]}
 ```
 
 #### `oddsLay` field details  
@@ -273,7 +273,7 @@ These 2 exchange outcomes produce 4 outcomes in our system:
 | 4   | Team 2 wins (lay) | 2.96<br>_(1 / (1 - 1 / 1.51))_ | 1.51                 |
 
 
-### `REMOVED` data message
+### `removed` data message
 
 Message is sent when bookmaker events must be removed. Payload of this message is JSON object with
 property "bookmakerEventIds" which defines array of IDs of "BookmakerEvent" objects.
@@ -285,7 +285,7 @@ Example:
 
 ```
 {
-    "cmd":"REMOVED", 
+    "cmd":"removed", 
     "mag": {
         "bookmakerEventIds":[123456,234567]
     }

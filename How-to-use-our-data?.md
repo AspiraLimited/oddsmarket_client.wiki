@@ -18,18 +18,18 @@ Live events - `wss://api-lv.oddsmarket.org/v3/odds_ws`
 
 Authorize with the following message:
 
-    {"msg":"your API key","cmd":"AUTHORIZATION"}
+    {"msg":"your API key","cmd":"authorization"}
 
 Subscribe to the feed with the following message:
 
-    {"msg":{"bookmakerIds":[1, 2,...]},"cmd":"SUBSCRIBE"}
+    {"msg":{"bookmakerIds":[1, 2,...]},"cmd":"subscribe"}
 
 
 <b>Step 3</b>
 
-First of all `FIELDS` command is sent into feed. This command contains data about fields structure of objects.
+First of all `fields` command is sent into feed. This command contains data about fields structure of objects.
 Then server starts sending initial state of events. After initial state for event is sent out, next event updates are sent only in case if something changes.
 Next commands are used to fill initial events and outcomes state and to keep this state up-to-date later on:
-* `BookmakerEvents` - events-related data update<br>
-* `Odds` - outcomes-related data update
-* `REMOVED` - events removal list<br>
+* `bookmakerevents` - events-related data update<br>
+* `odds` - outcomes-related data update
+* `removed` - events removal list<br>
