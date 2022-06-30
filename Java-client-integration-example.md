@@ -2,7 +2,7 @@
 Oddsmarket maintains Java client library for using in Java application.
 The library source code and JAR file are published in this repository.
 
-Example of basic Oddsmarket client Java application is published [here](https://github.com/AspiraLimited/oddsmarket_client/blob/master/src/test/java/com/aspiralimited/oddsmarket/client/Demo.java).
+Additionally, in this repository you will find a reference implementation of Oddsmarket websocket client - a Java command-line application called [FeedReader](https://github.com/AspiraLimited/oddsmarket_client/blob/master/demo-app-feedreader/README.md).
 
 # Steps for integrating Oddsmarket client library into your Java application
 
