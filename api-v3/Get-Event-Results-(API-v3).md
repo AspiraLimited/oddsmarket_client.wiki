@@ -13,7 +13,7 @@ https://api-mst.oddsmarket.org/v1/eventResults?sportIds=1&leagueId=2&startedFrom
 https://api-mst.oddsmarket.org/v1/eventResults?sportIds=21&apiKey=your_API_key_here
 ```
 
-Check the [request parameters specification](Get-Event-Results#request-parameters-specification) below in this document.
+Check the [request parameters specification](Get-Event-Results-(API-v3).md#request-parameters-specification) below in this document.
 
 2) In the response you will get a hierarchy of objects which contain arrays of requested events.
 
@@ -60,15 +60,15 @@ Example:
   "errors": {}
 }
 ```
-Check the [response objects structure specification](Get-Event-Results#response-objects-structure-specification) below in this document.
+Check the [response objects structure specification](Get-Event-Results-(API-v3).md#response-objects-structure-specification) below in this document.
 
 ## Request parameters specification
 
 | Parameter | 	 [Type](https://mariadb.com/kb/en/data-types/) |	Required | 	Description                                                                                                                                                                                                      |
 |------|-------------------------------------------------|-----------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | apiKey | 	VARCHAR                                        |	true | 	Your secret api key                                                                                                                                                                                              |
-| sportIds | 	VARCHAR                                        |	false | 	Comma-separated list of [sport IDs](Get-Sports)                                                                                                                                                                  |
-| leagueId | 	LONG                                           |	false | 	[league ID](Get-Leagues)                                                                                                                                                                                         |
+| sportIds | 	VARCHAR                                        |	false | 	Comma-separated list of [sport IDs](Get-Sports.md)                                                                                                                                                                  |
+| leagueId | 	LONG                                           |	false | 	[league ID](Get-Leagues-(API-v3).md)                                                                                                                                                                                         |
 | startedFrom | 	VARCHAR                                        |	false | Return matches that started after this timestamp. If this parameter is not specified, all results for the last 30 days are returned by default. Timetamp is expected in `YYYY-MM-DDThh:mm:ssZ` format in UTC timezone. |
 | startedTo | 	VARCHAR                                        |	false | 	Return matches that started before this timestamp. Timetamp is expected in `YYYY-MM-DDThh:mm:ssZ` format in UTC timezone.                                                                                        |
 

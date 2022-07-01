@@ -65,7 +65,7 @@ Example:
 
 ### `subscribe` request message
 
-Subscribes client on specified [bookmaker IDs](Get-Bookmakers) and [sport IDs](Get-Sports).
+Subscribes client on specified [bookmaker IDs](Get-Bookmakers.md) and [sport IDs](Get-Sports.md).
 Although command support multiple bookmakerIds, we recommend keeping one connection per bookmaker.
 This will speed up receiving the initial state of bookmaker events and minimize the risk of
 losing the up-to-date market state of other bookmakers in case of losing a websocket connection.
@@ -132,7 +132,7 @@ in `bookmakerevents` and `odds` data
 messages. To reduce traffic, data in these messages is sent as arrays without field
 names, and `fields` message is here to map position in array to field name.
 
-If you don't use [Java client](Java-client-integration-example), in your implementation
+If you don't use [Java client](Java-client-integration-example-(API-v3).md), in your implementation
 you **MUST** tolerate changing the order of fields and adding new fields, because such
 non-breaking API changes may be performed without additional notice.
 
@@ -184,10 +184,10 @@ message.
 | id           | Internal ID of the URL of the page on bookmaker's website                                                                                                                                            | BIGINT          ||
 | bookmakerId  | ID of the bookmaker in our system.                                                                                                                                                                   | SMALLINT        ||
 | active       | Status of the event. True means that the event is running, and false means that the event is finished or not available on bookmaker's website.                                                       | BOOLEAN         ||
-| eventId      | [Internal ID of the event in our system](Get-Internal-Events)                                                                                                                                        | BIGINT          ||
+| eventId      | [Internal ID of the event in our system](Get-Internal-Events-(API-v3).md)                                                                                                                                        | BIGINT          ||
 | name         | Event name taken from the bookmaker                                                                                                                                                                  | VARCHAR         ||
 | nameRu       | Event name in Russian taken from the bookmaker (if exists)                                                                                                                                           | VARCHAR         ||
-| swapTeams    | Returns true if [internal event](Get-Internal-Events) has teams swapped (home team in BookmakerEvemt is away team in Internal Event, and away team in BookmakerEvemt is home team in Internal Event) | BOOLEAN         ||
+| swapTeams    | Returns true if [internal event](Get-Internal-Events-(API-v3).md) has teams swapped (home team in BookmakerEvemt is away team in Internal Event, and away team in BookmakerEvemt is home team in Internal Event) | BOOLEAN         ||
 | currentScore | Returns score for Live event                                                                                                                                                                         | VARCHAR         | "1:0 (6:2, 1:2) 0:0" |
 | startedAt    | Event start timestamp                                                                                                                                                                                | LONG (seconds from epoch)                  | 1652250600        |
 | sportId      | ID of a sport in our system                                                                                                                                                                          | SMALLINT        ||
@@ -214,12 +214,12 @@ Message contains array of "Odd" array-objects. Mapping of array position to fiel
 |------------|---------------------------------------------------------------------------------------------------------------------------------------------------|-------------------|-----|
 | id    | ID of the outcome in our system                                                                                                                   | VARCHAR         ||
 | bookmakerEventId               | References BookmakerEvent object by it's "id" property                                                                                            | BIGINT          ||
-| periodIdentifier               | Identifies a period. One can [use periodIdentifier and sportId to generate own period names or do period name translation](Get-Period-Name).      | SMALLINT        | 2             |
+| periodIdentifier               | Identifies a period. One can [use periodIdentifier and sportId to generate own period names or do period name translation](Get-Period-Name.md).      | SMALLINT        | 2             |
 | periodName                     | Returns the period name how it is defined in our system.                                                                                          | VARCHAR         | match         |
 | betCombinationId               | Being deprecated                                                                                                                                  |||
 | betCombination                 | Being deprecated                                                                                                                                  |||
-| marketAndBetTypeId             | [Outcome type](MarketAndBetType-dictionary) ID in out system                                                                                      | SMALLINT                                                                                                                                                         ||
-| marketAndBetTypeTitle          | [Outcome type](MarketAndBetType-dictionary) title                                                                                                 | VARCHAR                                                                                                                                                          ||
+| marketAndBetTypeId             | [Outcome type](MarketAndBetType-dictionary-(API-v3).md) ID in out system                                                                                      | SMALLINT                                                                                                                                                         ||
+| marketAndBetTypeTitle          | [Outcome type](MarketAndBetType-dictionary-(API-v3).md) title                                                                                                 | VARCHAR                                                                                                                                                          ||
 | marketAndBetTypeParameterValue | Parameter value for some outcome types (such as handicaps, totals, etc)                                                                           | FLOAT                                                                                                                                                            ||
 | playerId1                      | Id of the first player/team in our system                                                                                                         | INT             ||
 | playerName1                    | Name of the first player/team in our system                                                                                                       | VARCHAR         ||

@@ -34,7 +34,7 @@ Response example:
 |----------|-------------------------------------------------|---|------|
 | id       | Internal ID of a sports event in our system     | LONG         | 41322029                   |
 | name     | Internal name of a sports event in our system   | VARCHAR      | UCAM Murcia - CAI Zaragoza |
-| sportId  | [Sport ID](Get-Sports)                         | SHORTINT     | 2                          |
-| leagueId | Internal [league ID](Get-Leagues) in our system | INT          | 4729                        |
+| sportId  | [Sport ID](Get-Sports.md)                         | SHORTINT     | 2                          |
+| leagueId | Internal [league ID](Get-Leagues-(API-v3).md) in our system | INT          | 4729                        |
 | startDatetime  | Planned date/time of match start                | LONG (milliseconds from epoch)                  | 1652553900000 |
 

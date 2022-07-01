@@ -123,8 +123,8 @@ Usage example:
 
 ```
 
-*Please read how to get a list of bookmakers from [here](Get-Bookmakers).*
+*Please read how to get a list of bookmakers from [here](Get-Bookmakers.md).*
 
-*Please read how to get a list of sports from [here](Get-Sports).*
+*Please read how to get a list of sports from [here](Get-Sports.md).*
 
 

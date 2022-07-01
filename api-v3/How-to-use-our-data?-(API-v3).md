@@ -6,7 +6,7 @@ Below is the best way to start getting the data you need:
 
 First, you should download the main dictionary MarketsAndBetTypes that you will be using to map the most common fields. You should send REST request to the following URL at the start of your application: https://api-mst.oddsmarket.org/v1/market_and_bet_types.
 
-See [MarketsAndBetTypes dictionary documentation](MarketAndBetType-dictionary) for response details.
+See [MarketsAndBetTypes dictionary documentation](MarketAndBetType-dictionary-(API-v3).md) for response details.
 
 <b>Step 2</b>
 

@@ -21,8 +21,8 @@ The response is an array of MarketsAndBetType objects. See the example below:
 |----------|---------|---------------------|---|
 | id       | ID of an outcome type in our system      | SMALLINT          | 1           |
 | title    | Name of an outcome type in our system    | VARCHAR           | ML-ML1      |
-| marketId | [ID of a market in our system](Get-Markets)             | SMALLINT          | 5           |
-| betTypeId | [ID of a bet type in our system](Get-Outcome-Types)           | SMALLINT          | 1           |
+| marketId | [ID of a market in our system](Get-Markets.md)             | SMALLINT          | 5           |
+| betTypeId | [ID of a bet type in our system](Get-Outcome-Types.md)           | SMALLINT          | 1           |
 | swapId   | A reference to another MarketsAndBetType object that should be found by MarketsAndBetType.id property that should be used in case the teams are swapped in the event. Check swapTeams=true in the BookmakerEvent object in the WebSocket feed. Ignore this field if BookmakerEvent.swapTeams=false. Can also be NULL if "draw", for example. | SMALLINT          | 2           |
 
 *We recommend updating this dictionary every hour to keep it up to date.
