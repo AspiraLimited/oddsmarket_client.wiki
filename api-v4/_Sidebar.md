@@ -16,23 +16,23 @@
 
 ### REST dictionaries
 
-[MarketAndBetTypes](MarketAndBetType-dictionary-(API-v4).md)
+[MarketAndBetTypes](MarketAndBetType-dictionary-(API-v4))
 
-[Markets](Get-Markets-(API-v4).md)
+[Markets](Get-Markets-(API-v4))
 
-[Outcome types](Get-Outcome-Types-(API-v4).md)
+[Outcome types](Get-Outcome-Types-(API-v4))
 
-[Sports](Get-Sports-(API-v4).md)
+[Sports](Get-Sports-(API-v4))
 
-[Internal events](Get-Internal-Events-(API-v4).md)
+[Internal events](Get-Internal-Events-(API-v4))
 
-[Leagues](Get-Leagues-(API-v4).md)
+[Leagues](Get-Leagues-(API-v4))
 
-[Periods](Get-Period-Name-(API-v4).md)
+[Periods](Get-Period-Name-(API-v4))
 
-[Players](Get-Players-(API-v4).md)
+[Players](Get-Players-(API-v4))
 
-[Bookmakers](Get-Bookmakers-(API-v4).md)
+[Bookmakers](Get-Bookmakers-(API-v4))
 
 ## FAQ
 
@@ -42,4 +42,4 @@
 
 ## Other
 
-[Glossary and conventions](Glossary-and-conventions.md)
+[Glossary and conventions](Glossary-and-conventions)
