@@ -1,6 +1,6 @@
 [Home](https://github.com/AspiraLimited/oddsmarket_client/wiki)
 
-[Quick start: How to use our data?](How-to-use-our-data%3F)
+[Quick start: How to use our data?](How-to-use-our-data%3F-(API-v3))
 
 ### Integration examples
 
@@ -8,29 +8,29 @@
 
 ## Documentation
 
-[Push contract (Odds and BookmakerEvents updates)](Push-contract-(Websocket-API-specification))
+[Push contract (Odds and BookmakerEvents updates)](Push-contract-(Websocket-API-specification)-(API-v3))
 
 [Event Results REST API](Get-Event-Results-(API-v3))
 
 ### REST dictionaries
 
-[MarketAndBetTypes](MarketAndBetType-dictionary-(API-v3).md)
+[MarketAndBetTypes](MarketAndBetType-dictionary-(API-v3))
 
-[Markets](Get-Markets-(API-v3).md)
+[Markets](Get-Markets-(API-v3))
 
-[Outcome types](Get-Outcome-Types-(API-v3).md)
+[Outcome types](Get-Outcome-Types-(API-v3))
 
-[Sports](Get-Sports-(API-v3).md)
+[Sports](Get-Sports-(API-v3))
 
-[Internal events](Get-Internal-Events-(API-v3).md)
+[Internal events](Get-Internal-Events-(API-v3))
 
-[Leagues](Get-Leagues-(API-v3).md)
+[Leagues](Get-Leagues-(API-v3))
 
-[Periods](Get-Period-Name-(API-v3).md)
+[Periods](Get-Period-Name-(API-v3))
 
-[Players](Get-Players-(API-v3).md)
+[Players](Get-Players-(API-v3))
 
-[Bookmakers](Get-Bookmakers-(API-v3).md)
+[Bookmakers](Get-Bookmakers-(API-v3))
 
 ## FAQ
 
@@ -40,4 +40,4 @@
 
 ## Other
 
-[Glossary and conventions](Glossary-and-conventions.md)
+[Glossary and conventions](Glossary-and-conventions)
