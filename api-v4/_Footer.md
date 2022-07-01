@@ -1,1 +1,1 @@
-This section describes **API v4**. [Switch to API v3](Home).
+This section describes **API v4**. [**API v3** documentation](Home).
