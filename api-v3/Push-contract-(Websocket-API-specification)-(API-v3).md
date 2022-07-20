@@ -189,13 +189,13 @@ message.
 | nameRu       | Event name in Russian taken from the bookmaker (if exists)                                                                                                                                           | VARCHAR         ||
 | swapTeams    | Returns true if [internal event](Get-Internal-Events-(API-v3)) has teams swapped (home team in BookmakerEvemt is away team in Internal Event, and away team in BookmakerEvemt is home team in Internal Event) | BOOLEAN         ||
 | currentScore | Returns score for Live event                                                                                                                                                                         | VARCHAR         | "1:0 (6:2, 1:2) 0:0" |
-| startedAt    | Event start timestamp                                                                                                                                                                                | LONG (seconds from epoch)                  | 1652250600        |
+| startedAt    | Event start timestamp                                                                                                                                                                                | BIGINT (seconds from epoch)                  | 1652250600        |
 | sportId      | ID of a sport in our system                                                                                                                                                                          | SMALLINT        ||
 | sportName    | Name of a sport in our system                                                                                                                                                                        | VARCHAR         | Baseball             |
 | leagueName   | Name of a league in our system                                                                                                                                                                       | VARCHAR         | Champions league     |
 | rawId        | ID of the event in bookmaker's system                                                                                                                                                                | VARCHAR         ||
 | directLink   | Shows the id of the event that can be used to contruct a URL that leads to an event                                                                                                                  | VARCHAR         ||
-| updatedAt    | Shows the timestamp when the last update was made                                                                                                                                                    | LONG (seconds from epoch)                  | 1652250598        |
+| updatedAt    | Shows the timestamp when the last update was made                                                                                                                                                    | BIGINT (seconds from epoch)                  | 1652250598        |
 
 Example:
 
@@ -230,7 +230,7 @@ Message contains array of "Odd" array-objects. Mapping of array position to fiel
 | oddLay | Lay odds (price) value of the reverse outcome in decimal format. Valid only for betting exchanges. See more detailed explanation below the table. | FLOAT           ||
 | marketDepth                    | Amount of best bid/ask position on exchange                                                                                                       | FLOAT           ||
 | directLink                     | Data which can be used to construct link to the selection/outcome at the sportsbook's/exchange's website                                          | VARCHAR         ||
-| updatedAt                      | Update date/time                                                                                                                                  | LONG (seconds from epoch)                  | 1652250598 |
+| updatedAt                      | Update date/time                                                                                                                                  | BIGINT (seconds from epoch)                  | 1652250598 |
 
 Example:
 

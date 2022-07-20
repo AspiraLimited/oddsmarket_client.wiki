@@ -32,9 +32,9 @@ Response example:
 
 | Name     | Description                                     | [Type](https://mariadb.com/kb/en/data-types/) | Example                    |
 |----------|-------------------------------------------------|---|------|
-| id       | Internal ID of a sports event in our system     | LONG         | 41322029                   |
+| id       | Internal ID of a sports event in our system     | BIGINT         | 41322029                   |
 | name     | Internal name of a sports event in our system   | VARCHAR      | UCAM Murcia - CAI Zaragoza |
 | sportId  | [Sport ID](Get-Sports-(API-v3))                         | SHORTINT     | 2                          |
 | leagueId | Internal [league ID](Get-Leagues-(API-v3)) in our system | INT          | 4729                        |
-| startDatetime  | Planned date/time of match start                | LONG (milliseconds from epoch)                  | 1652553900000 |
+| startDatetime  | Planned date/time of match start                | BIGINT (milliseconds from epoch)                  | 1652553900000 |
 

@@ -8,7 +8,9 @@
 
 ## Documentation
 
-[Push contract (Odds and BookmakerEvents updates)](Push-contract-(Websocket-API-specification)-(API-v3))
+[Websocket odds push notifications: realtime odds updates](Push-contract-(Websocket-API-specification)-(API-v3))
+
+[Arbs REST API](Get-Arbs-(API-v3))
 
 [Event Results REST API](Get-Event-Results-(API-v3))
 
