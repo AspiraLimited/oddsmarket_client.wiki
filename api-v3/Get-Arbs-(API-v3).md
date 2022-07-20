@@ -175,19 +175,19 @@ Possible options for arbs sorting
 
 ### Root object
 
-| Field            | Description                                                               | [Type](https://mariadb.com/kb/en/data-types/)                             | Required|
-|------------------|---------------------------------------------------------------------------|---------------------------------------------------------------------------|---------|
-| arbs             | Arbs container                                                            | Map from VARCHAR arb hash to Arb object                                   |    true|
-| bets             | Bets container                                                            | Map from VARCHAR betId to Bet object                                      |    true|
-| bookmakerEvents  | BookmakerEvents container                                                 | Map from bookmaker event ID (BIGINT) to BookmakerEvent object             |    true|
-| bookmakerLeagues | BookmakerLeagues container                                                | Map from bookmaker league ID (INT) to BookmakerLeague object              |    true|
-| bookmakers       | Bookmakers container                                                      | Map from bookmaker ID (INT) to Bookmaker object                           |    true|
-| countries        | Countries container                                                       | Map from country ID (SMALLINT) to Country object                          |    true|
-| errors           | Errors container                                                          | Map from error type (VARCHAR) to error message (TEXT)                     |    true|
-| events           | Events container                                                          | Map from event ID (BIGINT) to Event object                                |    true|
-| leagues          | Leagues container                                                         | Map from league ID (INT) to League object                                 |    true|
-| periods          | Periods container: map from period ID to map from sport ID to period name | Map from period ID (SMALLINT) to map from sport ID (SMALLINT) period name |    true|
-| sports           | Sports container                                                          | Map from sport ID (SMALLINT) to Sport object                              |    true|
+| Field            | Description                                                               | [Type](https://mariadb.com/kb/en/data-types/)                                           | Required|
+|------------------|---------------------------------------------------------------------------|-----------------------------------------------------------------------------------------|---------|
+| arbs             | Arbs container                                                            | Map from VARCHAR arb hash to [Arb object](#arb-object)                                  |    true|
+| bets             | Bets container                                                            | Map from VARCHAR betId to [Bet object](#bet-object)                                     |    true|
+| bookmakerEvents  | BookmakerEvents container                                                 | Map from bookmaker event ID (BIGINT) to [BookmakerEvent object](#bookmakerevent-object) |    true|
+| bookmakerLeagues | BookmakerLeagues container                                                | Map from bookmaker league ID (INT) to [BookmakerLeague object](#bookmakerleague-object) |    true|
+| bookmakers       | Bookmakers container                                                      | Map from bookmaker ID (INT) to [Bookmaker object](#bookmaker-object)                    |    true|
+| countries        | Countries container                                                       | Map from country ID (SMALLINT) to [Country object](#country-object)                     |    true|
+| errors           | Errors container                                                          | Map from error type (VARCHAR) to error message (TEXT)                                   |    true|
+| events           | Events container                                                          | Map from event ID (BIGINT) to [Event object](#event-object)                             |    true|
+| leagues          | Leagues container                                                         | Map from league ID (INT) to [League object](#league-object)                             |    true|
+| periods          | Periods container: map from period ID to map from sport ID to period name | Map from period ID (SMALLINT) to map from sport ID (SMALLINT) period name (VARCHAR)     |    true|
+| sports           | Sports container                                                          | Map from sport ID (SMALLINT) to [Sport object](#sport-object)                           |    true|
 
 
 ### Arb object
@@ -271,3 +271,8 @@ Possible options for arbs sorting
 |countryId| 	Country ID  | 	SMALLINT                                     |	true|
 |name| 	League name | 	VARCHAR                                      |	true|
 
+### Sport object
+
+| Field | Description | [Type](https://mariadb.com/kb/en/data-types/) | Required| 
+|-------|-------------|-----------------------------------------------|-----------------------------------------------|
+| name  | Sport name  |    VARCHAR                                      |    true|
