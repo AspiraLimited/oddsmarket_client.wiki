@@ -22,7 +22,7 @@
 | changeSign  | When constructing a reverse outcome: change sign of the marketAndBetTypeParam value | BOOLEAN         | false             |
 | name        | Short name of an outcome type       | VARCHAR         | ML1               |
 | reverseId   | When constructing a reverse outcome: ID of a reverse betType | SHORTINT    | 2               |
-| description | Full name of an outcome type        | VARCHAR         | European Handicap |
+| description | Full name of an outcome type        | VARCHAR         | Home team wins (with overtime) |
 
 3) Map all outcome types you are interested in.
 
