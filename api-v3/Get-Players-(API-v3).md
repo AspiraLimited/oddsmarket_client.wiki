@@ -2,7 +2,7 @@
 
 Players' IDs should be taken from **Odd** object from websocket feed.
 
-Example: 'https://api-mst.oddsmarket.org/v1/players/64,31'
+Example: 'https://api-mst.oddsmarket.org/v1/players/2782231,2779116'
 
 2) In the response you will get an array of requested players:
 ```
