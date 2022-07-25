@@ -216,7 +216,7 @@ Possible options for arbs sorting
 |koefLay| 	LAY odd (exchanges only)                                                            | 	FLOAT                                        |	true|
 |isLay| 	Outcome calculated from LAY odd (exchanges only)                                    | 	BOOLEAN (`true` or `false`)                  |	true|
 |marketDepth| 	Amount of best bid/ask position on exchang                                          | 	FLOAT                                        |	true|
-|diff| 	Last outcome direction change (1 - up, 2 - down)                                    | 	TINYINT                                      |	true|
+|diff| 	Last odds change direction (1 - up, 2 - down)                                       | 	TINYINT                                      |	true|
 |directLink| 	Shows the id of the event that can be used to contruct a URL that leads to an event | 	VARCHAR                                      |	true|
 |updatedAt| 	Update date/time                                                                    | 	BIGINT (seconds from epoch)                                      |	true|
 

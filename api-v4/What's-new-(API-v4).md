@@ -19,6 +19,22 @@ Object `Odd` was renamed to`Outcome`
 * `betCombinationId`: removed
 * `isLay`: new field
 
+## Arbs response fields changed
+
+* `koef` renamed to `odds`
+* `koefLay` renamed to `oddsLay`
+* `startedAt` renamed to `startDatetime`
+* more outcome-identifying fields were added to Bet object:
+  * marketAndBetTypeId
+  * marketAndBetTypeParam
+  * periodIdentifier
+  * periodName
+  * playerId1
+  * playerName1
+  * playerId2
+  * playerName2
+  
+
 ## API endpoints versioning
 
 Before API v4 Oddsmarket API had individual endpoint versioning.
