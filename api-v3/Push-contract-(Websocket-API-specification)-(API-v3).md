@@ -210,14 +210,15 @@ Message contains array of "Odd" array-objects. Mapping of array position to fiel
 
 "Odd" object fields:
 
-| Name | Description                                                                                                                                           | [Type](https://mariadb.com/kb/en/data-types/) | Example     |
-|------------|-------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------|-----|
+| Name | Description                                                                                                                                           | [Type](https://mariadb.com/kb/en/data-types/) | Example    |
+|------------|-------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------|------------|
 | id    | ID of the outcome in our system                                                                                                                       | VARCHAR         ||
 | bookmakerEventId               | References BookmakerEvent object by it's "id" property                                                                                                | BIGINT          ||
-| periodIdentifier               | Identifies a period. One can [use periodIdentifier and sportId to generate own period names or do period name translation](Get-Period-Name-(API-v3)). | SMALLINT        | 2             |
-| periodName                     | Returns the period name how it is defined in our system.                                                                                              | VARCHAR         | match         |
-| betCombinationId               | Being deprecated                                                                                                                                      |||
-| betCombination                 | Being deprecated                                                                                                                                      |||
+| periodId               | Internal period ID. Being deprecated.                                                                                                                 | SMALLINT        | 4          |
+| periodIdentifier               | Identifies a period. One can [use periodIdentifier and sportId to generate own period names or do period name translation](Get-Period-Name-(API-v3)). | SMALLINT        | 2          |
+| periodName                     | Returns the period name how it is defined in our system.                                                                                              | VARCHAR         | match      |
+| betCombinationId               | Bet combination (outcome) ID. Being deprecated.                                                                                                       |||
+| betCombination                 | Bet combination (outcome) name. Being deprecated.                                                                                                     |||
 | marketAndBetTypeId             | [Outcome type](MarketAndBetType-dictionary-(API-v3)) ID in our system                                                                                 | SMALLINT                                                                                                                                                         ||
 | marketAndBetTypeTitle          | [Outcome type](MarketAndBetType-dictionary-(API-v3)) title                                                                                            | VARCHAR                                                                                                                                                          ||
 | marketAndBetTypeParameterValue | Parameter value for some outcome types (such as handicaps, totals, etc)                                                                               | FLOAT                                                                                                                                                            ||

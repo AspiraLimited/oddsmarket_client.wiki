@@ -18,13 +18,18 @@ Object `Odd` was renamed to`Outcome`
 * `betCombination`: removed
 * `betCombinationId`: removed
 * `isLay`: new field
+* `periodId`: removed
+* `periodIdentifier`: new field (replaces periodId)
 
 ## Arbs response fields changed
 
 * `koef` renamed to `odds`
 * `koefLay` renamed to `oddsLay`
 * `startedAt` renamed to `startDatetime`
-* more outcome-identifying fields were added to Bet object:
+* `periodId` field is replaced with `periodIdentifier` field
+* `periods` map is indexed by `periodIdentifier` value (was indexed by `periodId` value)
+* `createdAt`, `updatedAt`: unit changed from seconds to milliseconds
+* more outcome-identifying fields were added to the Bet object:
   * marketAndBetTypeId
   * marketAndBetTypeParam
   * periodIdentifier

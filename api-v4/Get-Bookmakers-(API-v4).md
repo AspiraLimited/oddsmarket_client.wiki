@@ -1,0 +1,28 @@
+The `/v1/bookmakers` endpoint allows you to get a list of bookmakers available in the system.
+
+1) Send REST request to the following endpoint: `https://api-mst.oddsmarket.org/v1/bookmakers`.
+2) The response is an array of Bookmaker objects. See example below:
+
+
+```
+{
+    "response":
+        [
+            {
+                "id":"1",
+                "name":"Pinnacle"
+            },
+            ...
+        ]
+}
+```
+
+
+| Name     | Description  | [Type](https://mariadb.com/kb/en/data-types/) | Example         |
+|------------|----------|-------------------|---------|
+| id         | ID of the bookmaker in our system         | SMALLINT        | 1                 |
+| name | Name of the bookmaker in our system | STRING | Pinnacle |
+
+3) Sign up to the odds feed of all bookmakers you are interested in.
+
+
