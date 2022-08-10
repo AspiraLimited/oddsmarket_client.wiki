@@ -1,23 +1,25 @@
-1) Send REST GET request 
+1) Send REST GET request
 
-Request URL template: `https://api-mst.oddsmarket.org/v1/eventResults?apiKey={apiKey}&sportIds={sportIds}&leagueId={leagueId}&startedFrom={startedFrom}&startedTo={startedTo}`
+Request URL
+template: `https://api-mst.oddsmarket.org/v4/eventResults?apiKey={apiKey}&sportIds={sportIds}&leagueId={leagueId}&startedFrom={startedFrom}&startedTo={startedTo}`
 
-Examples: 
-
-```
-https://api-mst.oddsmarket.org/v1/eventResults?sportIds=1&leagueId=2&startedFrom=2016-05-01T12:00:00Z&startedTo=2016-05-02T12:00:00Z&apiKey=your_API_key_here
-```
-
+Examples:
 
 ```
-https://api-mst.oddsmarket.org/v1/eventResults?sportIds=21&apiKey=your_API_key_here
+https://api-mst.oddsmarket.org/v4/eventResults?sportIds=1&leagueId=2&startedFrom=2016-05-01T12:00:00Z&startedTo=2016-05-02T12:00:00Z&apiKey=your_API_key_here
 ```
 
-Check the [request parameters specification](Get-Event-Results-(API-v3)#request-parameters-specification) below in this document.
+```
+https://api-mst.oddsmarket.org/v4/eventResults?sportIds=21&apiKey=your_API_key_here
+```
+
+Check the [request parameters specification](Get-Event-Results-(API-v4)#request-parameters-specification) below in this
+document.
 
 2) In the response you will get a hierarchy of objects which contain arrays of requested events.
 
 Example:
+
 ```
 {
 "sports": [
@@ -60,58 +62,63 @@ Example:
   "errors": {}
 }
 ```
-Check the [response objects structure specification](Get-Event-Results-(API-v3)#response-objects-structure-specification) below in this document.
+
+Check
+the [response objects structure specification](Get-Event-Results-(API-v4)#response-objects-structure-specification)
+below in this document.
 
 ## Request parameters specification
 
-| Parameter | 	 [Type](https://mariadb.com/kb/en/data-types/) |	Required | 	Description                                                                                                                                                                                                      |
-|------|-------------------------------------------------|-----------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| apiKey | 	VARCHAR                                        |	true | 	Your secret api key                                                                                                                                                                                              |
-| sportIds | 	VARCHAR                                        |	false | 	Comma-separated list of [sport IDs](Get-Sports-(API-v3))                                                                                                                                                                  |
-| leagueId | 	BIGINT                                           |	false | 	[league ID](Get-Leagues-(API-v3))                                                                                                                                                                                         |
-| startedFrom | 	VARCHAR                                        |	false | Return matches that started after this timestamp. If this parameter is not specified, all results for the last 30 days are returned by default. Timetamp is expected in `YYYY-MM-DDThh:mm:ssZ` format in UTC timezone. |
-| startedTo | 	VARCHAR                                        |	false | 	Return matches that started before this timestamp. Timetamp is expected in `YYYY-MM-DDThh:mm:ssZ` format in UTC timezone.                                                                                        |
-
+| Parameter   | Description                                                                                                                                                                                                            | Required | [Type](https://mariadb.com/kb/en/data-types/) |
+|-------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|-----------------------------------------------|
+| apiKey      | Your secret api key                                                                                                                                                                                                    | true     | VARCHAR                                       |
+| sportIds    | Comma-separated list of [sport IDs](Get-Sports-(API-v4))                                                                                                                                                               | false    | VARCHAR                                       |
+| leagueId    | [league ID](Get-Leagues-(API-v4))                                                                                                                                                                                      | false    | BIGINT                                        |
+| startedFrom | Return matches that started after this timestamp. If this parameter is not specified, all results for the last 30 days are returned by default. Timetamp is expected in `YYYY-MM-DDThh:mm:ssZ` format in UTC timezone. | false    | VARCHAR                                       |
+| startedTo   | Return matches that started before this timestamp. Timetamp is expected in `YYYY-MM-DDThh:mm:ssZ` format in UTC timezone.                                                                                              | false    | VARCHAR                                       |
 
 ## Response objects structure specification
 
 ### Sport type
 
-| Field name | 	[Type](https://mariadb.com/kb/en/data-types/) | 	Required |	Description |
-|------------|------------------------------------------------|-----------------|----------|
-|id | 	SHORT                                         |	true |	Id |
-| name | VARCHAR                                        |	true	| sport name |
-| countries | 	Array of Countries                            |	true |	Countries container |
+| Field name | Description         | [Type](https://mariadb.com/kb/en/data-types/) |
+|------------|---------------------|-----------------------------------------------|
+| id         | Id                  | SHORT                                         |
+| name       | sport name          | VARCHAR                                       |
+| countries  | Countries container | Array of Countries                            |
 
 ### Country type
 
-| Field name | 	[Type](https://mariadb.com/kb/en/data-types/) | 	Required |	Description |
-|------------|---------|-----------------|----------|
-| id |	SHORT |	true |	Id |
-| name |	VARCHAR |	true |	Country name |
-| leagues |	Array of Leagues |	true |	leagues array |
+| Field name | Description   | [Type](https://mariadb.com/kb/en/data-types/) |
+|------------|---------------|-----------------------------------------------|
+| id         | Id            | SHORT                                         |
+| name       | Country name  | VARCHAR                                       |
+| leagues    | leagues array | Array of Leagues                              |
 
 ### League type
-| Field name | 	[Type](https://mariadb.com/kb/en/data-types/) | 	Required |	Description |
-|------------|------------------------------------------------|-----------------|----------|
-| id | 	INT                                           |	true |	Id |
-| name | VARCHAR                                        |	true |	league name |
-| nameRu | VARCHAR                                        |	false |	league name in Russian (if exists) | 
-| events | 	Array of Events                               |	true |	Events container |
+
+| Field name | Description                        | [Type](https://mariadb.com/kb/en/data-types/) |
+|------------|------------------------------------|-----------------------------------------------|
+| id         | Id                                 | INT                                           |
+| name       | league name                        | VARCHAR                                       |
+| nameRu     | league name in Russian (if exists) | VARCHAR                                       | 
+| events     | Events container                   | Array of Events                               |
 
 ### Event type
-| Field name | 	[Type](https://mariadb.com/kb/en/data-types/) | 	Required | 	Description                                                                                                                                                                                                                                                     |
-|------------|---------|-----------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ids |	Array of BIGINT |	true | 	array of event IDs                                                                                                                                                                                                                                              |
-| home |	Team	| true | 	Home Team                                                                                                                                                                                                                                                       |
-| away |	Team |	true | 	Away Team                                                                                                                                                                                                                                                       |
-| score |	VARCHAR |	true | 	match score                                                                                                                                                                                                                                                     |
-| marketPrefix |	VARCHAR |	false | 	Score type identifier. If not specified (NULL or "") then it is a main score. Other variants:<br> YC - yellow cards<br> SUBS - substitution<br> SHOT - shots on goal<br> FOUL - foul<br> POS - possession of the ball<br> OFS - offside<br>ACE - Ace<br> DBF - Double fault |
-| startedAt | VARCHAR |	true | 	match start timestamp in `YYYY-MM-DDThh:mm:ssZ` format in UTC timezone                                                                                                                                                                                          |
+
+| Field name   | Description                                                                                                                                                                                                                                                                 | [Type](https://mariadb.com/kb/en/data-types/) |
+|--------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------|
+| ids          | array of event IDs                                                                                                                                                                                                                                                          | Array of BIGINT                               |
+| home         | Home Team                                                                                                                                                                                                                                                                   | Team                                          |
+| away         | Away Team                                                                                                                                                                                                                                                                   | Team                                          |
+| score        | match score                                                                                                                                                                                                                                                                 | VARCHAR                                       |
+| marketPrefix | Score type identifier. If not specified (NULL or "") then it is a main score. Other variants:<br> YC - yellow cards<br> SUBS - substitution<br> SHOT - shots on goal<br> FOUL - foul<br> POS - possession of the ball<br> OFS - offside<br>ACE - Ace<br> DBF - Double fault | VARCHAR                                       |
+| startedAt    | match start timestamp in `YYYY-MM-DDThh:mm:ssZ` format in UTC timezone                                                                                                                                                                                                      | VARCHAR                                       |
 
 ### Team type
-| Field name | 	[Type](https://mariadb.com/kb/en/data-types/) | 	Required | 	Description                                                                                                                                                                                                                                                                 |
-|------------|------------------------------------------------|-----------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| id | BIGINT                                           |	true |	Id |
-| name | 	VARCHAR                                       |	true |	Team Name |                         
-|nameRu | VARCHAR                                        |	false |	Team Name in Russian (of exists) |
+
+| Field name | Description                      | [Type](https://mariadb.com/kb/en/data-types/) |
+|------------|----------------------------------|-----------------------------------------------|
+| id         | Id                               | BIGINT                                        |
+| name       | Team Name                        | VARCHAR                                       |                         
+| nameRu     | Team Name in Russian (of exists) | VARCHAR                                       |

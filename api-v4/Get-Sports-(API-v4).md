@@ -1,4 +1,4 @@
-1) Send REST request to the following endpoint: `https://api-mst.oddsmarket.org/v1/sports`.
+1) Send REST request to the following endpoint: `https://api-mst.oddsmarket.org/v4/sports`.
 2) The response is an array of Sport objects. See the example below:
 ```
 {

@@ -1,8 +1,8 @@
-1) Send REST request to the following endpoint: `GET https://api-mst.oddsmarket.org/v1/players/{playerIds}`.
+1) Send REST request to the following endpoint: `GET https://api-mst.oddsmarket.org/v4/players/{playerIds}`.
 
-Players' IDs should be taken from **Odd** object from websocket feed.
+Players' IDs should be taken from **Outcome** object from websocket feed.
 
-Example: 'https://api-mst.oddsmarket.org/v1/players/2782231,2779116'
+Example: 'https://api-mst.oddsmarket.org/v4/players/2782231,2779116'
 
 2) In the response you will get an array of requested players:
 ```
@@ -19,7 +19,7 @@ Example: 'https://api-mst.oddsmarket.org/v1/players/2782231,2779116'
 
 | Name | Description                 | [Type](https://mariadb.com/kb/en/data-types/) | Example  |
 |------|---------|-----------------|----------|
-| sportId   | [ID of a sport](Get-Sports-(API-v3)) in our system | SHORT | 31 |
+| sportId   | [ID of a sport](Get-Sports-(API-v4)) in our system | SHORT | 31 |
 | name | Name of a player | VARCHAR | Dahlmeier, Laura |
 | id | Id of a player | BIGINT | 2782231 |
 

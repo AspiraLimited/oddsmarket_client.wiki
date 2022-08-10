@@ -52,10 +52,10 @@ See the latest `<dependency>` snippet on the [oddsmarket client library package 
 ## 3. Create client instance and establish websocket connection
 
 ```
-OddsmarketClient client = OddsmarketClient.connect("wss://api-pr.oddsmarket.org/v3/odds_ws", "YOUR_API_KEY");
+OddsmarketClient client = OddsmarketClient.connect("wss://api-pr.oddsmarket.org/v4/odds_ws", "YOUR_API_KEY");
 ```
 
-Use `wss://api-pr.oddsmarket.org/v3/odds_ws` for prematch events and `wss://api-lv.oddsmarket.org/v3/odds_ws` for live events.
+Use `wss://api-pr.oddsmarket.org/v4/odds_ws` for prematch events and `wss://api-lv.oddsmarket.org/v4/odds_ws` for live events.
 
 ## 4. Construct message handler
 
@@ -67,12 +67,12 @@ OddsmarketClient.Handler handler = new OddsmarketClient.Handler() {
     }
 
     @Override
-    public void bookmakerEvent(BookmakerEvent bookmakerEvent) {
+    public void bookmakerEvent(BookmakerEventDto bookmakerEvent) {
         // ...
     }
 
     @Override
-    public void odds(Map<String, Odd> oddByOddId) {
+    public void outcomes(List<OutcomeDto> updatedOutcomes) {
         // ...
     }
 
@@ -84,12 +84,12 @@ OddsmarketClient.Handler handler = new OddsmarketClient.Handler() {
 client.handler(handler);
 ```
 
-| Handler method        | Description                                                                                                                                             |
-|-----------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
-| info                  | Method is called when FIELDS, SUBSCRIBED or unknown command are received from server. May be used for debugging and logging.                            | 
-| bookmakerEvent        | Method is called when BookmakerEvent message arrives from server. In this method you should implement updating of your internal bookmaker events state. |
-| odds                  | Method is called when Odds message arrives from server. In this method you should implement updating of your internal outcomes state.                   | 
-| removeBookmakerEvents | Method is called when bookmaker event removal command `removed` arrives from server.                                                                    | 
+| Handler method        | Description                                                                                                                                                |
+|-----------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| info                  | Method is called when `fields`, `subscribed` or unknown command are received from server. May be used for debugging and logging.                           | 
+| bookmakerEvent        | Method is called when `bookmaker_event` message arrives from server. In this method you should implement updating of your internal bookmaker events state. |
+| outcomes              | Method is called when `outcomes` message arrives from server. In this method you should implement updating of your internal outcomes state.                | 
+| removeBookmakerEvents | Method is called when bookmaker event removal command `bookmaker_event_removed` arrives from server.                                                       | 
 
 
 ## 5. Subscribe on updates
@@ -123,8 +123,8 @@ Usage example:
 
 ```
 
-*Please read how to get a list of bookmakers from [here](Get-Bookmakers-(API-v3)).*
+*Please read how to get a list of bookmakers from [here](Get-Bookmakers-(API-v4)).*
 
-*Please read how to get a list of sports from [here](Get-Sports-(API-v3)).*
+*Please read how to get a list of sports from [here](Get-Sports-(API-v4)).*
 
 

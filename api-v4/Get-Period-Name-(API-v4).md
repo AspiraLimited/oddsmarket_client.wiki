@@ -1,8 +1,8 @@
 # Getting period name using REST endpoint
 1) Send REST request to the following
-   endpoint: `https://api-mst.oddsmarket.org/v1/periodName?identifier={periodIdentifier}&sportId={sportId}`.
+   endpoint: `https://api-mst.oddsmarket.org/v4/periodName?identifier={periodIdentifier}&sportId={sportId}`.
 
-2) periodIdentifier value should be taken from the Odd object in the WebSocket feed. SportId value should be taken from
+2) periodIdentifier value should be taken from the Outcome object in the WebSocket feed. SportId value should be taken from
    bookmakerEvent.
 
 3) You will get the periodName value in the response as plain response body text.

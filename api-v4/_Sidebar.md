@@ -2,7 +2,7 @@
 
 [What's new in API v4](What's-new-(API-v4))
 
-[Quick start: How to use our data?](How-to-use-our-data%3F)
+[Quick start: How to use our data?](How-to-use-our-data%3F-(API-v4))
 
 ### Integration examples
 
@@ -10,7 +10,7 @@
 
 ## Documentation
 
-[Push contract (Odds and BookmakerEvents updates)](Push-contract-(Websocket-API-specification))
+[Push contract (Odds and BookmakerEvents updates)](Push-contract-(Websocket-API-specification)-(API-v4))
 
 [Event Results REST API](Get-Event-Results-(API-v4))
 

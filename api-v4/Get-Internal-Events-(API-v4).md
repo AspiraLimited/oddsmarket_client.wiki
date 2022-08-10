@@ -1,6 +1,6 @@
 1) Send REST request to the following endpoint: 
-* Prematch data: `https://api-pr.oddsmarket.org/v1/internal_events/{eventIds}`
-* Live data: `https://api-lv.oddsmarket.org/v1/internal_events/{eventIds}`
+* Prematch data: `https://api-pr.oddsmarket.org/v4/internal_events/{eventIds}`
+* Live data: `https://api-lv.oddsmarket.org/v4/internal_events/{eventIds}`
 
   where `{eventIds}` is a comma-separated list of IDs
 
@@ -11,7 +11,7 @@ EventId value should be taken from the BookmakerEvent.eventId field from the [we
 Query example:
 
 ```
-https://api-pr.oddsmarket.org/v1/internal_events/41322029,373768726,373761742
+https://api-pr.oddsmarket.org/v4/internal_events/41322029,373768726,373761742
 ```
 
 Response example:
@@ -34,7 +34,7 @@ Response example:
 |----------|-------------------------------------------------|---|------|
 | id       | Internal ID of a sports event in our system     | BIGINT         | 41322029                   |
 | name     | Internal name of a sports event in our system   | VARCHAR      | UCAM Murcia - CAI Zaragoza |
-| sportId  | [Sport ID](Get-Sports-(API-v3))                         | SHORTINT     | 2                          |
-| leagueId | Internal [league ID](Get-Leagues-(API-v3)) in our system | INT          | 4729                        |
+| sportId  | [Sport ID](Get-Sports-(API-v4))                         | SHORTINT     | 2                          |
+| leagueId | Internal [league ID](Get-Leagues-(API-v4)) in our system | INT          | 4729                        |
 | startDatetime  | Planned date/time of match start                | BIGINT (milliseconds from epoch)                  | 1652553900000 |
 

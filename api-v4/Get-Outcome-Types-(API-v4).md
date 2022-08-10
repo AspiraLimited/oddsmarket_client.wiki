@@ -1,4 +1,4 @@
-1) Send REST request to the following endpoint: https://api-mst.oddsmarket.org/v1/bet_types.
+1) Send REST request to the following endpoint: https://api-mst.oddsmarket.org/v4/bet_types.
 2) The response is an array of BetType objects. See the example below:
 ```
 {

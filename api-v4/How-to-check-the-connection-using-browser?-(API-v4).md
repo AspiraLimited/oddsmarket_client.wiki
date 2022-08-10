@@ -1,9 +1,9 @@
 This is the manual on how to check your connection using your browser.
-This will allow excluding the potential negative influence of your client application integration.
+This will allow to exclude the potential negative influence of poor connection quality on client application integration experience.
 
 Steps:
 1. Open the following page in your browser window https://www.piesocket.com/websocket-tester
-2. Location = `wss://api-pr.oddsmarket.org/v3/odds_ws`
+2. Location = `wss://api-pr.oddsmarket.org/v4/odds_ws`
     press Connect
 3. Message = `{"msg":"your API key","cmd":"authorization"}`
     press Send
@@ -11,4 +11,9 @@ Steps:
     press Send
 5. Measure the connection uptime until it drops.
 
-The connection uptime can be also checked in the developer's console in Chrome in the Network tab (the Development tools console should be opened before the start).
+The connection uptime can be also checked in the developer's console in Chrome in the Network tab (the Development 
+tools console should be opened before the start).
+
+If you experience websocket disconnects in your oddsmarket client application, but no (or much less) disconnects 
+are experienced in the browser, then it's likely that your connection quality and server are good, and research 
+scope may be reduced to client application. 
