@@ -18,21 +18,21 @@ Typical websocket session workflow is explained on the diagram below:
 
 [//]: # (sequenceDiagram)
 
-[//]: # (    Client->>Server: AUTHORIZATION)
+[//]: # (    Client->>Server: authorization)
 
 [//]: # (    activate Server)
 
-[//]: # (    Server->>Client: AUTHORIZED)
+[//]: # (    Server->>Client: authorized)
 
 [//]: # (    deactivate Server)
 
-[//]: # (    Client->>+Server: SUBSCRIBE)
+[//]: # (    Client->>+Server: subscribe)
 
 [//]: # (    activate Server)
 
-[//]: # (    Server->>Client: SUBSCRIBED)
+[//]: # (    Server->>Client: subscribed)
 
-[//]: # (    Server->>Client: FIELDS)
+[//]: # (    Server->>Client: fields)
 
 [//]: # (    loop Until websocket is closed)
 
@@ -44,7 +44,7 @@ Typical websocket session workflow is explained on the diagram below:
 
 [//]: # (```)
 
-[![](https://mermaid.ink/img/pako:eNqVkT9PwzAQxb-KdStF3TNUahojIgGRkoYBeTH2Faw4dvGfIFT1u2PkpnSgA57Od7_3nuw7gLASoQCPHxGNwErxN8dHZkg6G63QhNvVqkM3oSvIut_eN239st7WzVNmuAhq4gFJZnIz10mYHX6FtMqAxD9158CbObHry27T1iX9T9pZVF0B7mr6UHV5qK3dk94EpcknvnorBgxEeSK09Sgzc2Fy4VJaO4x8QEendPfLRkq_bOlj8zwHo5FX3gsLGNGNXMn0-YcfiEF4xxEZFKmUuONRBwbMHBMa9zJJqVTBOih2XHtcAI_Bdl9GQBFcxBk6LfBEHb8BzSOd_g)](https://mermaid.live/edit#pako:eNqVkT9PwzAQxb-KdStF3TNUahojIgGRkoYBeTH2Faw4dvGfIFT1u2PkpnSgA57Od7_3nuw7gLASoQCPHxGNwErxN8dHZkg6G63QhNvVqkM3oSvIut_eN239st7WzVNmuAhq4gFJZnIz10mYHX6FtMqAxD9158CbObHry27T1iX9T9pZVF0B7mr6UHV5qK3dk94EpcknvnorBgxEeSK09Sgzc2Fy4VJaO4x8QEendPfLRkq_bOlj8zwHo5FX3gsLGNGNXMn0-YcfiEF4xxEZFKmUuONRBwbMHBMa9zJJqVTBOih2XHtcAI_Bdl9GQBFcxBk6LfBEHb8BzSOd_g)
+[![](https://mermaid.ink/img/pako:eNqVkUFrAyEQhf-KeG1K7nvIpekvCL0JwdW3jaw6qY5b2pD_HsvGbCikUE_jm--9gZmTNGQhO5nxURANtk6_Jx1UVFHU9-IdIj9vNjukCakTuvCBkvvW7Cg2Sht2k2aImWry_KvmOWUxwzbE4oH3NvipTc6lzya5Hv-dejPah8jg4G1ubU90FG-RnRef6DOZESxcFsZTXkLugu6SeqIx6BFpj6kKeU2FDQXk9e_OPiHQtOQh_rUVIeRKBqSgna3nOv0oSvIBAUp2tbQYdPGspIrnipajrfZX65iS7AbtM1ay7p92X9HIjlNBg64nv1LnC-lSuPI)](https://mermaid-js.github.io/mermaid-live-editor/edit#pako:eNqVkUFrAyEQhf-KeG1K7nvIpekvCL0JwdW3jaw6qY5b2pD_HsvGbCikUE_jm--9gZmTNGQhO5nxURANtk6_Jx1UVFHU9-IdIj9vNjukCakTuvCBkvvW7Cg2Sht2k2aImWry_KvmOWUxwzbE4oH3NvipTc6lzya5Hv-dejPah8jg4G1ubU90FG-RnRef6DOZESxcFsZTXkLugu6SeqIx6BFpj6kKeU2FDQXk9e_OPiHQtOQh_rUVIeRKBqSgna3nOv0oSvIBAUp2tbQYdPGspIrnipajrfZX65iS7AbtM1ay7p92X9HIjlNBg64nv1LnC-lSuPI)
 
 ## Request messages
 
