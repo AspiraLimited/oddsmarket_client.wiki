@@ -22,6 +22,8 @@ It is also possible to include `Accept-Encoding: gzip` header in request to rece
 |eventId| 	Return arbs only for specified event                                                                                              | 	BIGINT                                         |	false|
 |minPercent| 	Minimum arb percentage                                                                                                            | 	FLOAT                                          |	false|
 |maxPercent| 	Maximum arb percentage                                                                                                            | 	FLOAT                                          |	false|
+|minAge| 	Minimum arb age, in seconds                                                                                                           	| 	LONG                                          |	false|
+|maxAge| 	Maximum arb age, in seconds                                                                                                             	| 	LONG                                          |	false|
 |limit| 	Maximum number of arbs returned. The minimum value is 1, maximum is 100, default value is 20.                                     | 	INT                                            |	false|
 |excludedBetIds| 	A list of comma-separated outcome IDs that must be excluded from the search                                                       | 	TEXT                                           |	false|
 |excludedBkEventIds| 	A list of comma-separated event IDs that must be excluded from the search                                                         | 	TEXT                                           |	false|
@@ -44,7 +46,7 @@ Possible options for arbs sorting
 
 ## URL example
 
-`https://api-pr.oddsmarket.org/v4/bookmakers/1,2,3,4,5/arbs?apiKey={your_API_key_here}&requiredBookmakerIds=1,2&sportIds=6,7&grouped=true&minPercent=1.1&maxPercent=5.5&limit=20&sortBy=percent`
+`https://api-pr.oddsmarket.org/v4/bookmakers/1,2,3,4,5/arbs?apiKey={your_API_key_here}&requiredBookmakerIds=1,2&sportIds=6,7&grouped=true&minPercent=1.1&maxPercent=5.5&minAge=1000&maxAge=5000&limit=20&sortBy=percent`
 
 # Response
 
