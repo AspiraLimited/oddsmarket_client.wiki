@@ -21,6 +21,11 @@ Object `Odd` was renamed to`Outcome`
 * `periodId`: removed
 * `periodIdentifier`: new field (replaces periodId)
 
+## Arbs request parameters added
+
+* `minAge`: new field
+* `maxAge`: new field
+  
 ## Arbs response fields changed
 
 * `koef` renamed to `odds`
