@@ -12,6 +12,8 @@
 
 [Push contract (Odds and BookmakerEvents updates)](Push-contract-(Websocket-API-specification)-(API-v4))
 
+[Datahealth endpoint](Get-Data-Health-(API-v4))
+
 [Arbs REST API](Get-Arbs-(API-v4))
 
 [Event Results REST API](Get-Event-Results-(API-v4))
