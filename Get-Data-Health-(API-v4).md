@@ -6,7 +6,7 @@ Data health request:
 |Parameter|Description|[Type](https://mariadb.com/kb/en/data-types/)|Required|
 |---|---|---|---|
 |apiKey|Your secret oddsmarket API key|VARCHAR|true|
-|bookmakerId|Bookmaker ID to calculate data health values|TINYINT|true|
+|bookmakerId|Bookmaker ID to calculate data health values|SMALLINT|true|
 
 ## URL example
 
