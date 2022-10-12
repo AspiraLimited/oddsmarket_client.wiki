@@ -12,24 +12,27 @@ It is also possible to include `Accept-Encoding: gzip` header in request to rece
 `/v4/bookmakers/{bookmakerIds}/arbs?apiKey={apiKey}&requiredBookmakerIds={requiredBookmakerIds}&sportIds={sportIds}&grouped={grouped}&eventId={eventId}&minPercent={minPercent}&maxPercent={maxPercent}&limit={limit}&excludedBetIds={excludedBetIds}&excludedEventIds={excludedEventIds}&excludedBkEventIds={excludedBkEventIds}&excludedArbIds={excludedArbIds}&sortBy={sortBy}&format={format}`
 
 ## Request parameters
-| Parameter | 	Description                                                                                                                       | 	 [Type](https://mariadb.com/kb/en/data-types/) |	Required |
-|------|------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|
-|apiKey| 	Your secret oddsmarket API key                                                                                                    | 	VARCHAR                                        |	true|
-|bookmakerIds| 	A list of comma-separated bookmaker ids that may be used for forming arbs                                                         | 	VARCHAR                                        |	true|
-|requiredBookmakerIds| 	A list of comma-separated bookmaker ids to filter arbs so that at least one of requiredBookmakerIds must be participant of an arb | 	VARCHAR                                        |	false|
-|sportIds| 	A list of comma-separated sport IDs                                                                                               | 	VARCHAR                                        |	false|
-|grouped| 	Group arbs by event. If `true`, only single arb with highest parcent that matches other filters is selected per event.            | 	BOOLEAN (`true` or `false`)                    |	false|
-|eventId| 	Return arbs only for specified event                                                                                              | 	BIGINT                                         |	false|
-|minPercent| 	Minimum arb percentage                                                                                                            | 	FLOAT                                          |	false|
-|maxPercent| 	Maximum arb percentage                                                                                                            | 	FLOAT                                          |	false|
-|minAge| 	Minimum arb age, in seconds                                                                                                           	| 	LONG                                          |	false|
-|maxAge| 	Maximum arb age, in seconds                                                                                                             	| 	LONG                                          |	false|
-|limit| 	Maximum number of arbs returned. The minimum value is 1, maximum is 100, default value is 20.                                     | 	INT                                            |	false|
-|excludedBetIds| 	A list of comma-separated outcome IDs that must be excluded from the search                                                       | 	TEXT                                           |	false|
-|excludedBkEventIds| 	A list of comma-separated event IDs that must be excluded from the search                                                         | 	TEXT                                           |	false|
-|excludedArbIds| 	A list of comma-separated arb hashes that must be excluded from the search                                                        | 	TEXT                                           |	false|
-|sortBy| 	Arbs sorting. See possible options in the table below.                                                                            | 	VARCHAR                                        |	false|
-|format| 	XML or JSON format. Default is JSON.          | 	VARCHAR                                        |	false|
+| Parameter            | 	Description                                                                                                                               | 	 [Type](https://mariadb.com/kb/en/data-types/) |	Required |
+|----------------------|--------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|
+| apiKey               | 	Your secret oddsmarket API key                                                                                                            | 	VARCHAR                                        |	true|
+| bookmakerIds         | 	A list of comma-separated bookmaker ids that may be used for forming arbs                                                                 | 	VARCHAR                                        |	true|
+| requiredBookmakerIds | 	A list of comma-separated bookmaker ids to filter arbs so that at least one of requiredBookmakerIds must be participant of an arb         | 	VARCHAR                                        |	false|
+| sportIds             | 	A list of comma-separated sport IDs                                                                                                       | 	VARCHAR                                        |	false|
+| grouped              | 	Group arbs by event. If `true`, only single arb with highest parcent that matches other filters is selected per event.                    | 	BOOLEAN (`true` or `false`)                    |	false|
+| onlyTwoWayArbs       | 	Show only two way arbs. If `true`, only two way arbs will be shown.                                                                       | 	BOOLEAN (`true` or `false`)                    |	false|
+| eventId              | 	Return arbs only for specified event                                                                                                      | 	BIGINT                                         |	false|
+| minPercent           | 	Minimum arb percentage                                                                                                                    | 	FLOAT                                          |	false|
+| maxPercent           | 	Maximum arb percentage                                                                                                                    | 	FLOAT                                          |	false|
+| minAge               | 	Minimum arb age, in seconds                                                                                                           	   | 	LONG                                           |	false|
+| maxAge               | 	Maximum arb age, in seconds                                                                                                             	 | 	LONG                                           |	false|
+| minMiddle            | 	Minimum middle                                                                                                         	                  | 	FLOAT                                          |	false|
+| maxMiddle            | 	Maximum middle                                                                                                          	                 | 	FLOAT                                          |	false|
+| limit                | 	Maximum number of arbs returned. The minimum value is 1, maximum is 100, default value is 20.                                             | 	INT                                            |	false|
+| excludedBetIds       | 	A list of comma-separated outcome IDs that must be excluded from the search                                                               | 	TEXT                                           |	false|
+| excludedBkEventIds   | 	A list of comma-separated event IDs that must be excluded from the search                                                                 | 	TEXT                                           |	false|
+| excludedArbIds       | 	A list of comma-separated arb hashes that must be excluded from the search                                                                | 	TEXT                                           |	false|
+| sortBy               | 	Arbs sorting. See possible options in the table below.                                                                                    | 	VARCHAR                                        |	false|
+| format               | 	XML or JSON format. Default is JSON.                                                                                                      | 	VARCHAR                                        |	false|
 
 
 ### Arbs sorting options
@@ -46,7 +49,7 @@ Possible options for arbs sorting
 
 ## URL example
 
-`https://api-pr.oddsmarket.org/v4/bookmakers/1,2,3,4,5/arbs?apiKey={your_API_key_here}&requiredBookmakerIds=1,2&sportIds=6,7&grouped=true&minPercent=1.1&maxPercent=5.5&minAge=1000&maxAge=5000&limit=20&sortBy=percent`
+`https://api-pr.oddsmarket.org/v4/bookmakers/1,2,3,4,5/arbs?apiKey={your_API_key_here}&requiredBookmakerIds=1,2&sportIds=6,7&grouped=true&onlyTwoWayArbs=false&minPercent=1.1&maxPercent=5.5&minAge=1000&maxAge=5000&limit=20&sortBy=percent`
 
 # Response
 
