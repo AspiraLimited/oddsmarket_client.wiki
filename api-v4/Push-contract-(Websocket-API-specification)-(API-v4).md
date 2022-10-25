@@ -12,6 +12,12 @@ Each message has the following structure:
 
 Supported message types are explained below in this document.
 
+Websocket endpoint URLs are different for live and prematch events:
+
+Prematch events - `wss://api-pr.oddsmarket.org/v4/odds_ws`
+
+Live events - `wss://api-lv.oddsmarket.org/v4/odds_ws`
+
 Typical websocket session workflow is explained on the diagram below:
 
 [//]: # (```mermaid)
