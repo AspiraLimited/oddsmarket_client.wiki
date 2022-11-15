@@ -196,6 +196,10 @@ message.
 | rawId        | ID of the event in bookmaker's system                                                                                                                                                                | VARCHAR         ||
 | directLink   | Shows the id of the event that can be used to contruct a URL that leads to an event                                                                                                                  | VARCHAR         ||
 | updatedAt    | Shows the timestamp when the last update was made                                                                                                                                                    | BIGINT (seconds from epoch)                  | 1652250598        |
+| homeId       | ID of bookmaker's home team                                                                                                                                                                                   | BIGINT                                        | 45626127             |
+| home         | Name of bookmaker's home team                                                                                                                                                                                 | VARCHAR                                       | J Avdeeva             |
+| awayId       | ID of bookmaker's away team                                                                                                                                                                                   | BIGINT                                        | 45626128             |
+| away         | Name of bookmaker's away team                                                                                                                                                                                 | VARCHAR                                       | L Tanasie             |
 
 Example:
 
