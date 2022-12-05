@@ -32,6 +32,7 @@ It is also possible to include `Accept-Encoding: gzip` header in request to rece
 | excludedBkEventIds   | 	A list of comma-separated event IDs that must be excluded from the search                                                                 | 	TEXT                                           |	false|
 | excludedArbIds       | 	A list of comma-separated arb hashes that must be excluded from the search                                                                | 	TEXT                                           |	false|
 | sortBy               | 	Arbs sorting. See possible options in the table below.                                                                                    | 	VARCHAR                                        |	false|
+| order                | 	Sort direction(asc,desc).                                                                                                                 | 	VARCHAR                                        |	false|
 | format               | 	XML or JSON format. Default is JSON.                                                                                                      | 	VARCHAR                                        |	false|
 
 

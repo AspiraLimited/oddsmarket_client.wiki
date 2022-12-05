@@ -28,6 +28,7 @@ Object `Odd` was renamed to`Outcome`
 * `onlyTwoWayArbs`: new field
 * `minMiddle`: new field
 * `maxMiddle`: new field
+* `order`: new field
   
 ## Arbs response fields changed
 
