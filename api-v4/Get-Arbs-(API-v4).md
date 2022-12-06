@@ -32,7 +32,6 @@ It is also possible to include `Accept-Encoding: gzip` header in request to rece
 | excludedBkEventIds   | 	A list of comma-separated event IDs that must be excluded from the search                                                                 | 	TEXT                                           |	false|
 | excludedArbIds       | 	A list of comma-separated arb hashes that must be excluded from the search                                                                | 	TEXT                                           |	false|
 | sortBy               | 	Arbs sorting. See possible options in the table below.                                                                                    | 	VARCHAR                                        |	false|
-| order                | 	Sort direction(asc,desc).                                                                                                                 | 	VARCHAR                                        |	false|
 | format               | 	XML or JSON format. Default is JSON.                                                                                                      | 	VARCHAR                                        |	false|
 
 
@@ -44,6 +43,7 @@ Possible options for arbs sorting
 |--------------------------|--------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
 | `percent` (default)      | Live, Prematch | Sorting by arb profitability. Arbs are sorted from highest percentage to lowest            |
 | `arbAge`                 | Live, Prematch | Sorting by arb age. More recent arbs will appear on top.                                   | 
+| `arbAgeDesc`             | Live, Prematch | Sorting by arb age. More recent arbs will appear on bottom.                                  | 
 | `beginningTime`          | Live, Prematch | Sorting be event start time. Arbs on events which started earlier will be returned on top. | 
 | `middleValue`            | Live, Prematch | Sorting by number of points in middle arbs                                                 |
 | `roi`                    | Prematch | Sorting by «investment profitability for period»                                           |

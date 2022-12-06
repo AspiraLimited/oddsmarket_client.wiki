@@ -28,7 +28,7 @@ Object `Odd` was renamed to`Outcome`
 * `onlyTwoWayArbs`: new field
 * `minMiddle`: new field
 * `maxMiddle`: new field
-* `order`: new field
+* `arbAgeDesc`: new 'sortBy' parameter value
   
 ## Arbs response fields changed
 
