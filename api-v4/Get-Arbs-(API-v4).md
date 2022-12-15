@@ -171,6 +171,7 @@ Possible options for arbs sorting
   "bookmakerEvents": {
     "662688997": {
       "eventId": 43093192,
+      "rawId": 123456789101112131415,
       "bookmakerId": 11,
       "bookmakerLeagueId": 114961936,
       "home": "Copil",
@@ -182,6 +183,7 @@ Possible options for arbs sorting
     },
     "662682499": {
       "eventId": 43093192,
+      "rawId": 123456789101112131415,
       "bookmakerId": 3,
       "bookmakerLeagueId": 17390027,
       "home": "Marius Copil",
@@ -279,6 +281,7 @@ Possible options for arbs sorting
 | Field             | Description                                                                                                                                                                                                     | [Type](https://mariadb.com/kb/en/data-types/) | 
 |-------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------|
 | eventId           | 	Event ID                                                                                                                                                                                                       | 	BIGINT                                       |
+| rawId             | 	ID of an event in the bookmaker's system                                                                                                                                                                                                       | 	VARCHAR                                       |
 | bookmakerId       | 	Bookmaker ID                                                                                                                                                                                                   | 	SMALLINT                                     |
 | bookmakerLeagueId | 	Bookmaker league ID                                                                                                                                                                                            | 	BIGINT                                       |
 | home              | 	Home team name                                                                                                                                                                                                 | 	VARCHAR                                      |
