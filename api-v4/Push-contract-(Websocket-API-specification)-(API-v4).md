@@ -236,10 +236,10 @@ Message contains array of "Outcome" array-objects. Mapping of array position to 
 | active                         | If true, identifies that this selection/outcome is active. If Outcome object arrives with active=false, such selection/outcome must be removed.       | BOOLEAN                                       ||
 | odds                           | Odds (price) value of this outcome in decimal format                                                                                                  | FLOAT                                         ||
 | oddsLay                        | Lay odds (price) value of the reverse outcome in decimal format. Valid only for betting exchanges. See more detailed explanation below the table.     | FLOAT                                         ||
-| isLay                          | Outcome calculated from LAY odds (exchanges only). See more detailed explanation below the table.                                                                                                   | 	BOOLEAN                                      | 	false        |
+| isLay                          | Outcome calculated from LAY odds (exchanges only). See more detailed explanation below the table.                                                     | 	BOOLEAN                                      | 	false        |
 | marketDepth                    | Amount of best bid/ask position on exchange                                                                                                           | FLOAT                                         ||
 | directLink                     | Data which can be used to construct link to the selection/outcome at the sportsbook's/exchange's website                                              | VARCHAR                                       ||
-| updatedAt                      | Update date/time                                                                                                                                      | BIGINT (seconds from epoch)              | 1660058187 |
+| updatedAt                      | Update date/time                                                                                                                                      | BIGINT (milliseconds since epoch)             | 1660058187000 |
 
 Example:
 
