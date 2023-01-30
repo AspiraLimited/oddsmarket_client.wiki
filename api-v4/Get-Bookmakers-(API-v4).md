@@ -21,7 +21,7 @@ The `/v4/bookmakers` endpoint allows you to get a list of bookmakers available i
 | Name     | Description  | [Type](https://mariadb.com/kb/en/data-types/) | Example         |
 |------------|----------|-------------------|---------|
 | id         | ID of the bookmaker in our system         | SMALLINT        | 1                 |
-| name | Name of the bookmaker in our system | STRING | Pinnacle |
+| name | Name of the bookmaker in our system | STRING | Bookmaker1 |
 
 3) Sign up to the odds feed of all bookmakers you are interested in.
 
