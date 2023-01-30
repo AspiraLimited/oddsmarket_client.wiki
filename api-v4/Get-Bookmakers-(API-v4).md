@@ -10,7 +10,7 @@ The `/v4/bookmakers` endpoint allows you to get a list of bookmakers available i
         [
             {
                 "id":"1",
-                "name":"Pinnacle"
+                "name":"bookmaker1"
             },
             ...
         ]
