@@ -20,6 +20,8 @@ Response example:
     {
         "id": 41322029,
         "name": "UCAM Murcia - CAI Zaragoza",
+        "homeId": 23131,
+        "awayId": 343225,
         "sportId": 2,
         "leagueId": 4729,
         "startDatetime": 1652553900000
@@ -30,11 +32,13 @@ Response example:
 
 ## Event object fields specification
 
-| Name     | Description                                     | [Type](https://mariadb.com/kb/en/data-types/) | Example                    |
-|----------|-------------------------------------------------|---|------|
-| id       | Internal ID of a sports event in our system     | BIGINT         | 41322029                   |
-| name     | Internal name of a sports event in our system   | VARCHAR      | UCAM Murcia - CAI Zaragoza |
-| sportId  | [Sport ID](Get-Sports-(API-v4))                         | SHORTINT     | 2                          |
-| leagueId | Internal [league ID](Get-Leagues-(API-v4)) in our system | INT          | 4729                        |
-| startDatetime  | Planned date/time of match start                | BIGINT (milliseconds from epoch)                  | 1652553900000 |
+| Name          | Description                                              | [Type](https://mariadb.com/kb/en/data-types/) | Example                    |
+|---------------|----------------------------------------------------------|-----------------------------------------------|----------------------------|
+| id            | Internal ID of a sports event in our system              | BIGINT                                        | 41322029                   |
+| name          | Internal name of a sports event in our system            | VARCHAR                                       | UCAM Murcia - CAI Zaragoza |
+| homeId        | Internal ID of home team in our system                   | INT                                           | 23131                      |
+| awayId        | Internal ID of away team in our system                   | INT                                           | 343225                     |
+| sportId       | [Sport ID](Get-Sports-(API-v4))                          | SHORTINT                                      | 2                          |
+| leagueId      | Internal [league ID](Get-Leagues-(API-v4)) in our system | INT                                           | 4729                       |
+| startDatetime | Planned date/time of match start                         | BIGINT (milliseconds from epoch)              | 1652553900000              |
 
