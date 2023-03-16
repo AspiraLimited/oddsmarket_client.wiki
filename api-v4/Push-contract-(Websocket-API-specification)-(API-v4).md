@@ -207,8 +207,8 @@ message.
 | home         | Name of home team taken from the bookmaker                                                                                                                                                                    | VARCHAR                                       | J Avdeeva             |
 | awayId       | Internal ID of away team taken from the bookmaker                                                                                                                                                             | BIGINT                                        | 45626128              |
 | away         | Name of away team taken from the bookmaker                                                                                                                                                                    | VARCHAR                                       | L Tanasie             |
-| eventHomeId  | Internal ID of home team in our system                                                                                                                                                                        | INT                                           | 1944070               |
-| eventAwayId  | Internal ID of away team in our system                                                                                                                                                                        | INT                                           | 234123                |
+| eventHomeId  | Internal ID of home team in our system. It's the same as value of homeId field of [internal event](Get-Internal-Events-(API-v4)) object referred by eventId.                                                  | INT                                           | 1944070               |
+| eventAwayId  | Internal ID of away team in our system. It's the same as value of awayId field of [internal event](Get-Internal-Events-(API-v4)) object referred by eventId.                                                  | INT                                           | 234123                |
 
 Example:
 
