@@ -16,6 +16,12 @@
 | 2                       | 7 (Soccer)     | **2 time**         |
 | 2                       | 6 (Hockey)     | **2 period**       |
 
+## Table of period names and identifiers by each sport
+
+Up-to-date table of periods is maintained in the document below:
+
+https://docs.google.com/spreadsheets/d/1m_o1cPBYmoifL9hVRDzGeFsR07AC7yncuokSK-DGQxc/edit?usp=sharing
+
 ## Algorithmic period name generation
 
 The method for converting identifier + sportId in periodName presented below (JAVA):
