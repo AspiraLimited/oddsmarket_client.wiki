@@ -1,0 +1,55 @@
+Avg value request:
+
+* Live: `GET https://api-lv.oddsmarket.org/v4/avg_value_by_foreign_betid`
+* Prematch: `GET https://api-pr.oddsmarket.org/v4/avg_value_by_foreign_betid`
+
+## Request parameters
+
+| Parameter              | Description                          | [Type](https://mariadb.com/kb/en/data-types/) | Required |
+|------------------------|--------------------------------------|-----------------------------------------------|----------|
+| apiKey                 | Your secret oddsmarket API key       | VARCHAR                                       | true     |
+| averageLineBookmakerId | Average Line Bookmaker ID            | SMALLINT                                      | true     |
+| rawIdOriginBookmakerId | Origin Bookmaker ID                  | SMALLINT                                      | true     |
+| rawEventId             | Event ID at the original bookmaker   | VARCHAR                                       | true     |
+| rawBetId               | Outcome ID at the original bookmaker | VARCHAR                                       | true     |
+
+## URL example
+
+`https://api-lv.oddsmarket.org/v4/data_health?apiKey=YOUR_API_KEY&averageLineBookmakerId=200&rawIdOriginBookmakerId=1&rawEventId=E130&rawBetId=B2302`
+
+## Response example
+
+### Success
+```json
+{
+  "status": "SUCCESS",
+  "odds": 1.657143
+}
+```
+
+### Failure
+```json
+{
+  "status": "OUTCOME_NOT_FOUND"
+}
+```
+
+## Response schema
+
+| Field  | Description                              | [Type](https://mariadb.com/kb/en/data-types/) |
+|--------|------------------------------------------|-----------------------------------------------|
+| status | [Query status code](#query-status-codes) | VARCHAR                                       |
+| odds   | Odds (price)                             | FLOAT                                         |
+
+### Query status codes
+
+| Code                                                 | Description                                                 |
+|------------------------------------------------------|-------------------------------------------------------------|
+| SUCCESS                                              | OK                                                          |
+| FAILURE                                              | Internal server error                                       |
+| INVALID_BOOKMAKER_ID                                 | Specified bookmaker id is not an average line bookmaker     |
+| BOOKMAKER_EVENT_NOT_FOUND                            | Event not found by specified rawEventId                     |
+| EVENT_ID_NOT_FOUND                                   | Bookmaker event is not linked to out internal event         |
+| BOOKMAKER_HAS_NO_BOOKMAKER_EVENTS_LINKED_TO_EVENT_ID | Average line bookmaker has no linked events to the event id |
+| OUTCOME_NOT_FOUND                                    | Outcome not found by specified rawBetId                     |
+| AMBIGUOUS_OUTCOME_FOUND                              | Ambiguous outcome found by specified rawBetId               |
