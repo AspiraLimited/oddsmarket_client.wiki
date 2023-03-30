@@ -18,7 +18,7 @@ Avg value request:
 
 ## URL example
 
-`https://api-lv.oddsmarket.org/v4/data_health?apiKey=YOUR_API_KEY&averageLineBookmakerId=200&eventId=389660202&marketAndBetTypeId=1&marketAndBetTypeParam=0.0&periodIdentifier=-1&playerId1=0&playerId2=0`
+`https://api-lv.oddsmarket.org/v4/avg_value?apiKey=YOUR_API_KEY&averageLineBookmakerId=200&eventId=389660202&marketAndBetTypeId=1&marketAndBetTypeParam=0.0&periodIdentifier=-1&playerId1=0&playerId2=0`
 
 ## Response example
 

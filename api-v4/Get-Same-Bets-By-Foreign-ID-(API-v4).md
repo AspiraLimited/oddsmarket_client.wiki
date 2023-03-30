@@ -1,7 +1,7 @@
 Avg value request:
 
-* Live: `GET https://api-lv.oddsmarket.org/v4/avg_value_by_foreign_betid`
-* Prematch: `GET https://api-pr.oddsmarket.org/v4/avg_value_by_foreign_betid`
+* Live: `GET https://api-lv.oddsmarket.org/v4/same_bets_by_foreign_betid`
+* Prematch: `GET https://api-pr.oddsmarket.org/v4/same_bets_by_foreign_betid`
 
 ## Request parameters
 
@@ -16,7 +16,7 @@ Avg value request:
 
 ## URL example
 
-`https://api-lv.oddsmarket.org/v4/data_health?apiKey=YOUR_API_KEY&bookmakerIds=2,3&rawIdOriginBookmakerId=1&rawEventId=E130&rawBetId=B2302&side=BACK`
+`https://api-lv.oddsmarket.org/v4/same_bets_by_foreign_betid?apiKey=YOUR_API_KEY&bookmakerIds=2,3&rawIdOriginBookmakerId=1&rawEventId=E130&rawBetId=B2302&side=BACK`
 
 ## Response example
 
