@@ -18,11 +18,7 @@
 
 [Event Results REST API](Get-Event-Results-(API-v4))
 
-[Avg Value](Get-Avg-Value-(API-v4))
-
-[Avg Value by Foreign ID](Get-Avg-Value-By-Foreign-ID-(API-v4))
-
-[Same Bets by Foreign ID](Get-Same-Bets-By-Foreign-ID-(API-v4))
+[BetsProtector REST API](BetsProtector-API-(API-v4))
 
 ### REST dictionaries
 
