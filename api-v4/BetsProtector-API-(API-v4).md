@@ -14,11 +14,12 @@ bookmakers. The odds in Avgline are calculated using odds of other bookmakers.
 Each Avgline has different set of underlying bookies and their weights configured for each sport.
 
 It is possible to use Oddsmarket eventId and outcome-identifying parameters to get Avgline odds:
-[Getting Avgline Odds](Getting-Avgline-Odds-(API-v4))
+
+**[Getting Avgline Odds](Getting-Avgline-Odds-(API-v4))**
 
 As well, it is possible to use IDs of other bookmaker, such as your own or your data provider.
 
-[Getting Avgline Odds By Foreign ID](Getting-Avgline-Odds-By-Foreign-ID-(API-v4))
+**[Getting Avgline Odds By Foreign ID](Getting-Avgline-Odds-By-Foreign-ID-(API-v4))**
 
 # Other bookmakers odds retrieval
 
@@ -26,4 +27,4 @@ Get odds from specified bookmakers for a specific event and outcome. Use IDs of 
 your data provider.
 For exchanges also market liquidity is returned, and also LAY side can be queried.
 
-[Getting Odds By Foreign ID](Getting-Odds-By-Foreign-ID-(API-v4))
+**[Getting Odds By Foreign ID](Getting-Odds-By-Foreign-ID-(API-v4))**
