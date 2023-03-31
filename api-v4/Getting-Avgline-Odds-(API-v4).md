@@ -10,7 +10,7 @@ The endpoint allows you to get odds from specified Avgline for a specific event 
 | Parameter              | Description                                                             | [Type](https://mariadb.com/kb/en/data-types/) | Required |
 |------------------------|-------------------------------------------------------------------------|-----------------------------------------------|----------|
 | apiKey                 | Your secret oddsmarket API key                                          | VARCHAR                                       | true     |
-| averageLineBookmakerId | Average Line Bookmaker ID                                               | SMALLINT                                      | true     |
+| averageLineBookmakerId | Average Line [Bookmaker ID](Get-Bookmakers-(API-v4))                    | SMALLINT                                      | true     |
 | eventId                | Internal ID of a sports event in our system                             | BIGINT                                        | true     |
 | marketAndBetTypeId     | Internal ID of an [outcome type](Get-Outcome-Types-(API-v4))            | SMALLINT                                      | true     |
 | marketAndBetTypeParam  | Parameter value for some outcome types (such as handicaps, totals, etc) | FLOAT                                         | true     |

@@ -8,13 +8,13 @@ identified by eventId and outcomeId of specific bookmaker.
 
 ## Request parameters
 
-| Parameter              | Description                                          | [Type](https://mariadb.com/kb/en/data-types/) | Required |
-|------------------------|------------------------------------------------------|-----------------------------------------------|----------|
-| apiKey                 | Your secret oddsmarket API key                       | VARCHAR                                       | true     |
-| averageLineBookmakerId | Average Line Bookmaker ID                            | SMALLINT                                      | true     |
-| rawIdOriginBookmakerId | Bookmaker ID which is origin of rawEventId, rawBetId | SMALLINT                                      | true     |
-| rawEventId             | Event ID at the IDs origin bookmaker                 | VARCHAR                                       | true     |
-| rawBetId               | Outcome ID at the IDs origin bookmaker               | VARCHAR                                       | true     |
+| Parameter              | Description                                                                     | [Type](https://mariadb.com/kb/en/data-types/) | Required |
+|------------------------|---------------------------------------------------------------------------------|-----------------------------------------------|----------|
+| apiKey                 | Your secret oddsmarket API key                                                  | VARCHAR                                       | true     |
+| averageLineBookmakerId | Average Line [Bookmaker ID](Get-Bookmakers-(API-v4))                            | SMALLINT                                      | true     |
+| rawIdOriginBookmakerId | [Bookmaker ID](Get-Bookmakers-(API-v4)) which is origin of rawEventId, rawBetId | SMALLINT                                      | true     |
+| rawEventId             | Event ID at the IDs origin bookmaker                                            | VARCHAR                                       | true     |
+| rawBetId               | Outcome ID at the IDs origin bookmaker                                          | VARCHAR                                       | true     |
 
 ## URL example
 
