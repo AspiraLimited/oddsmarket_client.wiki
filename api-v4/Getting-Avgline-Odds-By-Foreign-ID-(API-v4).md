@@ -1,4 +1,7 @@
-Avg value request:
+The endpoint allows you to get odds from specified Avgline for a specific event and outcome 
+identified by eventId and outcomeId of specified bookmaker.
+
+## Request URLs
 
 * Live: `GET https://api-lv.oddsmarket.org/v4/avg_value_by_foreign_betid`
 * Prematch: `GET https://api-pr.oddsmarket.org/v4/avg_value_by_foreign_betid`

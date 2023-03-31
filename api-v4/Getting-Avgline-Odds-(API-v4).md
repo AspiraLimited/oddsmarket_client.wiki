@@ -1,11 +1,6 @@
-This endpoint is a part of Oddsmarket's Bets Protector API.
-Oddsmarket calculates and provides feeds for a set of "Avgline" (Average Line) 
-bookmakers. The odds in Avgline are calculated using odds of other bookmakers.
-Each sport has different set of underlying bookies and their weights.
-
 The endpoint allows you to get odds from specified Avgline for a specific event and outcome. 
 
-Avg value request:
+## Request URLs
 
 * Live: `GET https://api-lv.oddsmarket.org/v4/avg_value`
 * Prematch: `GET https://api-pr.oddsmarket.org/v4/avg_value`
