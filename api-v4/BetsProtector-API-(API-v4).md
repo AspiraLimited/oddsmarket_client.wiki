@@ -17,7 +17,7 @@ It is possible to use Oddsmarket eventId and outcome-identifying parameters to g
 
 **[Getting Avgline Odds](Getting-Avgline-Odds-(API-v4))**
 
-As well, it is possible to use IDs of other bookmaker, such as your own or your data provider.
+As well, it is possible to use IDs of other bookmaker, such as your own or your data provider:
 
 **[Getting Avgline Odds By Foreign ID](Getting-Avgline-Odds-By-Foreign-ID-(API-v4))**
 
