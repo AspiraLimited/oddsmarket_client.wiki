@@ -1,5 +1,5 @@
 The endpoint allows you to get odds from specified bookies for a specific event and outcome
-identified by eventId and outcomeId of specified bookmaker.
+identified by eventId and outcomeId of specific bookmaker.
 
 ## Request URLs
 
