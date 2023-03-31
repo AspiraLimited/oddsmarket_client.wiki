@@ -64,14 +64,14 @@ Avg value request:
 
 ### Query status codes
 
-| Code                                                 | Description                                                 |
-|------------------------------------------------------|-------------------------------------------------------------|
-| SUCCESS                                              | OK                                                          |
-| FAILURE                                              | Internal server error                                       |
-| BOOKMAKER_EVENT_NOT_FOUND                            | Event not found by specified rawEventId                     |
-| EVENT_ID_NOT_FOUND                                   | Bookmaker event is not linked to out internal event         |
-| OUTCOME_NOT_FOUND                                    | Outcome not found by specified rawBetId                     |
-| AMBIGUOUS_OUTCOME_FOUND                              | Ambiguous outcome found by specified rawBetId               |
+| Code                                                 | Description                                         |
+|------------------------------------------------------|-----------------------------------------------------|
+| SUCCESS                                              | OK                                                  |
+| FAILURE                                              | Internal server error                               |
+| BOOKMAKER_EVENT_NOT_FOUND                            | Event not found by specified rawEventId             |
+| EVENT_ID_NOT_FOUND                                   | Bookmaker event is not linked to our internal event |
+| OUTCOME_NOT_FOUND                                    | Outcome not found by specified rawBetId             |
+| AMBIGUOUS_OUTCOME_FOUND                              | Ambiguous outcome found by specified rawBetId       |
 
 ### Result status codes
 

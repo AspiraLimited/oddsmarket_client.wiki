@@ -49,7 +49,7 @@ Avg value request:
 | FAILURE                                              | Internal server error                                       |
 | INVALID_BOOKMAKER_ID                                 | Specified bookmaker id is not an average line bookmaker     |
 | BOOKMAKER_EVENT_NOT_FOUND                            | Event not found by specified rawEventId                     |
-| EVENT_ID_NOT_FOUND                                   | Bookmaker event is not linked to out internal event         |
+| EVENT_ID_NOT_FOUND                                   | Bookmaker event is not linked to our internal event         |
 | BOOKMAKER_HAS_NO_BOOKMAKER_EVENTS_LINKED_TO_EVENT_ID | Average line bookmaker has no linked events to the event id |
 | OUTCOME_NOT_FOUND                                    | Outcome not found by specified rawBetId                     |
 | AMBIGUOUS_OUTCOME_FOUND                              | Ambiguous outcome found by specified rawBetId               |
