@@ -1,6 +1,6 @@
 BetsProtector API allows to get aggregated information about specific outcome in specific event.
 When player's bet request is received and bookmaker has some time to decide whether to confirm
-or decline the bet, BetsProtector can improve the quality of such decision. Oddsmarket API can
+or decline the bet, BetsProtector can improve the quality of such decision. BetsProtector API can
 provide information about:
 
 * the odds of other bookies
