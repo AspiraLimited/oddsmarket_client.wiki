@@ -112,11 +112,11 @@ identified by eventId and outcomeId of specific bookmaker.
 
 ### AvgLine object
 
-| Field        |                                                                                                             | Description              | [Type](https://mariadb.com/kb/en/data-types/) |
-|--------------|:------------------------------------------------------------------------------------------------------------|--------------------------|-----------------------------------------------|
-| odds         |                                                                                                             | Calculated odds          | [AvgLine odds object](#avgline-odds-object)   |
-| oddsOpposite |                                                                                                             | Calculated odds opposite | [AvgLine odds object](#avgline-odds-object)   |
-| arbPercent   | Arb percentage. True when a positive value ( ((myOdds * oddsOpposite / (myOdds + oddsOpposite) - 1) * 100 ) | FLOAT                    |
+| Field        | Description                                                                                                 | [Type](https://mariadb.com/kb/en/data-types/) |
+|--------------|-------------------------------------------------------------------------------------------------------------|-----------------------------------------------|
+| odds         | Calculated odds                                                                                             | [AvgLine odds object](#avgline-odds-object)   |
+| oddsOpposite | Calculated odds opposite                                                                                    | [AvgLine odds object](#avgline-odds-object)   |
+| arbPercent   | Arb percentage. True when a positive value ( ((myOdds * oddsOpposite / (myOdds + oddsOpposite) - 1) * 100 ) | FLOAT                                         |
 
 ### AvgLine odds object
 
