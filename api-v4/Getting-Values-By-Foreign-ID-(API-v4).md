@@ -83,13 +83,13 @@ identified by eventId and outcomeId of specific bookmaker.
 
 ### Bookmaker object
 
-| Field        | Description                                                                                                 | [Type](https://mariadb.com/kb/en/data-types/) |
-|--------------|-------------------------------------------------------------------------------------------------------------|-----------------------------------------------|
-| status       | [Result status code](#result-status-codes)                                                                  | VARCHAR                                       |
-| odds         | Odds (price)                                                                                                | [Odds object](#odds-object)                   |
-| oddsOpposite | Odds opposite                                                                                               | [Odds object](#odds-object)                   |
-| arbPercent   | Arb percentage. True when a positive value ( ((myOdds * oddsOpposite / (myOdds + oddsOpposite) - 1) * 100 ) | FLOAT                                         |
-| liveScore    | Live score info                                                                                             | [Live score object](#live-score-object)       |
+| Field        | Description                                                                                                                                         | [Type](https://mariadb.com/kb/en/data-types/) |
+|--------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------|
+| status       | [Result status code](#result-status-codes)                                                                                                          | VARCHAR                                       |
+| odds         | Odds (price)                                                                                                                                        | [Odds object](#odds-object)                   |
+| oddsOpposite | Odds opposite                                                                                                                                       | [Odds object](#odds-object)                   |
+| arbPercent   | Value reflects the percentage of arb profit. Following formula is used for calculation: (myOdds * oddsOpposite / (myOdds + oddsOpposite) - 1) * 100 | FLOAT                                         |
+| liveScore    | Live score info                                                                                                                                     | [Live score object](#live-score-object)       |
 
 ### Odds object
 
@@ -112,11 +112,11 @@ identified by eventId and outcomeId of specific bookmaker.
 
 ### AvgLine object
 
-| Field        | Description                                                                                                 | [Type](https://mariadb.com/kb/en/data-types/) |
-|--------------|-------------------------------------------------------------------------------------------------------------|-----------------------------------------------|
-| odds         | Calculated odds                                                                                             | [AvgLine odds object](#avgline-odds-object)   |
-| oddsOpposite | Calculated odds opposite                                                                                    | [AvgLine odds object](#avgline-odds-object)   |
-| arbPercent   | Arb percentage. True when a positive value ( ((myOdds * oddsOpposite / (myOdds + oddsOpposite) - 1) * 100 ) | FLOAT                                         |
+| Field        | Description                                                                                                                                         | [Type](https://mariadb.com/kb/en/data-types/) |
+|--------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------|
+| odds         | Calculated odds                                                                                                                                     | [AvgLine odds object](#avgline-odds-object)   |
+| oddsOpposite | Calculated odds opposite                                                                                                                            | [AvgLine odds object](#avgline-odds-object)   |
+| arbPercent   | Value reflects the percentage of arb profit. Following formula is used for calculation: (myOdds * oddsOpposite / (myOdds + oddsOpposite) - 1) * 100 | FLOAT                                         |
 
 ### AvgLine odds object
 
