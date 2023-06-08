@@ -76,10 +76,10 @@ identified by eventId and outcomeId of specific bookmaker.
 
 ### Result object
 
-| Field              | Description                 | [Type](https://mariadb.com/kb/en/data-types/)                             |
-|--------------------|-----------------------------|---------------------------------------------------------------------------|
-| bookmakers         | Bookmaker results container | Map from bookmaker ID (SMALLINT) to [Bookmaker object](#bookmaker-object) |
-| avgLineCalculation | AvgLine calculation result  | [AvgLine object](#avgline-object)                                         |
+| Field              | Description                             | [Type](https://mariadb.com/kb/en/data-types/)                             |
+|--------------------|-----------------------------------------|---------------------------------------------------------------------------|
+| bookmakers         | Bookmaker results container             | Map from bookmaker ID (SMALLINT) to [Bookmaker object](#bookmaker-object) |
+| avgLineCalculation | Calculated data for selected bookmakers | [AvgLine object](#avgline-object)                                         |
 
 ### Bookmaker object
 
