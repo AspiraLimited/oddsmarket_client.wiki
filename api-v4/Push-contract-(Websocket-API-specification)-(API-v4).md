@@ -148,7 +148,7 @@ Example:
 {
   "cmd": "fields",
   "msg": {
-    "BookmakerEvent": ["id", "bookmakerId", "active", "eventId", "name", "swapTeams", "currentScore", "startedAt", "sportId", "sportName", "leagueName", "rawId", "directLink", "updatedAt", "homeId", "awayId", "home", "away", "leagueId", "eventHomeId", "eventAwayId", "players"],
+    "BookmakerEvent": ["id", "bookmakerId", "active", "eventId", "name", "swapTeams", "currentScore", "startedAt", "sportId", "sportName", "leagueName", "rawId", "directLink", "updatedAt", "homeId", "awayId", "home", "away", "leagueId", "eventHomeId", "eventAwayId", "eventHome", "eventAway", "players"],
     "Outcome": ["id", "bookmakerEventId", "periodIdentifier", "periodName", "marketAndBetTypeId", "marketAndBetTypeParameterValue", "playerId1", "playerName1", "playerId2", "playerName2", "active", "odds", "oddsLay", "isLay", "marketDepth", "directLink", "updatedAt"],
     "Player": ["id", "name"]
   }
@@ -211,6 +211,8 @@ message.
 | away         | Name of away team taken from the bookmaker                                                                                                                                                                    | VARCHAR                                       | L Tanasie                          |
 | eventHomeId  | Internal ID of home team in our system. It's the same as value of homeId field of [internal event](Get-Internal-Events-(API-v4)) object referred by eventId.                                                  | INT                                           | 1944070                            |
 | eventAwayId  | Internal ID of away team in our system. It's the same as value of awayId field of [internal event](Get-Internal-Events-(API-v4)) object referred by eventId.                                                  | INT                                           | 234123                             |
+| eventHome    | Name of home team in our system                                                                                                                                                                               | VARCHAR                                       | J Avdeeva                          |
+| eventAway    | Name of away team in out system                                                                                                                                                                               | VARCHAR                                       | L Tanasie                          |
 | players      | List of [Player](#player-object-fields) objects                                                                                                                                                               | PLAYER[]                                      | 3722599, "Djokovic, Novak" |
 
 #### `Player` object fields:
@@ -226,7 +228,7 @@ Example:
 {
   "cmd": "bookmaker_events",
   "msg": [
-    [897150922, 273, true, 392402797, "French Open 2023 - Outright", false, null, 1685232000, 8, "Tennis", "France. French Open", "", "176371734057897984", 1685041552, 239518376721, 239518376019, "French Open 2023", "Outright", 25534, 1951092, 1951094, [[3731592, "Zverev, Alexander"], [3722599, "Djokovic, Novak"]]]
+    [897150922, 273, true, 392402797, "French Open 2023 - Outright", false, null, 1685232000, 8, "Tennis", "France. French Open", "", "176371734057897984", 1685041552, 239518376721, 239518376019, "French Open 2023", "Outright", 25534, 1951092, 1951094, "French Open 2023", "Outright", [[3731592, "Zverev, Alexander"], [3722599, "Djokovic, Novak"]]]
   ]
 }
 ```
