@@ -3,8 +3,8 @@ identified by eventId and outcomeId of specific bookmaker.
 
 ## Request URLs
 
-* Live: `GET https://api-lv.oddsmarket.org/v4/values_by_foreign_betid`
-* Prematch: `GET https://api-pr.oddsmarket.org/v4/values_by_foreign_betid`
+* Live: `GET https://api-lv.oddsmarket.org/v4/all_outcome_info_by_foreign_betid`
+* Prematch: `GET https://api-pr.oddsmarket.org/v4/all_outcome_info_by_foreign_betid`
 
 ## Request parameters
 
@@ -20,7 +20,7 @@ identified by eventId and outcomeId of specific bookmaker.
 
 ## URL example
 
-`https://api-lv.oddsmarket.org/v4/values_by_foreign_betid?apiKey=YOUR_API_KEY&bookmakerIds=4,5,8,11&bookmakerWeightById=4:4.5,5:3,11:8&rawIdOriginBookmakerId=1&rawEventId=E130&rawBetId=B2302&myOdds=1.5`
+`https://api-lv.oddsmarket.org/v4/all_outcome_info_by_foreign_betid?apiKey=YOUR_API_KEY&bookmakerIds=4,5,8,11&bookmakerWeightById=4:4.5,5:3,11:8&rawIdOriginBookmakerId=1&rawEventId=E130&rawBetId=B2302&myOdds=1.5`
 
 ## Response example
 
