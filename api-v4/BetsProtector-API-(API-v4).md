@@ -23,6 +23,11 @@ As well, it is possible to use IDs of other bookmaker, such as your own or your 
 
 # Other bookmakers odds retrieval
 
+Getting odds, arbs, average odds from specified bookies for a specific event and outcome
+identified by eventId and outcomeId of specific bookmaker.
+
+**[Getting Odds, Arbs, Average Odds By Foreign ID](Getting-odds,-arbs,-average-odds-by-foreign-ID---all-in-one-response-(API-v4))**
+
 Get odds from specified bookmakers for a specific event and outcome. Use IDs of other bookmaker, such as your own or
 your data provider.
 For exchanges also market liquidity is returned, and also LAY side can be queried.
