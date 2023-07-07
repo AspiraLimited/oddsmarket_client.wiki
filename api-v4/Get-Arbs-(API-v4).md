@@ -12,41 +12,41 @@ It is also possible to include `Accept-Encoding: gzip` header in request to rece
 `/v4/bookmakers/{bookmakerIds}/arbs?apiKey={apiKey}&requiredBookmakerIds={requiredBookmakerIds}&sportIds={sportIds}&grouped={grouped}&eventId={eventId}&minPercent={minPercent}&maxPercent={maxPercent}&limit={limit}&excludedBetIds={excludedBetIds}&excludedEventIds={excludedEventIds}&excludedBkEventIds={excludedBkEventIds}&excludedArbIds={excludedArbIds}&sortBy={sortBy}&format={format}`
 
 ## Request parameters
-| Parameter            | 	Description                                                                                                                               | 	 [Type](https://mariadb.com/kb/en/data-types/) |	Required |
-|----------------------|--------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|
-| apiKey               | 	Your secret oddsmarket API key                                                                                                            | 	VARCHAR                                        |	true|
-| bookmakerIds         | 	A list of comma-separated bookmaker ids that may be used for forming arbs                                                                 | 	VARCHAR                                        |	true|
-| requiredBookmakerIds | 	A list of comma-separated bookmaker ids to filter arbs so that at least one of requiredBookmakerIds must be participant of an arb         | 	VARCHAR                                        |	false|
-| sportIds             | 	A list of comma-separated sport IDs                                                                                                       | 	VARCHAR                                        |	false|
-| grouped              | 	Group arbs by event. If `true`, only single arb with highest parcent that matches other filters is selected per event.                    | 	BOOLEAN (`true` or `false`)                    |	false|
-| onlyTwoWayArbs       | 	Show only two way arbs. If `true`, only two way arbs will be shown.                                                                       | 	BOOLEAN (`true` or `false`)                    |	false|
-| eventId              | 	Return arbs only for specified event                                                                                                      | 	BIGINT                                         |	false|
-| minPercent           | 	Minimum arb percentage                                                                                                                    | 	FLOAT                                          |	false|
-| maxPercent           | 	Maximum arb percentage                                                                                                                    | 	FLOAT                                          |	false|
-| minAge               | 	Minimum arb age, in seconds                                                                                                           	   | 	LONG                                           |	false|
-| maxAge               | 	Maximum arb age, in seconds                                                                                                             	 | 	LONG                                           |	false|
-| minMiddle            | 	Minimum middle                                                                                                         	                  | 	FLOAT                                          |	false|
-| maxMiddle            | 	Maximum middle                                                                                                          	                 | 	FLOAT                                          |	false|
-| limit                | 	Maximum number of arbs returned. The minimum value is 1, maximum is 100, default value is 20.                                             | 	INT                                            |	false|
-| excludedBetIds       | 	A list of comma-separated outcome IDs that must be excluded from the search                                                               | 	TEXT                                           |	false|
-| excludedBkEventIds   | 	A list of comma-separated event IDs that must be excluded from the search                                                                 | 	TEXT                                           |	false|
-| excludedArbIds       | 	A list of comma-separated arb hashes that must be excluded from the search                                                                | 	TEXT                                           |	false|
-| sortBy               | 	Arbs sorting. See possible options in the table below.                                                                                    | 	VARCHAR                                        |	false|
-| format               | 	XML or JSON format. Default is JSON.                                                                                                      | 	VARCHAR                                        |	false|
+| Parameter            | 	Description                                                                                                                               | 	 [Type](https://mariadb.com/kb/en/data-types/) | 	Required |
+|----------------------|--------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------|-----------|
+| apiKey               | 	Your secret oddsmarket API key                                                                                                            | 	VARCHAR                                        | 	true     |
+| bookmakerIds         | 	A list of comma-separated bookmaker ids that may be used for forming arbs                                                                 | 	VARCHAR                                        | 	true     |
+| requiredBookmakerIds | 	A list of comma-separated bookmaker ids to filter arbs so that at least one of requiredBookmakerIds must be participant of an arb         | 	VARCHAR                                        | 	false    |
+| sportIds             | 	A list of comma-separated sport IDs                                                                                                       | 	VARCHAR                                        | 	false    |
+| grouped              | 	Group arbs by event. If `true`, only single arb with highest parcent that matches other filters is selected per event.                    | 	BOOLEAN (`true` or `false`)                    | 	false    |
+| onlyTwoWayArbs       | 	Show only two way arbs. If `true`, only two way arbs will be shown.                                                                       | 	BOOLEAN (`true` or `false`)                    | 	false    |
+| eventId              | 	Return arbs only for specified event                                                                                                      | 	BIGINT                                         | 	false    |
+| minPercent           | 	Minimum arb percentage                                                                                                                    | 	FLOAT                                          | 	false    |
+| maxPercent           | 	Maximum arb percentage                                                                                                                    | 	FLOAT                                          | 	false    |
+| minAge               | 	Minimum arb age, in seconds                                                                                                           	   | 	LONG                                           | 	false    |
+| maxAge               | 	Maximum arb age, in seconds                                                                                                             	 | 	LONG                                           | 	false    |
+| minMiddle            | 	Minimum middle                                                                                                         	                  | 	FLOAT                                          | 	false    |
+| maxMiddle            | 	Maximum middle                                                                                                          	                 | 	FLOAT                                          | 	false    |
+| limit                | 	Maximum number of arbs returned. The minimum value is 1, maximum is 100, default value is 20.                                             | 	INT                                            | 	false    |
+| excludedBetIds       | 	A list of comma-separated outcome IDs that must be excluded from the search                                                               | 	TEXT                                           | 	false    |
+| excludedBkEventIds   | 	A list of comma-separated event IDs that must be excluded from the search                                                                 | 	TEXT                                           | 	false    |
+| excludedArbIds       | 	A list of comma-separated arb hashes that must be excluded from the search                                                                | 	TEXT                                           | 	false    |
+| sortBy               | 	Arbs sorting. See possible options in the table below.                                                                                    | 	VARCHAR                                        | 	false    |
+| format               | 	XML or JSON format. Default is JSON.                                                                                                      | 	VARCHAR                                        | 	false    |
 
 
 ### Arbs sorting options
 
 Possible options for arbs sorting
 
-| 'sortBy' parameter value | Applicable to                                                                              | Explanation                                                                                |
-|--------------------------|--------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
+| 'sortBy' parameter value | Applicable to  | Explanation                                                                                |
+|--------------------------|----------------|--------------------------------------------------------------------------------------------|
 | `percent` (default)      | Live, Prematch | Sorting by arb profitability. Arbs are sorted from highest percentage to lowest            |
 | `arbAge`                 | Live, Prematch | Sorting by arb age. More recent arbs will appear on top.                                   | 
-| `arbAgeDesc`             | Live, Prematch | Sorting by arb age. More recent arbs will appear on bottom.                                  | 
+| `arbAgeDesc`             | Live, Prematch | Sorting by arb age. More recent arbs will appear on bottom.                                | 
 | `beginningTime`          | Live, Prematch | Sorting be event start time. Arbs on events which started earlier will be returned on top. | 
 | `middleValue`            | Live, Prematch | Sorting by number of points in middle arbs                                                 |
-| `roi`                    | Prematch | Sorting by «investment profitability for period»                                           |
+| `roi`                    | Prematch       | Sorting by «investment profitability for period»                                           |
 
 ## URL example
 
@@ -98,7 +98,8 @@ Possible options for arbs sorting
       "name": "Copil, Marius - Vacherot, Valentin",
       "homeId": 12279,
       "awayId": 446889,
-      "startDatetime": 1659949800000
+      "startDatetime": 1659949800000,
+      "status": 10
     }
   },
   "leagues": {
@@ -179,7 +180,8 @@ Possible options for arbs sorting
       "swap": false,
       "startDatetime": 1659949800000,
       "score": "0:0 (2:1)",
-      "directLink": "31646172"
+      "directLink": "31646172",
+      "status": 10
     },
     "662682499": {
       "eventId": 43093192,
@@ -191,7 +193,8 @@ Possible options for arbs sorting
       "swap": false,
       "startDatetime": 1659949200000,
       "score": "0:0",
-      "directLink": "atp-challenger---san-marino-open-(set-handicap)/4556226"
+      "directLink": "atp-challenger---san-marino-open-(set-handicap)/4556226",
+      "status": 10
     }
   },
   "bookmakers": {
@@ -281,55 +284,57 @@ Possible options for arbs sorting
 | Field             | Description                                                                                                                                                                                                     | [Type](https://mariadb.com/kb/en/data-types/) | 
 |-------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------|
 | eventId           | 	Event ID                                                                                                                                                                                                       | 	BIGINT                                       |
-| rawId             | 	ID of an event in the bookmaker's system                                                                                                                                                                                                       | 	VARCHAR                                       |
+| rawId             | 	ID of an event in the bookmaker's system                                                                                                                                                                       | 	VARCHAR                                      |
 | bookmakerId       | 	Bookmaker ID                                                                                                                                                                                                   | 	SMALLINT                                     |
 | bookmakerLeagueId | 	Bookmaker league ID                                                                                                                                                                                            | 	BIGINT                                       |
 | home              | 	Home team name                                                                                                                                                                                                 | 	VARCHAR                                      |
 | away              | 	Away team name                                                                                                                                                                                                 | 	VARCHAR                                      |
 | swap              | 	Set to `true` if [internal event](Get-Internal-Events-(API-v4)) has teams swapped (home team in BookmakerEvemt is away team in Internal Event, and away team in BookmakerEvemt is home team in Internal Event) | 	BOOLEAN                                      |
-| startDatetime         | 	Match start timestamp                                                                                                                                                                                          | 	BIGINT (milliseconds from epoch)             |
+| startDatetime     | 	Match start timestamp                                                                                                                                                                                          | 	BIGINT (milliseconds from epoch)             |
 | score             | 	Bookmaker match score (only for Live)                                                                                                                                                                          | 	VARCHAR                                      |
 | directLink        | Shows the id of the event that can be used to contruct a URL that leads to this event                                                                                                                           | 	VARCHAR                                      |
+| status            | Bookmaker [match status](Match-Statuses-(API-v4)) (live only)                                                                                                                                                   | SMALLINT                                      |
 
 ### BookmakerLeague object
 
-| Field | Description                                                                                                                                                                                                     | [Type](https://mariadb.com/kb/en/data-types/) | 
-|-------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------|
-| name  |    Bookmaker league name                                                                                                                                                                                                       |    VARCHAR                                      |
+| Field | Description           | [Type](https://mariadb.com/kb/en/data-types/) | 
+|-------|-----------------------|-----------------------------------------------|
+| name  | Bookmaker league name | VARCHAR                                       |
 
 ### Bookmaker object
 
-| Field | Description                                                                                                                                                                                                     | [Type](https://mariadb.com/kb/en/data-types/) | 
-|-------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------|
-| name  |    Bookmaker name                                                                                                                                                                                                       |    VARCHAR                                      |
+| Field | Description    | [Type](https://mariadb.com/kb/en/data-types/) | 
+|-------|----------------|-----------------------------------------------|
+| name  | Bookmaker name | VARCHAR                                       |
 
 ### Country object
 
 | Field | Description  | [Type](https://mariadb.com/kb/en/data-types/) | 
 |-------|--------------|-----------------------------------------------|
-| name  | Country name |    VARCHAR                                      |
+| name  | Country name | VARCHAR                                       |
 
 
 ### Event object
 
-| Field | Description            | [Type](https://mariadb.com/kb/en/data-types/) | 
-|-------------------|------------------------|-----------------------------------------------|
-|leagueId|    League Id             |    INT                                          |
-|name|    Match name            |    VARCHAR                                      |
-|homeId|    Home team Id          |    INT                                          |
-|awayId|    Away team Id          |    INT                                         |
-| startDatetime         |    Match start timestamp                                                                                                                                                                                          |    BIGINT (milliseconds from epoch)             |
+| Field         | Description                                         | [Type](https://mariadb.com/kb/en/data-types/) | 
+|---------------|-----------------------------------------------------|-----------------------------------------------|
+| leagueId      | League Id                                           | INT                                           |
+| name          | Match name                                          | VARCHAR                                       |
+| homeId        | Home team Id                                        | INT                                           |
+| awayId        | Away team Id                                        | INT                                           |
+| startDatetime | Match start timestamp                               | BIGINT (milliseconds from epoch)              |
+| status        | [Match status](Match-Statuses-(API-v4)) (live only) | SMALLINT                                      |
 
 ### League object
 
-| Field | Description  | [Type](https://mariadb.com/kb/en/data-types/) | 
-|-------------------|--------------|-----------------------------------------------|
-|sportId| 	sport ID    | 	SMALLINT                                     |
-|countryId| 	Country ID  | 	SMALLINT                                     |
-|name| 	League name | 	VARCHAR                                      |
+| Field     | Description  | [Type](https://mariadb.com/kb/en/data-types/) | 
+|-----------|--------------|-----------------------------------------------|
+| sportId   | 	sport ID    | 	SMALLINT                                     |
+| countryId | 	Country ID  | 	SMALLINT                                     |
+| name      | 	League name | 	VARCHAR                                      |
 
 ### Sport object
 
 | Field | Description | [Type](https://mariadb.com/kb/en/data-types/) | 
 |-------|-------------|-----------------------------------------------|
-| name  | Sport name  |    VARCHAR                                      |
+| name  | Sport name  | VARCHAR                                       |

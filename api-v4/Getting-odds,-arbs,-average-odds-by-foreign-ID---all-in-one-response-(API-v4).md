@@ -39,7 +39,8 @@ identified by eventId and outcomeId of specific bookmaker.
         "odds": { "odds": 1.57, "lastScannedAt": 1680193208013, "oddsLastModifiedAt": 1680171840418 },
         "oddsOpposite": { "odds": 2.2, "lastScannedAt": 1680193208013, "oddsLastModifiedAt": 1680171840418 },
         "arbPercent": -4.6,
-        "liveScore": { "scoreType": "MAIN_SCORE", "score": "0-0 (0-0) (0-1)", "scoreLastModifiedAt": 1680193208013 }
+        "liveScore": { "scoreType": "MAIN_SCORE", "score": "0-0 (0-0) (0-1)", "scoreLastModifiedAt": 1680193208013 },
+        "matchStatus": "LIVE"
       },
       "5": {
         "status": "OUTCOME_NOT_FOUND"
@@ -51,7 +52,8 @@ identified by eventId and outcomeId of specific bookmaker.
         "odds": { "odds": 1.57, "lastScannedAt": 1680193208013, "oddsLastModifiedAt": 1680171840418, "oddsLay": 1.7, "marketDepth": 120, "marketDepthLay": 2000 },
         "oddsOpposite": { "odds": 2.2, "lastScannedAt": 1680193208013, "oddsLastModifiedAt": 1680171840418, "oddsLay": 1.7, "marketDepth": 120, "marketDepthLay": 2000 },
         "arbPercent": 2.6,
-        "liveScore": { "scoreType": "MAIN_SCORE", "score": "0-0 (0-0) (0-1)", "scoreLastModifiedAt": 1680193208013 }
+        "liveScore": { "scoreType": "MAIN_SCORE", "score": "0-0 (0-0) (0-1)", "scoreLastModifiedAt": 1680193208013 },
+        "matchStatus": "LIVE"
       }
     },
     "avgLineCalculation": {
@@ -94,6 +96,7 @@ identified by eventId and outcomeId of specific bookmaker.
 | oddsOpposite | Odds opposite                                                                                                                                       | [Odds object](#odds-object)                   |
 | arbPercent   | Value reflects the percentage of arb profit. Following formula is used for calculation: (myOdds * oddsOpposite / (myOdds + oddsOpposite) - 1) * 100 | FLOAT                                         |
 | liveScore    | Live score info                                                                                                                                     | [Live score object](#live-score-object)       |
+| matchStatus  | Third Party [match status](#live-match-statuses) information                                                                                        | VARCHAR                                       |
 
 ### Odds object
 
@@ -147,3 +150,18 @@ identified by eventId and outcomeId of specific bookmaker.
 | SUCCESS                 | OK                      |
 | OUTCOME_NOT_FOUND       | Outcome not found       |
 | AMBIGUOUS_OUTCOME_FOUND | Ambiguous outcome found |
+
+### Live match statuses
+
+| Status      | Description                                                     |
+|-------------|-----------------------------------------------------------------|
+| NOT_STARTED | The event has not started yet                                   |
+| LIVE        | The event is live                                               |
+| SUSPENDED   | The event suspended                                             |
+| PAUSED      | Timeout and other temporary pauses                              |
+| BREAK       | Break in the match                                              |
+| FINISHED    | The event is finished                                           |
+| INTERRUPTED | The event has been interrupted                                  |
+| POSTPONED   | The event has been postponed and will be played at a later date |
+| CANCELLED   | The event has been cancelled                                    |
+| UNKNOWN     | The event is in unknown state                                   |
