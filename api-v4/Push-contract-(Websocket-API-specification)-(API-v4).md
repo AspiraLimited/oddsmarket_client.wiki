@@ -214,7 +214,7 @@ message.
 | eventHome    | Name of home team in our system                                                                                                                                                                               | VARCHAR                                       | J Avdeeva                  |
 | eventAway    | Name of away team in out system                                                                                                                                                                               | VARCHAR                                       | L Tanasie                  |
 | players      | List of [Player](#player-object-fields) objects                                                                                                                                                               | PLAYER[]                                      | 3722599, "Djokovic, Novak" |
-| status       | [Match status](Match-Statuses-(API-v4)) (live only)                                                                                                                                                           |                                               |                            |
+| status       | [Match status](Match-Statuses-(API-v4)) (in-play events only)                                                                                                                                                           |                                               |                            |
 
 #### `Player` object fields:
 
