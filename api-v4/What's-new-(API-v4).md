@@ -10,6 +10,11 @@
 
 Object `Odd` was renamed to`Outcome`
 
+## `BookmakerEvent` message fields
+
+* `eventHomeId`, `eventHome`, `eventAwayId`, `eventAway` fields added
+* fields `players` added
+
 ## `Outcome` message fields
 
 * `odd` renamed to `odds`
