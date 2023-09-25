@@ -276,7 +276,7 @@ Possible options for arbs sorting
 | isLay                 | 	Outcome is calculated from LAY odds (exchanges only) [more details on LAY odds](Push-contract-(Websocket-API-specification)-(API-v4)#oddslay-field-details) | 	BOOLEAN (`true` or `false`)                  |
 | marketDepth           | 	Amount of best bid/ask position on exchang                                                                                                                  | 	FLOAT                                        |
 | diff                  | 	Last odds change direction (1 - up, 2 - down)                                                                                                               | 	TINYINT                                      |
-| directLink            | 	Shows the id of the event that can be used to contruct a URL that leads to an event                                                                         | 	VARCHAR                                      |
+| directLink            | 	Shows the id of the event that can be used to construct a URL that leads to an event                                                                         | 	VARCHAR                                      |
 | updatedAt             | 	Update date/time                                                                                                                                            | 	BIGINT (seconds from epoch)                  |
 
 ### BookmakerEvent object
