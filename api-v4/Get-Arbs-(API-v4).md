@@ -5,7 +5,7 @@ To get a list of arbitrage situations (arbs) that match your search criteria use
 * Prematch arbs: `https://api-pr.oddsmarket.org/v4/bookmakers/{bookmakerIds}/arbs`
 * Live arbs: `https://api-lv.oddsmarket.org/v4/bookmakers/{bookmakerIds}/arbs`
 
-Below is the query part construction template. 
+Below is the query part construction template. d
 The template is given for GET request, however you can send query either as GET, as well as POST request.
 It is also possible to include `Accept-Encoding: gzip` header in request to receive compressed response.
 
@@ -292,7 +292,7 @@ Possible options for arbs sorting
 | swap              | 	Set to `true` if [internal event](Get-Internal-Events-(API-v4)) has teams swapped (home team in BookmakerEvemt is away team in Internal Event, and away team in BookmakerEvemt is home team in Internal Event) | 	BOOLEAN                                      |
 | startDatetime     | 	Match start timestamp                                                                                                                                                                                          | 	BIGINT (milliseconds from epoch)             |
 | score             | 	Bookmaker match score (only for Live)                                                                                                                                                                          | 	VARCHAR                                      |
-| directLink        | Shows the id of the event that can be used to contruct a URL that leads to this event                                                                                                                           | 	VARCHAR                                      |
+| directLink        | Shows the id of the event that can be used to construct a URL that leads to this event                                                                                                                           | 	VARCHAR                                      |
 | status            | Bookmaker [match status](Match-Statuses-(API-v4)) (live only)                                                                                                                                                   | SMALLINT                                      |
 
 ### BookmakerLeague object
