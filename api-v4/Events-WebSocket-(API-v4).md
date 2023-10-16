@@ -25,7 +25,7 @@ If you subscribed for specific event IDs, you must close the connection manually
 `wss://api-lv.oddsmarket.org/v4/events_ws?apiKey=YOUR_API_KEY&eventIds=123,456`
 
 ### Subscribe to events with sport IDs 1 and 2:
-`wss://api-lv.oddsmarket.org/v4/events_ws?apiKey=YOUR_API_KEY&sportIDs=1,2`
+`wss://api-lv.oddsmarket.org/v4/events_ws?apiKey=YOUR_API_KEY&sportIds=1,2`
 
 ### Subscribe to all events:
 `wss://api-lv.oddsmarket.org/v4/events_ws?apiKey=YOUR_API_KEY`
