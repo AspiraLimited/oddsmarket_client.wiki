@@ -1,40 +1,53 @@
-Events WebSocket API provides real-time updates for events in our system. It's a push-based API, meaning that the server will send updates to the client as soon as they are available, without the client having to request them. The client can subscribe to events for specific sports, or events, or for all events in the system.
+Events WebSocket API provides real-time updates for events in our system. It's a push-based API, meaning that the server
+will send updates to the client as soon as they are available, without the client having to request them. The client can
+subscribe to events for specific sports, or events, or for all events in the system.
 
 # WebSocket URLs:
+
 * **Live**: wss://api-lv.oddsmarket.org/v4/events_ws
 * **Prematch**: wss://api-pr.oddsmarket.org/v4/events_ws
 
 # Main concepts:
-* WebSocket server uses the same authentication as the REST API. The authentication is done by sending the API key in the `apiKey` query parameter. 
+
+* WebSocket server uses the same authentication as the REST API. The authentication is done by sending the API key in
+  the `apiKey` query parameter.
 * WebSocket communication between the client and the server based on text messages in JSON format.
 * Data consistency guaranteed by the server. The client will receive all updates in the correct order.
 
 # Connecting and subscribing:
 
-Client must open connection for every subscription. Along with `apiKey`, the client may send the following parameters in the query string:
+Client must open connection for every subscription. Along with `apiKey`, the client may send the following parameters in
+the query string:
+
 * `eventIds` - comma-separated list of [event IDs](Get-Internal-Events-(API-v4)) to subscribe to
 * `sportIds` - comma-separated list of [sport IDs](Get-Sports-(API-v4)) to subscribe to
 
-Only one of `eventIds` and `sportIds` parameters can be specified. If `eventIds` and `sportIds` are not specified, the client will receive updates for all events in the system.
+Only one of `eventIds` and `sportIds` parameters can be specified. If `eventIds` and `sportIds` are not specified, the
+client will receive updates for all events in the system.
 
 If you subscribed for specific event IDs, you must close the connection manually when all events were deleted.
 
 ## Examples:
 
 ### Subscribe to events with IDs 123 and 456:
+
 `wss://api-lv.oddsmarket.org/v4/events_ws?apiKey=YOUR_API_KEY&eventIds=123,456`
 
 ### Subscribe to events with sport IDs 1 and 2:
+
 `wss://api-lv.oddsmarket.org/v4/events_ws?apiKey=YOUR_API_KEY&sportIds=1,2`
 
 ### Subscribe to all events:
+
 `wss://api-lv.oddsmarket.org/v4/events_ws?apiKey=YOUR_API_KEY`
 
 # Handling errors:
 
-If authentication is failed, the request would not be upgraded to WebSocket connection. The server will respond with HTTP status code 401.
+If authentication is failed, the request would not be upgraded to WebSocket connection. The server will respond with
+HTTP status code 401.
 
-In some cases, the server may close the connection with a specific close code and message. The client should handle these cases and reconnect to the server if needed.
+In some cases, the server may close the connection with a specific close code and message. The client should handle
+these cases and reconnect to the server if needed.
 
 ## Close codes:
 
@@ -49,9 +62,12 @@ In some cases, the server may close the connection with a specific close code an
 # Commands (client -> server):
 
 ## Ping
-Client can send a ping message to the server to check if the connection is still alive. The server will respond with a pong message.
+
+Client can send a ping message to the server to check if the connection is still alive. The server will respond with a
+pong message.
 
 Ping message:
+
 ```json
 {
   "type": "PING",
@@ -60,6 +76,7 @@ Ping message:
 ```
 
 Server will respond with a pong message:
+
 ```json
 {
   "type": "PONG",
@@ -71,7 +88,10 @@ Server will respond with a pong message:
 
 ## Fields
 
-Right after connecting to the server, the client will receive a message with the list of fields that will be used in the updates. The client should use this list to map the field names to the corresponding values in the update messages. This message can also be used as an acknowledgment that the client successfully connected to the server and subscribed to events.
+Right after connecting to the server, the client will receive a message with the list of fields that will be used in the
+updates. The client should use this list to map the field names to the corresponding values in the update messages. This
+message can also be used as an acknowledgment that the client successfully connected to the server and subscribed to
+events.
 
 ```json
 {
@@ -127,7 +147,9 @@ Event was created or updated. Contains all event fields.
 }
 ```
 
-Final object can be created by mapping field names from `FIELDS` message to the values in the `EVENT` message. For example, the final object for the above message will be:
+Final object can be created by mapping field names from `FIELDS` message to the values in the `EVENT` message. For
+example, the final object for the above message will be:
+
 ```json
 {
   "id": 53936946,
@@ -145,18 +167,18 @@ Final object can be created by mapping field names from `FIELDS` message to the 
 
 ### Fields description:
 
-| Field name | Description                      | Type   | Example                           |
-|------------|----------------------------------|--------|-----------------------------------|
-| id         | Event ID                         | number | 53936946                          |
-| name       | Event name                       | string | "Galapagar - Cu Collado Villalba" |
-| homeId     | Home team ID                     | number | 1803907                           |
-| homeName   | Home team name                   | string | "Galapagar"                       |
-| awayId     | Away team ID                     | number | 9249                              |
-| awayName   | Away team name                   | string | "Cu Collado Villalba"             |
-| sportId    | Sport ID                         | number | 7                                 |
-| leagueId   | League ID                        | number | 4346                              |
-| leagueName | League name                      | string | "Spain. Tercera Division"         |
-| startedAt  | Event start time in milliseconds | number | 1697380200000                     |
+| Field name | Description                      | [Type](https://mariadb.com/kb/en/data-types/) | Example                           |
+|------------|----------------------------------|-----------------------------------------------|-----------------------------------|
+| id         | Event ID                         | BIGINT                                        | 53936946                          |
+| name       | Event name                       | VARCHAR                                       | "Galapagar - Cu Collado Villalba" |
+| homeId     | Home team ID                     | INT                                           | 1803907                           |
+| homeName   | Home team name                   | VARCHAR                                       | "Galapagar"                       |
+| awayId     | Away team ID                     | INT                                           | 9249                              |
+| awayName   | Away team name                   | VARCHAR                                       | "Cu Collado Villalba"             |
+| sportId    | Sport ID                         | SMALLINT                                      | 7                                 |
+| leagueId   | League ID                        | INT                                           | 4346                              |
+| leagueName | League name                      | VARCHAR                                       | "Spain. Tercera Division"         |
+| startedAt  | Event start time in milliseconds | BIGINT                                        | 1697380200000                     |
 
 ## Event deleted
 
@@ -191,7 +213,9 @@ Event live info was created or updated. Contains all event live info fields. Can
 }
 ```
 
-Final object can be created by mapping field names from `FIELDS` message to the values in the `EVENT_LIVE_INFO` message. For example, the final object for the above message will be:
+Final object can be created by mapping field names from `FIELDS` message to the values in the `EVENT_LIVE_INFO` message.
+For example, the final object for the above message will be:
+
 ```json
 {
   "eventId": 53936946,
@@ -209,15 +233,15 @@ Final object can be created by mapping field names from `FIELDS` message to the 
 
 ### Fields description:
 
-| Field name            | Description                                       | Type   | Example          |
-|-----------------------|---------------------------------------------------|--------|------------------|
-| eventId               | Event ID                                          | number | 53936946         |
-| status                | [Match status](Match-Statuses-(API-v4))           | number | 10               |
-| minute                | Match minute                                      | number | 75               |
-| score                 | Main score                                        | string | "2:2 (0:1, 2:1)" |
-| cornersScore          | Corners score                                     | string | "5:2"            |
-| redCardsScore         | Red cards score                                   | string | "0:0"            |
-| yellowCardsScore      | Yellow cards score                                | string | "3:2"            |
-| periodIdentifier      | [Period identifier](Get-Period-Name-(API-v4))     | number | 2                |
-| scoreModifiedDateTime | Score last modified date time in milliseconds     | number | 1697386057331    |
-| modifiedDateTime      | Live info last modified date time in milliseconds | number | 1697386057331    |
+| Field name            | Description                                       | [Type](https://mariadb.com/kb/en/data-types/) | Example          |
+|-----------------------|---------------------------------------------------|-----------------------------------------------|------------------|
+| eventId               | Event ID                                          | BIGINT                                        | 53936946         |
+| status                | [Match status](Match-Statuses-(API-v4))           | SMALLINT                                      | 10               |
+| minute                | Match minute                                      | INT                                           | 75               |
+| score                 | Main score                                        | VARCHAR                                       | "2:2 (0:1, 2:1)" |
+| cornersScore          | Corners score                                     | VARCHAR                                       | "5:2"            |
+| redCardsScore         | Red cards score                                   | VARCHAR                                       | "0:0"            |
+| yellowCardsScore      | Yellow cards score                                | VARCHAR                                       | "3:2"            |
+| periodIdentifier      | [Period identifier](Get-Period-Name-(API-v4))     | SMALLINT                                      | 2                |
+| scoreModifiedDateTime | Score last modified date time in milliseconds     | BIGINT                                        | 1697386057331    |
+| modifiedDateTime      | Live info last modified date time in milliseconds | BIGINT                                        | 1697386057331    |
