@@ -14,6 +14,8 @@
 
 [Event Results REST API](Get-Event-Results-(API-v3))
 
+[Event Data WS API] (Events-WebSocket-(API-v4))
+
 ### REST dictionaries
 
 [MarketAndBetTypes](MarketAndBetType-dictionary-(API-v3))
