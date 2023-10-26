@@ -20,6 +20,8 @@
 
 [BetsProtector REST API](BetsProtector-API-(API-v4))
 
+[Event Data WS API](Events-WebSocket-(API-v4))
+
 ### REST dictionaries
 
 [MarketAndBetTypes](MarketAndBetType-dictionary-(API-v4))
