@@ -102,6 +102,16 @@ Examples:
 {"cmd": "subscribe", "msg": {"bookmakerIds": [3]}}
 ```
 
+### `ping` request message
+
+Used to check if connection is alive. Server responds with [pong](#pong-response-message) message. Ping message may
+contain optional payload.
+Server will return the same payload in `pong` message.
+
+```
+{"cmd": "ping", "msg": "optional payload"}
+```
+
 ## Response messages
 
 _Response messages_ are sent as immediate response to one of _request messages_.
@@ -129,6 +139,16 @@ Example:
 
 ```
 {"cmd":"subscribed", "msg":{"bookmakerIds":[1,2,3],"sportIds":[4,5,6]}}
+```
+
+### `pong` response message
+
+Sent by the server as response on `ping` message. The payload "msg" property same as in `ping` message.
+
+Example:
+
+```
+{"cmd":"pong", "msg":"optional payload"}
 ```
 
 ### `fields` response message
