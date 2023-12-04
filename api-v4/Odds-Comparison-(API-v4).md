@@ -364,7 +364,7 @@ GET /v4/odds_comparison/events?leagueIds=4780&bookmakerIds=200,255&marketIds=1&p
 Returns a list of available markets (without odds) for specified event ID. Can be used to build a list of markets.
 
 ```http request
-GET /v4/odds_comparison/event/{eventId}/markets?bookmakerIds=200,255
+GET /v4/odds_comparison/events/{eventId}/markets?bookmakerIds=200,255
 ```
 
 | Parameter         | Description                                                              | [Type](https://mariadb.com/kb/en/data-types/) | Required |
