@@ -327,6 +327,7 @@ GET /v4/odds_comparison/events?leagueIds=4780&bookmakerIds=200,255&marketIds=1&p
 | awayName   | Away team name                                   | VARCHAR                                       | false    |
 | startedAt  | Start date                                       | BIGINT (milliseconds since epoch)             | false    |
 | bookmakers | List of bookmakers with raw IDs and direct links | [EventBookmaker](#eventbookmaker)[]           | false    |
+| markets    | List of available markets                        | [EventMarket](#eventmarket)[]                 | false    |
 
 ### EventBookmaker
 
