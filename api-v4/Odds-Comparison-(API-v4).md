@@ -192,8 +192,8 @@ GET /v4/odds_comparison/bookmakers/{ids}
 [
   {
     "id": 1,
-    "name": "Pinnacle",
-    "url": "http://pinnacle.com/"
+    "name": "Bookmaker 1",
+    "url": "https://bookmaker1.example/"
   }
 ]
 ```
