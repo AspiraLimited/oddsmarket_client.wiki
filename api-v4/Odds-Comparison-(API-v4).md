@@ -1,4 +1,16 @@
-# Odds Comparison API
+## Odds Comparison API
+
+All requests must be authenticated by sending the API key in the `apiKey` query parameter. Please contact your account manager to receive your personal API key.
+
+### Base URL
+
+* **Live**: `https://api-lv.oddsmarket.org`
+* **Prematch**: `https://api-pr.oddsmarket.org`
+
+### URL examples
+
+* `https://api-lv.oddsmarket.org/v4/odds_comparison/countries?apiKey=YOUR_API_KEY`
+* `https://api-pr.oddsmarket.org/v4/odds_comparison/sports?apiKey=YOUR_API_KEY`
 
 ## Countries
 
