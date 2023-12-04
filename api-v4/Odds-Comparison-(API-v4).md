@@ -21,8 +21,7 @@ GET /v4/odds_comparison/countries
     "name": "Brazil",
     "code": "br",
     "slug": "brazil"
-  },
-  ...
+  }
 ]
 ```
 
@@ -71,8 +70,7 @@ GET /v4/odds_comparison/leagues?countryId=3&sportId=7
     "id": 3945,
     "sportId": 7,
     "name": "Brazil. Cup"
-  },
-  ...
+  }
 ]
 ```
 
@@ -94,8 +92,7 @@ GET /v4/odds_comparison/leagues/{ids}
     "id": 3945,
     "sportId": 7,
     "name": "Brazil. Cup"
-  },
-  ...
+  }
 ]
 ```
 
@@ -123,8 +120,7 @@ GET /v4/odds_comparison/sports
     "id": 10,
     "name": "American Football",
     "slug": "american-football"
-  },
-  ...
+  }
 ]
 ```
 
@@ -146,8 +142,7 @@ GET /v4/odds_comparison/sports/{ids}
     "id": 2,
     "name": "Basketball",
     "slug": "basketball"
-  },
-  ...
+  }
 ]
 ```
 
@@ -163,20 +158,19 @@ GET /v4/odds_comparison/bookmakers
 [
   {
     "id": 1,
-    "name": "Pinnacle",
-    "url": "http://pinnacle.com/"
+    "name": "Bookmaker 1",
+    "url": "https://bookmaker1.example/"
   },
   {
     "id": 2,
-    "name": "Betcity",
-    "url": "https://betcity.net/"
+    "name": "Bookmaker 2",
+    "url": "https://bookmaker2.example/"
   },
   {
     "id": -1,
-    "name": "ComeOn",
-    "url": "https://www.comeon.com/sports"
-  },
-  ...
+    "name": "Bookmaker 3",
+    "url": "https://bookmaker3.example/"
+  }
 ]
 ```
 
@@ -282,8 +276,7 @@ GET /v4/odds_comparison/events?leagueIds=4780&bookmakerIds=200,255&marketIds=1&p
       {
         "id": 1,
         "directLink": "1582979022"
-      },
-      ...
+      }
     ],
     "markets": [
       {
@@ -303,14 +296,11 @@ GET /v4/odds_comparison/events?leagueIds=4780&bookmakerIds=200,255&marketIds=1&p
               "2": 2.6,
               "-65": 2.28
             }
-          },
-          ...
+          }
         ]
-      },
-      ...
+      }
     ]
-  },
-  ...
+  }
 ]
 ```
 
@@ -397,11 +387,9 @@ GET /v4/odds_comparison/event/{eventId}/markets?bookmakerIds=200,255
         "periodName": "match",
         "playerId1": 0,
         "playerId2": 0
-      },
-      ...
+      }
     ]
-  },
-  ...
+  }
 ]
 ```
 
