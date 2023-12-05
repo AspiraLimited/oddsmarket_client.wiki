@@ -22,6 +22,8 @@
 
 [Event Data WS API](Events-WebSocket-(API-v4))
 
+[Odds Comparison REST API](Odds-Comparison-(API-v4))
+
 ### REST dictionaries
 
 [MarketAndBetTypes](MarketAndBetType-dictionary-(API-v4))
