@@ -166,6 +166,10 @@ Returns a list of bookmakers and bookmaker clones. Can be used to determine book
 GET /v4/odds_comparison/bookmakers
 ```
 
+| Parameter              | Description              | [Type](https://mariadb.com/kb/en/data-types/) | Required | Default |
+|------------------------|--------------------------|-----------------------------------------------|----------|---------|
+| includeBookmakerClones | Include bookmaker clones | BOOLEAN                                       | No       | true    |
+
 ```json lines
 [
   {
