@@ -296,6 +296,7 @@ GET /v4/odds_comparison/events?leagueIds=4780&bookmakerIds=200,255&marketIds=1&p
     "bookmakers": [
       {
         "id": 1,
+        "rawId": "1582979022",
         "directLink": "1582979022"
       }
     ],
