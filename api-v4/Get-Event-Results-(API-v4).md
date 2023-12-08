@@ -69,13 +69,15 @@ below in this document.
 
 ## Request parameters specification
 
-| Parameter   | Description                                                                                                                                                                                                            | Required | [Type](https://mariadb.com/kb/en/data-types/) |
-|-------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|-----------------------------------------------|
-| apiKey      | Your secret api key                                                                                                                                                                                                    | true     | VARCHAR                                       |
-| sportIds    | Comma-separated list of [sport IDs](Get-Sports-(API-v4))                                                                                                                                                               | false    | VARCHAR                                       |
-| leagueId    | [league ID](Get-Leagues-(API-v4))                                                                                                                                                                                      | false    | BIGINT                                        |
-| startedFrom | Return matches that started after this timestamp. If this parameter is not specified, all results for the last 30 days are returned by default. Timetamp is expected in `YYYY-MM-DDThh:mm:ssZ` format in UTC timezone. | false    | VARCHAR                                       |
-| startedTo   | Return matches that started before this timestamp. Timetamp is expected in `YYYY-MM-DDThh:mm:ssZ` format in UTC timezone.                                                                                              | false    | VARCHAR                                       |
+| Parameter   | Description                                                                                                                                                                                                              | Required | [Type](https://mariadb.com/kb/en/data-types/) |
+|-------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|-----------------------------------------------|
+| apiKey      | Your secret api key                                                                                                                                                                                                      | true     | VARCHAR                                       |
+| sportIds    | Comma-separated list of [sport IDs](Get-Sports-(API-v4))                                                                                                                                                                 | false    | VARCHAR                                       |
+| leagueId    | [league ID](Get-Leagues-(API-v4))                                                                                                                                                                                        | false    | BIGINT                                        |
+| startedFrom | Return matches that started after this timestamp. If this parameter is not specified, all results for the last 24 hours are returned by default. Timestamp is expected in `YYYY-MM-DDThh:mm:ssZ` format in UTC timezone. | false    | VARCHAR                                       |
+| startedTo   | Return matches that started before this timestamp. If this parameter is not specified, current time is used by default. Timestamp is expected in `YYYY-MM-DDThh:mm:ssZ` format in UTC timezone.                          | false    | VARCHAR                                       |
+
+**Note**: interval between `startedFrom` and `startedTo` should not exceed 30 days.
 
 ## Response objects structure specification
 
