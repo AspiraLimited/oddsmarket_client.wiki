@@ -270,8 +270,8 @@ GET /v4/odds_comparison/events?leagueIds=4780&bookmakerIds=200,255&marketIds=1&p
 | leagueIds         | List of League IDs                                                                             | INT[]                                         | *No      |
 | sportIds          | List of Sport IDs                                                                              | SMALLINT[]                                    | *No      |
 | countryIds        | List of Country IDs                                                                            | SMALLINT[]                                    | *No      |
-| startDate         | Filter by start date (min)                                                                     | BIGINT (milliseconds since epoch)             | No       |
-| endDate           | Filter by start date (max)                                                                     | BIGINT (milliseconds since epoch)             | No       |
+| startedFrom       | Filter by start datetime (event must be started after this timestamp)                          | BIGINT (milliseconds since epoch)             | No       |
+| startedTo         | Filter by start datetime (event must be started before this timestamp)                         | BIGINT (milliseconds since epoch)             | No       |
 | nameContains      | Filter by name                                                                                 | VARCHAR                                       | No       |
 | bookmakerIds      | List of Bookmaker IDs to filter events by availability for one of specific Bookmaker IDs       | SMALLINT[]                                    | Yes      |
 | marketIds         | List of Market IDs to fetch outcomes in specified markets                                      | SMALLINT[]                                    | No       |
