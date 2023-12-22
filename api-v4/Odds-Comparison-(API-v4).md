@@ -276,6 +276,7 @@ GET /v4/odds_comparison/events?leagueIds=4780&bookmakerIds=200,255&marketIds=1&p
 | bookmakerIds      | List of Bookmaker IDs to filter events by availability for one of specific Bookmaker IDs       | SMALLINT[]                                    | Yes      |
 | marketIds         | List of Market IDs to fetch outcomes in specified markets                                      | SMALLINT[]                                    | No       |
 | periodIdentifiers | List of [Period identifiers](Get-Period-Name-(API-v4)) to fetch outcomes for specified periods | SMALLINT[]                                    | No       |
+| includeLiveStatus | Include live status (`isLive` field) in response (prematch only)                               | BOOLEAN                                       | No       |
 
 **&ast;** at least one of these parameters is required.
 
@@ -318,6 +319,9 @@ GET /v4/odds_comparison/events?leagueIds=4780&bookmakerIds=200,255&marketIds=1&p
               "1": 2.28,
               "2": 2.6,
               "-65": 2.28
+            },
+            "layOdds": {
+              "3": 1.96
             }
           }
         ]
@@ -335,22 +339,23 @@ GET /v4/odds_comparison/events?leagueIds=4780&bookmakerIds=200,255&marketIds=1&p
 
 ### Event
 
-| Field      | Description                                      | [Type](https://mariadb.com/kb/en/data-types/) | Optional |
-|------------|--------------------------------------------------|-----------------------------------------------|----------|
-| id         | Event ID                                         | BIGINT                                        | false    |
-| name       | Event name                                       | VARCHAR                                       | false    |
-| score      | Current score                                    | VARCHAR                                       | true     |
-| leagueId   | League ID                                        | INT                                           | false    |
-| leagueName | League name                                      | VARCHAR                                       | false    |
-| sportId    | Sport ID                                         | SMALLINT                                      | false    |
-| sportName  | Sport name                                       | VARCHAR                                       | false    |
-| homeId     | Home team ID                                     | INT                                           | false    |
-| homeName   | Home team name                                   | VARCHAR                                       | false    |
-| awayId     | Away team ID                                     | INT                                           | false    |
-| awayName   | Away team name                                   | VARCHAR                                       | false    |
-| startedAt  | Start date                                       | BIGINT (milliseconds since epoch)             | false    |
-| bookmakers | List of bookmakers with raw IDs and direct links | [EventBookmaker](#eventbookmaker)[]           | false    |
-| markets    | List of available markets                        | [EventMarket](#eventmarket)[]                 | false    |
+| Field      | Description                                                                                                                                               | [Type](https://mariadb.com/kb/en/data-types/) | Optional |
+|------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------|----------|
+| id         | Event ID                                                                                                                                                  | BIGINT                                        | false    |
+| name       | Event name                                                                                                                                                | VARCHAR                                       | false    |
+| score      | Current score                                                                                                                                             | VARCHAR                                       | true     |
+| leagueId   | League ID                                                                                                                                                 | INT                                           | false    |
+| leagueName | League name                                                                                                                                               | VARCHAR                                       | false    |
+| sportId    | Sport ID                                                                                                                                                  | SMALLINT                                      | false    |
+| sportName  | Sport name                                                                                                                                                | VARCHAR                                       | false    |
+| homeId     | Home team ID                                                                                                                                              | INT                                           | false    |
+| homeName   | Home team name                                                                                                                                            | VARCHAR                                       | false    |
+| awayId     | Away team ID                                                                                                                                              | INT                                           | false    |
+| awayName   | Away team name                                                                                                                                            | VARCHAR                                       | false    |
+| startedAt  | Start date                                                                                                                                                | BIGINT (milliseconds since epoch)             | false    |
+| isLive     | Indicates the status of live event (prematch only). Available when `includeLiveStatus` set to true. May be absent if live event has not yet beet created. | BOOLEAN                                       | true     |
+| bookmakers | List of bookmakers with raw IDs and direct links                                                                                                          | [EventBookmaker](#eventbookmaker)[]           | false    |
+| markets    | List of available markets                                                                                                                                 | [EventMarket](#eventmarket)[]                 | false    |
 
 ### EventBookmaker
 
@@ -370,18 +375,19 @@ GET /v4/odds_comparison/events?leagueIds=4780&bookmakerIds=200,255&marketIds=1&p
 
 ### EventOutcome
 
-| Field                 | Description                                   | [Type](https://mariadb.com/kb/en/data-types/)    | Optional |
-|-----------------------|-----------------------------------------------|--------------------------------------------------|----------|
-| marketAndBetTypeId    | Market and bet type ID                        | SMALLINT                                         | false    |
-| betTypeTitle          | Bet type title                                | VARCHAR                                          | false    |
-| marketAndBetTypeParam | Market and bet type parameter (nominal)       | FLOAT                                            | false    |
-| periodIdentifier      | [Period identifier](Get-Period-Name-(API-v4)) | SMALLINT                                         | false    |
-| periodName            | Period name                                   | VARCHAR                                          | false    |
-| playerId1             | Player ID 1                                   | INT                                              | true     |
-| playerName1           | Player name 1                                 | VARCHAR                                          | true     |
-| playerId2             | Player ID 2                                   | INT                                              | true     |
-| playerName2           | Player name 2                                 | VARCHAR                                          | true     |
-| bookmakers            | List of odds by bookmakers                    | Map from bookmaker ID (SMALLINT) to odds (FLOAT) | false    |
+| Field                 | Description                                                                                                | [Type](https://mariadb.com/kb/en/data-types/)        | Optional |
+|-----------------------|------------------------------------------------------------------------------------------------------------|------------------------------------------------------|----------|
+| marketAndBetTypeId    | Market and bet type ID                                                                                     | SMALLINT                                             | false    |
+| betTypeTitle          | Bet type title                                                                                             | VARCHAR                                              | false    |
+| marketAndBetTypeParam | Market and bet type parameter (nominal)                                                                    | FLOAT                                                | false    |
+| periodIdentifier      | [Period identifier](Get-Period-Name-(API-v4))                                                              | SMALLINT                                             | false    |
+| periodName            | Period name                                                                                                | VARCHAR                                              | false    |
+| playerId1             | Player ID 1                                                                                                | INT                                                  | true     |
+| playerName1           | Player name 1                                                                                              | VARCHAR                                              | true     |
+| playerId2             | Player ID 2                                                                                                | INT                                                  | true     |
+| playerName2           | Player name 2                                                                                              | VARCHAR                                              | true     |
+| bookmakers            | List of odds by bookmakers                                                                                 | Map from bookmaker ID (SMALLINT) to odds (FLOAT)     | false    |
+| layOdds               | List of lay odds (price) value of the reverse outcome in decimal format. Valid only for betting exchanges. | Map from bookmaker ID (SMALLINT) to lay odds (FLOAT) | true     |
 
 ## Event Markets
 
