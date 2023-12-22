@@ -295,6 +295,7 @@ GET /v4/odds_comparison/events?leagueIds=4780&bookmakerIds=200,255&marketIds=1&p
     "awayId": 102631,
     "awayName": "Marek Dupnitsa",
     "startedAt": 1701705600000,
+    "isLive": true,
     "bookmakers": [
       {
         "id": 1,
