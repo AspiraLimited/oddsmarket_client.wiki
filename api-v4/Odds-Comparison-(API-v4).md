@@ -390,6 +390,16 @@ GET /v4/odds_comparison/events?leagueIds=4780&bookmakerIds=200,255&marketIds=1&p
 | bookmakers            | List of odds by bookmakers                                                                                 | Map from bookmaker ID (SMALLINT) to odds (FLOAT)     | false    |
 | layOdds               | List of lay odds (price) value of the reverse outcome in decimal format. Valid only for betting exchanges. | Map from bookmaker ID (SMALLINT) to lay odds (FLOAT) | true     |
 
+### layOdds
+
+Betting exchanges have [back price and lay price]((https://betting.betfair.com/how-to-use-betfair-exchange/beginner-guides/placing-a-lay-bet-010819-51.html)) on each outcome. `bookmakers` field contains back prices, `layOdds` contains lay prices.
+
+To calculate _reverse price_, you need to use the following formula:
+
+```
+{back price} = 1 / (1 - 1 / {lay price})
+```
+
 ## Event Markets
 
 Returns a list of available markets (without odds) for specified event ID. Can be used to build a list of markets.
