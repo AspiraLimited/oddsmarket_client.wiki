@@ -316,14 +316,21 @@ GET /v4/odds_comparison/events?leagueIds=4780&bookmakerIds=200,255&marketIds=1&p
             "periodName": "match",
             "playerId1": 0,
             "playerId2": 0,
-            "bookmakers": {
-              "1": 2.28,
-              "2": 2.6,
-              "-65": 2.28
-            },
-            "layOdds": {
-              "3": 1.96
-            }
+            "values": [
+              {
+                "bookmakerId": 1,
+                "odds": 2.28,
+                "oddsLay": 1.96
+              },
+              {
+                "bookmakerId": 2,
+                "odds": 2.6
+              },
+              {
+                "bookmakerId": -65,
+                "odds": 2.28
+              }
+            ]
           }
         ]
       }
@@ -376,23 +383,34 @@ GET /v4/odds_comparison/events?leagueIds=4780&bookmakerIds=200,255&marketIds=1&p
 
 ### EventOutcome
 
-| Field                 | Description                                                                                                | [Type](https://mariadb.com/kb/en/data-types/)        | Optional |
-|-----------------------|------------------------------------------------------------------------------------------------------------|------------------------------------------------------|----------|
-| marketAndBetTypeId    | Market and bet type ID                                                                                     | SMALLINT                                             | false    |
-| betTypeTitle          | Bet type title                                                                                             | VARCHAR                                              | false    |
-| marketAndBetTypeParam | Market and bet type parameter (nominal)                                                                    | FLOAT                                                | false    |
-| periodIdentifier      | [Period identifier](Get-Period-Name-(API-v4))                                                              | SMALLINT                                             | false    |
-| periodName            | Period name                                                                                                | VARCHAR                                              | false    |
-| playerId1             | Player ID 1                                                                                                | INT                                                  | true     |
-| playerName1           | Player name 1                                                                                              | VARCHAR                                              | true     |
-| playerId2             | Player ID 2                                                                                                | INT                                                  | true     |
-| playerName2           | Player name 2                                                                                              | VARCHAR                                              | true     |
-| bookmakers            | List of odds by bookmakers                                                                                 | Map from bookmaker ID (SMALLINT) to odds (FLOAT)     | false    |
-| layOdds               | List of lay odds (price) value of the reverse outcome in decimal format. Valid only for betting exchanges. | Map from bookmaker ID (SMALLINT) to lay odds (FLOAT) | true     |
+| Field                 | Description                                                                                                                | [Type](https://mariadb.com/kb/en/data-types/)        | Optional |
+|-----------------------|----------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------|----------|
+| marketAndBetTypeId    | Market and bet type ID                                                                                                     | SMALLINT                                             | false    |
+| betTypeTitle          | Bet type title                                                                                                             | VARCHAR                                              | false    |
+| marketAndBetTypeParam | Market and bet type parameter (nominal)                                                                                    | FLOAT                                                | false    |
+| periodIdentifier      | [Period identifier](Get-Period-Name-(API-v4))                                                                              | SMALLINT                                             | false    |
+| periodName            | Period name                                                                                                                | VARCHAR                                              | false    |
+| playerId1             | Player ID 1                                                                                                                | INT                                                  | true     |
+| playerName1           | Player name 1                                                                                                              | VARCHAR                                              | true     |
+| playerId2             | Player ID 2                                                                                                                | INT                                                  | true     |
+| playerName2           | Player name 2                                                                                                              | VARCHAR                                              | true     |
+| ~~bookmakers~~        | **DEPRECATED**. List of odds by bookmakers                                                                                 | Map from bookmaker ID (SMALLINT) to odds (FLOAT)     | false    |
+| ~~layOdds~~           | **DEPRECATED**. List of lay odds (price) value of the reverse outcome in decimal format. Valid only for betting exchanges. | Map from bookmaker ID (SMALLINT) to lay odds (FLOAT) | true     |
+| values                | List of [EventOutcomeValue](#eventoutcomevalue)                                                                            | [EventOutcomeValue](#eventoutcomevalue)[]            | false    |
 
-### layOdds
+### EventOutcomeValue
 
-Betting exchanges have [back price and lay price]((https://betting.betfair.com/how-to-use-betfair-exchange/beginner-guides/placing-a-lay-bet-010819-51.html)) on each outcome. `bookmakers` field contains back prices, `layOdds` contains lay prices.
+| Field       | Description                                                                                                  | [Type](https://mariadb.com/kb/en/data-types/) | Optional |
+|-------------|--------------------------------------------------------------------------------------------------------------|-----------------------------------------------|----------|
+| bookmakerId | Bookmaker ID                                                                                                 | SMALLINT                                      | false    |
+| odds        | Bookmaker odds                                                                                               | FLOAT                                         | false    |
+| oddsLay     | Bookmaker lay odds (price) value of the reverse outcome in decimal format. Valid only for betting exchanges. | FLOAT                                         | true     |
+
+#### oddsLay
+
+Betting exchanges
+have [back price and lay price]((https://betting.betfair.com/how-to-use-betfair-exchange/beginner-guides/placing-a-lay-bet-010819-51.html))
+on each outcome. `odds` field contains back prices, `oddsLay` contains lay prices.
 
 To calculate _reverse price_, you need to use the following formula:
 
