@@ -1,4 +1,4 @@
-The endpoint allows you to get odds from specified Avgline for a specific event and outcome 
+The endpoint allows you to get odds from specified Avgline for a specific event and outcome
 identified by eventId and outcomeId of specific bookmaker.
 
 ## Request URLs
@@ -23,14 +23,22 @@ identified by eventId and outcomeId of specific bookmaker.
 ## Response example
 
 ### Success
+
 ```json
 {
   "status": "SUCCESS",
-  "odds": 1.657143
+  "odds": 1.657143,
+  "trace": {
+    "10": {
+      "weight": 1.0,
+      "odds": 1.657143
+    }
+  }
 }
 ```
 
 ### Failure
+
 ```json
 {
   "status": "OUTCOME_NOT_FOUND"
@@ -39,10 +47,18 @@ identified by eventId and outcomeId of specific bookmaker.
 
 ## Response schema
 
-| Field  | Description                              | [Type](https://mariadb.com/kb/en/data-types/) |
-|--------|------------------------------------------|-----------------------------------------------|
-| status | [Query status code](#query-status-codes) | VARCHAR                                       |
-| odds   | Odds (price)                             | FLOAT                                         |
+| Field  | Description                                                                      | [Type](https://mariadb.com/kb/en/data-types/)                |
+|--------|----------------------------------------------------------------------------------|--------------------------------------------------------------|
+| status | [Query status code](#query-status-codes)                                         | VARCHAR                                                      |
+| odds   | Odds (price)                                                                     | FLOAT                                                        |
+| trace  | List of bookmakers who took a part in the formation AvgLine with weight and odds | Map from SMALLINT bookmakerId to [Trace value](#Trace-value) |
+
+### Trace value
+
+| Field  | Description                               | [Type](https://mariadb.com/kb/en/data-types/) |
+|--------|-------------------------------------------|-----------------------------------------------|
+| weight | Bookmaker weight in the formation AvgLine | FLOAT                                         |
+| odds   | Bookmaker odds in the formation AvgLine   | FLOAT                                         |
 
 ### Query status codes
 
