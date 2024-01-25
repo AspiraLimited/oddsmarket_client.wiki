@@ -168,7 +168,7 @@ Example:
 {
   "cmd": "fields",
   "msg": {
-    "BookmakerEvent": ["id", "bookmakerId", "active", "eventId", "name", "swapTeams", "currentScore", "startedAt", "sportId", "sportName", "leagueName", "rawId", "directLink", "updatedAt", "homeId", "awayId", "home", "away", "leagueId", "eventHomeId", "eventAwayId", "eventHome", "eventAway", "players", "status"],
+    "BookmakerEvent": ["id", "bookmakerId", "active", "eventId", "name", "swapTeams", "currentScore", "startedAt", "sportId", "sportName", "leagueName", "rawId", "directLink", "updatedAt", "homeId", "awayId", "home", "away", "leagueId", "eventHomeId", "eventAwayId", "eventHome", "eventAway", "players", "status", "eventType"],
     "Outcome": ["id", "bookmakerEventId", "periodIdentifier", "periodName", "marketAndBetTypeId", "marketAndBetTypeParameterValue", "playerId1", "playerName1", "playerId2", "playerName2", "active", "odds", "oddsLay", "isLay", "marketDepth", "directLink", "updatedAt"],
     "Player": ["id", "name"]
   }
@@ -234,7 +234,8 @@ message.
 | eventHome    | Name of home team in our system                                                                                                                                                                               | VARCHAR                                       | J Avdeeva                  |
 | eventAway    | Name of away team in out system                                                                                                                                                                               | VARCHAR                                       | L Tanasie                  |
 | players      | List of [Player](#player-object-fields) objects                                                                                                                                                               | PLAYER[]                                      | 3722599, "Djokovic, Novak" |
-| status       | [Match status](Match-Statuses-(API-v4)) (in-play events only)                                                                                                                                                           |                                               |                            |
+| status       | [Match status](Match-Statuses-(API-v4)) (in-play events only)                                                                                                                                                 | SMALLINT                                      | 10                         |
+| eventType    | [Event type](Event-Types-(API-v4))                                                                                                                                                                            | SMALLINT                                      | 1                          |
 
 #### `Player` object fields:
 
@@ -249,7 +250,7 @@ Example:
 {
   "cmd": "bookmaker_events",
   "msg": [
-    [897150922, 273, true, 392402797, "French Open 2023 - Outright", false, null, 1685232000, 8, "Tennis", "France. French Open", "", "176371734057897984", 1685041552, 239518376721, 239518376019, "French Open 2023", "Outright", 25534, 1951092, 1951094, "French Open 2023", "Outright", [[3731592, "Zverev, Alexander"], [3722599, "Djokovic, Novak"]], 10]
+    [897150922, 273, true, 392402797, "French Open 2023 - Outright", false, null, 1685232000, 8, "Tennis", "France. French Open", "", "176371734057897984", 1685041552, 239518376721, 239518376019, "French Open 2023", "Outright", 25534, 1951092, 1951094, "French Open 2023", "Outright", [[3731592, "Zverev, Alexander"], [3722599, "Djokovic, Novak"]], 10, 1]
   ]
 }
 ```
@@ -289,10 +290,13 @@ Example:
 
 #### `oddsLay` and `isLay` fields details
 
-Betting exchanges have [back price and lay price]((https://betting.betfair.com/how-to-use-betfair-exchange/beginner-guides/placing-a-lay-bet-010819-51.html)) on each outcome.
-So, each outcome on exchange produces 2 outcomes in our system. 
+Betting exchanges
+have [back price and lay price]((https://betting.betfair.com/how-to-use-betfair-exchange/beginner-guides/placing-a-lay-bet-010819-51.html))
+on each outcome.
+So, each outcome on exchange produces 2 outcomes in our system.
 
-To distinguish back and lay outcomes, the `isLay` field is used: if `isLay` is `true` then this outcome is for lay price.   
+To distinguish back and lay outcomes, the `isLay` field is used: if `isLay` is `true` then this outcome is for lay
+price.
 
 To have all prices delivered to our customers in uniform format, for the backer's side, we
 put _reverse price_ into `odds` field on reverse outcome. To have price without precision loss,
