@@ -1,7 +1,7 @@
-
-# Arbs request 
+# Arbs request
 
 To get a list of arbitrage situations (arbs) that match your search criteria use one of following endpoints:
+
 * Prematch arbs: `https://api-pr.oddsmarket.org/v4/bookmakers/{bookmakerIds}/arbs`
 * Live arbs: `https://api-lv.oddsmarket.org/v4/bookmakers/{bookmakerIds}/arbs`
 
@@ -12,6 +12,7 @@ It is also possible to include `Accept-Encoding: gzip` header in request to rece
 `/v4/bookmakers/{bookmakerIds}/arbs?apiKey={apiKey}&requiredBookmakerIds={requiredBookmakerIds}&sportIds={sportIds}&grouped={grouped}&eventId={eventId}&minPercent={minPercent}&maxPercent={maxPercent}&limit={limit}&excludedBetIds={excludedBetIds}&excludedEventIds={excludedEventIds}&excludedBkEventIds={excludedBkEventIds}&excludedArbIds={excludedArbIds}&sortBy={sortBy}&format={format}`
 
 ## Request parameters
+
 | Parameter            | 	Description                                                                                                                               | 	 [Type](https://mariadb.com/kb/en/data-types/) | 	Required |
 |----------------------|--------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------|-----------|
 | apiKey               | 	Your secret oddsmarket API key                                                                                                            | 	VARCHAR                                        | 	true     |
@@ -34,7 +35,6 @@ It is also possible to include `Accept-Encoding: gzip` header in request to rece
 | sortBy               | 	Arbs sorting. See possible options in the table below.                                                                                    | 	VARCHAR                                        | 	false    |
 | format               | 	XML or JSON format. Default is JSON.                                                                                                      | 	VARCHAR                                        | 	false    |
 
-
 ### Arbs sorting options
 
 Possible options for arbs sorting
@@ -52,9 +52,9 @@ Possible options for arbs sorting
 
 `https://api-pr.oddsmarket.org/v4/bookmakers/1,2,3,4,5/arbs?apiKey={your_API_key_here}&requiredBookmakerIds=1,2&sportIds=6,7&grouped=true&onlyTwoWayArbs=false&minPercent=1.1&maxPercent=5.5&minAge=1000&maxAge=5000&limit=20&sortBy=percent`
 
-# Response
+## Response
 
-## Json response example
+### Json response example
 
 ```json
 {
@@ -226,20 +226,19 @@ Possible options for arbs sorting
 
 ### Root object
 
-| Field            | Description                                                               | [Type](https://mariadb.com/kb/en/data-types/)                                               |
-|------------------|---------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|
-| arbs             | Arbs container                                                            | Map from VARCHAR arb hash to [Arb object](#arb-object)                                      |
-| bets             | Bets container                                                            | Map from VARCHAR betId to [Bet object](#bet-object)                                         |
-| bookmakerEvents  | BookmakerEvents container                                                 | Map from bookmaker event ID (BIGINT) to [BookmakerEvent object](#bookmakerevent-object)     |
-| bookmakerLeagues | BookmakerLeagues container                                                | Map from bookmaker league ID (INT) to [BookmakerLeague object](#bookmakerleague-object)     |
-| bookmakers       | Bookmakers container                                                      | Map from bookmaker ID (INT) to [Bookmaker object](#bookmaker-object)                        |
-| countries        | Countries container                                                       | Map from country ID (SMALLINT) to [Country object](#country-object)                         |
-| errors           | Errors container                                                          | Map from error type (VARCHAR) to error message (TEXT)                                       |
-| events           | [Internal events](Get-Internal-Events-(API-v4)) container                 | Map from event ID (BIGINT) to [Event object](#event-object)                                 |
-| leagues          | Leagues container                                                         | Map from league ID (INT) to [League object](#league-object)                                 |
-| periods          | Periods container: map from period ID to map from sport ID to period name | Map from period ID (SMALLINT) to map from sport ID (SMALLINT) period name (VARCHAR)         |
-| sports           | Sports container                                                          | Map from sport ID (SMALLINT) to [Sport object](#sport-object)                               |
-
+| Field            | Description                                                               | [Type](https://mariadb.com/kb/en/data-types/)                                           |
+|------------------|---------------------------------------------------------------------------|-----------------------------------------------------------------------------------------|
+| arbs             | Arbs container                                                            | Map from VARCHAR arb hash to [Arb object](#arb-object)                                  |
+| bets             | Bets container                                                            | Map from VARCHAR betId to [Bet object](#bet-object)                                     |
+| bookmakerEvents  | BookmakerEvents container                                                 | Map from bookmaker event ID (BIGINT) to [BookmakerEvent object](#bookmakerevent-object) |
+| bookmakerLeagues | BookmakerLeagues container                                                | Map from bookmaker league ID (INT) to [BookmakerLeague object](#bookmakerleague-object) |
+| bookmakers       | Bookmakers container                                                      | Map from bookmaker ID (INT) to [Bookmaker object](#bookmaker-object)                    |
+| countries        | Countries container                                                       | Map from country ID (SMALLINT) to [Country object](#country-object)                     |
+| errors           | Errors container                                                          | Map from error type (VARCHAR) to error message (TEXT)                                   |
+| events           | [Internal events](Get-Internal-Events-(API-v4)) container                 | Map from event ID (BIGINT) to [Event object](#event-object)                             |
+| leagues          | Leagues container                                                         | Map from league ID (INT) to [League object](#league-object)                             |
+| periods          | Periods container: map from period ID to map from sport ID to period name | Map from period ID (SMALLINT) to map from sport ID (SMALLINT) period name (VARCHAR)     |
+| sports           | Sports container                                                          | Map from sport ID (SMALLINT) to [Sport object](#sport-object)                           |
 
 ### Arb object
 
@@ -276,7 +275,7 @@ Possible options for arbs sorting
 | isLay                 | 	Outcome is calculated from LAY odds (exchanges only) [more details on LAY odds](Push-contract-(Websocket-API-specification)-(API-v4)#oddslay-field-details) | 	BOOLEAN (`true` or `false`)                  |
 | marketDepth           | 	Amount of best bid/ask position on exchang                                                                                                                  | 	FLOAT                                        |
 | diff                  | 	Last odds change direction (1 - up, 2 - down)                                                                                                               | 	TINYINT                                      |
-| directLink            | 	Shows the id of the event that can be used to construct a URL that leads to an event                                                                         | 	VARCHAR                                      |
+| directLink            | 	Shows the id of the event that can be used to construct a URL that leads to an event                                                                        | 	VARCHAR                                      |
 | updatedAt             | 	Update date/time                                                                                                                                            | 	BIGINT (seconds from epoch)                  |
 
 ### BookmakerEvent object
@@ -292,7 +291,7 @@ Possible options for arbs sorting
 | swap              | 	Set to `true` if [internal event](Get-Internal-Events-(API-v4)) has teams swapped (home team in BookmakerEvemt is away team in Internal Event, and away team in BookmakerEvemt is home team in Internal Event) | 	BOOLEAN                                      |
 | startDatetime     | 	Match start timestamp                                                                                                                                                                                          | 	BIGINT (milliseconds from epoch)             |
 | score             | 	Bookmaker match score (only for Live)                                                                                                                                                                          | 	VARCHAR                                      |
-| directLink        | Shows the id of the event that can be used to construct a URL that leads to this event                                                                                                                           | 	VARCHAR                                      |
+| directLink        | Shows the id of the event that can be used to construct a URL that leads to this event                                                                                                                          | 	VARCHAR                                      |
 | status            | Bookmaker [match status](Match-Statuses-(API-v4)) (live only)                                                                                                                                                   | SMALLINT                                      |
 
 ### BookmakerLeague object
@@ -312,7 +311,6 @@ Possible options for arbs sorting
 | Field | Description  | [Type](https://mariadb.com/kb/en/data-types/) | 
 |-------|--------------|-----------------------------------------------|
 | name  | Country name | VARCHAR                                       |
-
 
 ### Event object
 
@@ -338,3 +336,41 @@ Possible options for arbs sorting
 | Field | Description | [Type](https://mariadb.com/kb/en/data-types/) | 
 |-------|-------------|-----------------------------------------------|
 | name  | Sport name  | VARCHAR                                       |
+
+# Get Bet By ID
+
+```http request
+GET /v4/bookmakers/arbs/bets/{betId}?apiKey={apiKey}
+```
+
+## Request parameters
+
+| Parameter | Description                                    | [Type](https://mariadb.com/kb/en/data-types/) | Required |
+|-----------|------------------------------------------------|-----------------------------------------------|----------|
+| apiKey    | Your secret oddsmarket API key                 | VARCHAR                                       | true     |
+| betId     | Outcome ID from arbs response (bets container) | VARCHAR                                       | true     |
+
+## Response
+
+### Json response example
+
+```json
+{
+  "bookmakerEventId": 662688997,
+  "bc": "ML-ML2()",
+  "marketAndBetTypeId": 2,
+  "marketAndBetTypeParam": 0.0,
+  "periodIdentifier": -1,
+  "periodName": "match",
+  "odds": 2.0989013,
+  "commission": 5.0,
+  "oddsLay": 1.91,
+  "isLay": true,
+  "marketDepth": 21.66,
+  "diff": 1,
+  "directLink": "201837427|4195870|0.0|15405.75|1.91",
+  "updatedAt": 1659953052152
+}
+```
+
+See [Bet object](#bet-object) for details.
