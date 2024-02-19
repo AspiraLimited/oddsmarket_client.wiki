@@ -11,6 +11,8 @@ It is also possible to include `Accept-Encoding: gzip` header in request to rece
 
 `/v4/bookmakers/{bookmakerIds}/arbs?apiKey={apiKey}&requiredBookmakerIds={requiredBookmakerIds}&sportIds={sportIds}&grouped={grouped}&eventId={eventId}&minPercent={minPercent}&maxPercent={maxPercent}&limit={limit}&excludedBetIds={excludedBetIds}&excludedEventIds={excludedEventIds}&excludedBkEventIds={excludedBkEventIds}&excludedArbIds={excludedArbIds}&sortBy={sortBy}&format={format}`
 
+Since arbs search may take longer time in prime-time, request timeout on the client side must be not less than 15 seconds.
+
 ## Request parameters
 
 | Parameter            | 	Description                                                                                                                               | 	 [Type](https://mariadb.com/kb/en/data-types/) | 	Required |
