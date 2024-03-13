@@ -1,0 +1,145 @@
+## Settlements API
+
+All requests must be authenticated by sending the API key in the `apiKey` query parameter. Please contact your account
+manager to receive your personal API key.
+
+We are strongly recommend to use gzip or deflate compression for all requests. It will reduce traffic usage and response
+time. To enable compression, add `Accept-Encoding: gzip, deflate` header to your requests. Before adding this header,
+make sure your HTTP client supports compression.
+
+### Base URL
+
+* **Live**: `https://api-lv.oddsmarket.org`
+* **Prematch**: `https://api-pr.oddsmarket.org`
+
+### URL examples
+
+* `https://api-lv.oddsmarket.org/v4/settlements/search?apiKey=YOUR_API_KEY`
+* `https://api-pr.oddsmarket.org/v4/settlements/search?apiKey=YOUR_API_KEY`
+
+## Event settlements
+
+```http request
+GET /v4/settlements/events/{eventId}?minEffectiveSince=TIMESTAMP&requiredSettlementFeatures=VOID_ALL_UNDECIDED_MARKETS
+```
+
+| Parameter                  | Description                                                | [Type](https://mariadb.com/kb/en/data-types/) | Required |
+|----------------------------|------------------------------------------------------------|-----------------------------------------------|----------|
+| eventId                    | Event ID in out system                                     | BIGINT                                        | Yes      |
+| minEffectiveSince          | Filter by effective since value (milliseconds since epoch) | BIGINT                                        | No       |
+| requiredSettlementFeatures | List of required settlement features                       | [SettlementFeature](#SettlementFeature)[]     | No       |
+
+### Response
+
+```json lines
+[
+  {
+    "outcomeSpec": {
+      "marketAndBetTypeId": 1,
+      "marketAndBetTypeParam": 0.0,
+      "periodIdentifier": 1,
+      "playerId1": 0,
+      "playerId2": 0
+    },
+    "settlementResult": "LOSE",
+    "effectiveSince": 1710348713000,
+    "dataProviderId": 2
+  }
+]
+```
+
+Root object is a list of [EventOutcomeSettlement](#EventOutcomeSettlement) objects.
+
+## Search settlements
+
+```http request
+POST /v4/settlements/events/search
+
+{
+    "outcomeSpecsByEventId": {
+        "61276150": [
+            {
+                "marketAndBetTypeId": 1,
+                "marketAndBetTypeParam": 0.0,
+                "periodIdentifier": 1,
+                "playerId1": 0,
+                "playerId2": 0
+            }
+        ]
+    },
+    "requiredSettlementFeatures": [
+        "VOID_ALL_UNDECIDED_MARKETS"
+    ]
+}
+```
+
+| Field                      | Description                                         | [Type](https://mariadb.com/kb/en/data-types/)    | Required |
+|----------------------------|-----------------------------------------------------|--------------------------------------------------|----------|
+| outcomeSpecsByEventId      | Map from event ID to list of outcome specifications | Map from BIGINT to [OutcomeSpec](#OutcomeSpec)[] | Yes      |
+| requiredSettlementFeatures | List of required settlement features                | [SettlementFeature](#SettlementFeature)[]        | No       |
+
+### Response
+
+```json lines
+{
+  "61276150": [
+    {
+      "outcomeSpec": {
+        "marketAndBetTypeId": 1,
+        "marketAndBetTypeParam": 0.0,
+        "periodIdentifier": 1,
+        "playerId1": 0,
+        "playerId2": 0
+      },
+      "settlementResult": "LOSE",
+      "effectiveSince": 1710348713000,
+      "dataProviderId": 2
+    }
+  ]
+}
+```
+
+Root object is a map from event ID to list of [EventOutcomeSettlement](#EventOutcomeSettlement) objects.
+
+## Types
+
+### EventOutcomeSettlement
+
+| Field            | Description                                | [Type](https://mariadb.com/kb/en/data-types/) |
+|------------------|--------------------------------------------|-----------------------------------------------|
+| outcomeSpec      | Outcome specification                      | [OutcomeSpec](#OutcomeSpec)                   |
+| settlementResult | Settlement result                          | [SettlementResult](#SettlementResult)         |
+| effectiveSince   | Effective since (milliseconds since epoch) | BIGINT                                        |
+| dataProviderId   | Data provider ID                           | TINYINT                                       |
+
+### OutcomeSpec
+
+| Name                  | Description                                                             | [Type](https://mariadb.com/kb/en/data-types/) |
+|-----------------------|-------------------------------------------------------------------------|-----------------------------------------------|
+| marketAndBetTypeId    | ID of [MarketAndBetType](MarketAndBetType-dictionary-(API-v4))          | SMALLINT                                      |
+| marketAndBetTypeParam | Parameter value for some outcome types (such as handicaps, totals, etc) | FLOAT                                         |
+| periodIdentifier      | [Period identifier](Get-Period-Name-(API-v4))                           | SMALLINT                                      |
+| playerId1             | Internal ID of a [player](Get-Players-(API-v4)) in our system           | BIGINT                                        |
+| playerId2             | Internal ID of a [player](Get-Players-(API-v4)) in our system           | BIGINT                                        |
+
+### SettlementFeature
+
+| Name                                           | Description |
+|------------------------------------------------|-------------|
+| VOID_ALL_UNDECIDED_MARKETS                     | ...         |
+| VOID_ALL_CONDITIONALLY_UNDECIDED_MARKETS       | ...         |
+| MATCH_WINNER_IS_SETTLED_IF_FIRST_SET_IS_PLAYED | ...         |
+| MATCH_WINNER_IS_NOT_SETTLED                    | ...         |
+
+### SettlementResult
+
+| Name               | Description |
+|--------------------|-------------|
+| UNKNOWN            | ...         |
+| PENDING            | ...         |
+| UNSUPPORTED_MARKET | ...         |
+| WIN                | ...         |
+| LOSE               | ...         |
+| DRAW               | ...         |
+| HALF_WIN           | ...         |
+| HALF_LOSE          | ...         |
