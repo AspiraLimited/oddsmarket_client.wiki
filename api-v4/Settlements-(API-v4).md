@@ -14,8 +14,8 @@ make sure your HTTP client supports compression.
 
 ### URL examples
 
-* `https://api-lv.oddsmarket.org/v4/settlements/search?apiKey=YOUR_API_KEY`
-* `https://api-pr.oddsmarket.org/v4/settlements/search?apiKey=YOUR_API_KEY`
+* `https://api-lv.oddsmarket.org/v4/settlements/events/search?apiKey=YOUR_API_KEY`
+* `https://api-pr.oddsmarket.org/v4/settlements/events/search?apiKey=YOUR_API_KEY`
 
 ## Event settlements
 
