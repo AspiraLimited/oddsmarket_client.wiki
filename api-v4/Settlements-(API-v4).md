@@ -20,7 +20,7 @@ make sure your HTTP client supports compression.
 ## Event settlements
 
 ```http request
-GET /v4/settlements/events/{eventId}?minEffectiveSince=TIMESTAMP&requiredSettlementFeatures=VOID_ALL_UNDECIDED_MARKETS
+GET /v4/settlements/events/{eventId}?apiKey=YOUR_API_KEY&minEffectiveSince=1710348713000&requiredSettlementFeatures=VOID_ALL_UNDECIDED_MARKETS
 ```
 
 | Parameter                  | Description                                                | [Type](https://mariadb.com/kb/en/data-types/) | Required |
@@ -53,7 +53,7 @@ Root object is a list of [EventOutcomeSettlement](#EventOutcomeSettlement) objec
 ## Search settlements
 
 ```http request
-POST /v4/settlements/events/search
+POST /v4/settlements/events/search?apiKey=YOUR_API
 
 {
     "outcomeSpecsByEventId": {
