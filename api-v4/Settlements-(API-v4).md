@@ -126,10 +126,10 @@ Root object is a map from event ID to list of [EventOutcomeSettlement](#EventOut
 
 | Name                                           | Description |
 |------------------------------------------------|-------------|
-| VOID_ALL_UNDECIDED_MARKETS                     | ...         |
-| VOID_ALL_CONDITIONALLY_UNDECIDED_MARKETS       | ...         |
-| MATCH_WINNER_IS_SETTLED_IF_FIRST_SET_IS_PLAYED | ...         |
-| MATCH_WINNER_IS_NOT_SETTLED                    | ...         |
+| VOID_ALL_UNDECIDED_MARKETS                     | Refund ALL undecided bets (regardless of the obvious outcome) in case a match that has already started is canceled. |
+| VOID_ALL_CONDITIONALLY_UNDECIDED_MARKETS       | Refund undecided bets (considering the obvious outcome) in case a match that has already started is canceled. |
+| MATCH_WINNER_IS_SETTLED_IF_FIRST_SET_IS_PLAYED | The “Match Winner” market is settled if the first set is played. |
+| MATCH_WINNER_IS_NOT_SETTLED                    | The “Match Winner” market is not settled at all. |
 
 ### SettlementResult
 
