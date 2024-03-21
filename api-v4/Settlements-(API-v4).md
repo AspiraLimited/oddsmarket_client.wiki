@@ -135,11 +135,11 @@ Root object is a map from event ID to list of [EventOutcomeSettlement](#EventOut
 
 | Name               | Description |
 |--------------------|-------------|
-| UNKNOWN            | ...         |
-| PENDING            | ...         |
-| UNSUPPORTED_MARKET | ...         |
-| WIN                | ...         |
-| LOSE               | ...         |
-| DRAW               | ...         |
-| HALF_WIN           | ...         |
-| HALF_LOSE          | ...         |
+| UNKNOWN            | Outcome result is unknown (reserved for future use)         |
+| PENDING            | Outcome result is not yet available (reserved for future use)         |
+| UNSUPPORTED_MARKET | Market is not supported         |
+| WIN                | Win         |
+| LOSE               | Lose         |
+| DRAW               | The outcome of the event ended in a tie, resulting in neither a win nor a loss for the bet.         |
+| HALF_WIN           | The bet partially won, usually applied in Asian handicap betting, resulting in a return that is more than the original stake but less than a full win.  |
+| HALF_LOSE          | The bet partially lost, often related to Asian handicap betting, resulting in a return that is less than the original stake but not a total loss.  |
