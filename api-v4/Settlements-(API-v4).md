@@ -25,7 +25,7 @@ GET /v4/settlements/events/{eventId}?apiKey=YOUR_API_KEY&minEffectiveSince=17103
 
 | Parameter                  | Description                                                | [Type](https://mariadb.com/kb/en/data-types/) | Required |
 |----------------------------|------------------------------------------------------------|-----------------------------------------------|----------|
-| eventId                    | Event ID in out system                                     | BIGINT                                        | Yes      |
+| eventId                    | Event ID in our system                                     | BIGINT                                        | Yes      |
 | minEffectiveSince          | Filter by effective since value (milliseconds since epoch) | BIGINT                                        | No       |
 | requiredSettlementFeatures | List of required settlement features                       | [SettlementFeature](#SettlementFeature)[]     | No       |
 
