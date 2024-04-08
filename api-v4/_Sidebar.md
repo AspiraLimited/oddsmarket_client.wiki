@@ -24,6 +24,8 @@
 
 [Odds Comparison REST API](Odds-Comparison-(API-v4))
 
+[Settlements REST API](Settlements-(API-v4))
+
 ### REST dictionaries
 
 [MarketAndBetTypes](MarketAndBetType-dictionary-(API-v4))
