@@ -214,10 +214,8 @@ split requests into several parts.
     "bookmakerIds": [
       1,
       2,
-      // ...
     ]
   },
-  // ...
 ]
 ```
 
@@ -247,7 +245,6 @@ empty response.
   "bookmakerIds": [
     1,
     2,
-    // ...
   ],
   "betSpecs": [
     {
@@ -258,7 +255,6 @@ empty response.
       "playerId1": 0,
       "playerId2": 0
     },
-    // ...
   ]
 }
 ```
@@ -312,10 +308,8 @@ GET /v4/archive/events/{eventId}/bet-specs?apiKey=YOUR_API_KEY&bookmakerIds=1,2
           "playerId1": 0,
           "playerId2": 0
         },
-        // ...
       ]
     },
-    // ...
   }
 }
 ```
@@ -336,8 +330,7 @@ GET /v4/archive/events/{eventId}/bet-specs?apiKey=YOUR_API_KEY&bookmakerIds=1,2
 > error response. This limitation can be extended by contacting your account manager.
 
 ```http request
-GET /v4/archive/events/{eventId}/timeline?apiKey=YOUR_API_KEY&bookmakerIds=1,2&betSpec=20,2.75,1,0,0,0&
-    betSpec=21,1.5,1,0,0,0
+GET /v4/archive/events/{eventId}/timeline?apiKey=YOUR_API_KEY&bookmakerIds=1,2&betSpec=20,2.75,1,0,0,0&betSpec=21,1.5,1,0,0,0
 ```
 
 | Parameter      | Description                                                                                                                  | [Type](https://mariadb.com/kb/en/data-types/) | Required |
