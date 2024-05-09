@@ -26,6 +26,8 @@
 
 [Settlements REST API](Settlements-(API-v4))
 
+[Archive REST API](Archive-API-(API-v4))
+
 ### REST dictionaries
 
 [MarketAndBetTypes](MarketAndBetType-dictionary-(API-v4))
