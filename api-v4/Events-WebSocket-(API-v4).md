@@ -182,7 +182,7 @@ example, the final object for the above message will be:
 | leagueId       | League ID                                      | INT                                           | 4346                              |
 | leagueName     | League name                                    | VARCHAR                                       | "Spain. Tercera Division"         |
 | startedAt      | Event start time in milliseconds               | BIGINT                                        | 1697380200000                     |
-| uniformEventId | Unique event ID, which is equal for live and prematch events | BIGINT                                        | 3664623247                        |
+| uniformEventId | Match ID, which is equal for live and prematch events, and can be used to link live and prematch event records. May change in rare cases. | BIGINT                                        | 3664623247                        |
 
 ## Event deleted
 
