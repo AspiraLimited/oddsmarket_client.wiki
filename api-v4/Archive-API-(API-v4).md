@@ -77,7 +77,6 @@ should split requests into several parts. Smaller intervals will reduce response
       "bookmakerIds": [
         1,
         2,
-        // ...
       ]
     }
   ],
@@ -138,7 +137,6 @@ GET /v4/archive/events/{eventId}?apiKey=YOUR_API_KEY&includeBookmakerEventsField
   "bookmakerIds": [
     1,
     2,
-    // ...
   ],
   "bookmakerEvents": [
     {
@@ -147,7 +145,6 @@ GET /v4/archive/events/{eventId}?apiKey=YOUR_API_KEY&includeBookmakerEventsField
       "directLink": "456",
       "providerEventId": "789",
     },
-    // ...
   ]
 }
 ```
