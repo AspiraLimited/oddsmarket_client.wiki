@@ -170,19 +170,19 @@ example, the final object for the above message will be:
 
 ### Fields description:
 
-| Field name     | Description                                                       | [Type](https://mariadb.com/kb/en/data-types/) | Example                           |
-|----------------|-------------------------------------------------------------------|-----------------------------------------------|-----------------------------------|
-| id             | Event ID                                                          | BIGINT                                        | 53936946                          |
-| name           | Event name                                                        | VARCHAR                                       | "Galapagar - Cu Collado Villalba" |
-| homeId         | Home team ID                                                      | INT                                           | 1803907                           |
-| homeName       | Home team name                                                    | VARCHAR                                       | "Galapagar"                       |
-| awayId         | Away team ID                                                      | INT                                           | 9249                              |
-| awayName       | Away team name                                                    | VARCHAR                                       | "Cu Collado Villalba"             |
-| sportId        | Sport ID                                                          | SMALLINT                                      | 7                                 |
-| leagueId       | League ID                                                         | INT                                           | 4346                              |
-| leagueName     | League name                                                       | VARCHAR                                       | "Spain. Tercera Division"         |
-| startedAt      | Event start time in milliseconds                                  | BIGINT                                        | 1697380200000                     |
-| uniformEventId | Uniform event ID. Should be the same for live and prematch events | BIGINT                                        | 3664623247                        |
+| Field name     | Description                                    | [Type](https://mariadb.com/kb/en/data-types/) | Example                           |
+|----------------|------------------------------------------------|-----------------------------------------------|-----------------------------------|
+| id             | Event ID                                       | BIGINT                                        | 53936946                          |
+| name           | Event name                                     | VARCHAR                                       | "Galapagar - Cu Collado Villalba" |
+| homeId         | Home team ID                                   | INT                                           | 1803907                           |
+| homeName       | Home team name                                 | VARCHAR                                       | "Galapagar"                       |
+| awayId         | Away team ID                                   | INT                                           | 9249                              |
+| awayName       | Away team name                                 | VARCHAR                                       | "Cu Collado Villalba"             |
+| sportId        | Sport ID                                       | SMALLINT                                      | 7                                 |
+| leagueId       | League ID                                      | INT                                           | 4346                              |
+| leagueName     | League name                                    | VARCHAR                                       | "Spain. Tercera Division"         |
+| startedAt      | Event start time in milliseconds               | BIGINT                                        | 1697380200000                     |
+| uniformEventId | Unique event ID across live and prematch nodes | BIGINT                                        | 3664623247                        |
 
 ## Event deleted
 
