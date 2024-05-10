@@ -59,6 +59,25 @@ identified by eventId and outcomeId of specific bookmaker.
     "avgLineCalculation": {
       "odds": { "odds": 1.57, "oddsCalculationTrace": "4:4.5, 5:3, 10:8" },
       "oddsOpposite": { "odds": 2.2, "oddsCalculationTrace": "4:4.5, 10:8" },
+      "oddsMultiOpposite": [
+        {
+          "odds": 2.4286,
+          "lastScannedAt": 1680193208013,
+          "oddsLastModifiedAt": 1680171840418,
+          "oddsLay": 1.7,
+          "marketDepth": 120,
+          "marketDepthLay": 2000,
+          "rawBetId": "45678994456",
+          "rawBetIdLay": "45678994457",
+          "outcomeSpec": {
+            "marketAndBetTypeId": 12,
+            "marketAndBetTypeParam": 0,
+            "periodIdentifier": -1,
+            "playerId1": 0,
+            "playerId2": 0
+          }
+        }
+      ],
       "arbPercent": 2.2
     }
   }
@@ -89,14 +108,15 @@ identified by eventId and outcomeId of specific bookmaker.
 
 ### Bookmaker object
 
-| Field        | Description                                                                                                                                         | [Type](https://mariadb.com/kb/en/data-types/) |
-|--------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------|
-| status       | [Result status code](#result-status-codes)                                                                                                          | VARCHAR                                       |
-| odds         | Odds (price)                                                                                                                                        | [Odds object](#odds-object)                   |
-| oddsOpposite | Odds opposite                                                                                                                                       | [Odds object](#odds-object)                   |
-| arbPercent   | Value reflects the percentage of arb profit. Following formula is used for calculation: (myOdds * oddsOpposite / (myOdds + oddsOpposite) - 1) * 100 | FLOAT                                         |
-| liveScore    | Live score info                                                                                                                                     | [Live score object](#live-score-object)       |
-| matchStatus  | Third Party [match status](#live-match-statuses) information                                                                                        | VARCHAR                                       |
+| Field              | Description                                                                                                                                         | [Type](https://mariadb.com/kb/en/data-types/) |
+|--------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------|
+| status             | [Result status code](#result-status-codes)                                                                                                          | VARCHAR                                       |
+| odds               | Odds (price)                                                                                                                                        | [Odds object](#odds-object)                   |
+| oddsOpposite       | Odds opposite                                                                                                                                       | [Odds object](#odds-object)                   |
+| oddsMultiOpposite  | Other outcomes for the specified market                                                                                                             | [Odds object](#odds-object)[]                 |
+| arbPercent         | Value reflects the percentage of arb profit. Following formula is used for calculation: (myOdds * oddsOpposite / (myOdds + oddsOpposite) - 1) * 100 | FLOAT                                         |
+| liveScore          | Live score info                                                                                                                                     | [Live score object](#live-score-object)       |
+| matchStatus        | Third Party [match status](#live-match-statuses) information                                                                                        | VARCHAR                                       |
 
 ### Odds object
 
@@ -108,6 +128,8 @@ identified by eventId and outcomeId of specific bookmaker.
 | marketDepthLay     | OddsLAY liquidity (exchanges only) in USD   | FLOAT                                         |
 | lastScannedAt      | Last scan time in milliseconds              | BIGINT                                        |
 | oddsLastModifiedAt | Last odds modification time in milliseconds | BIGINT                                        |
+| rawBetId           | Outcome ID in a bookmaker system            | VARCHAR                                       |
+| rawBetIdLay        | LAY outcome ID in a bookmaker system        | VARCHAR                                       |
 
 ### Live score object
 
