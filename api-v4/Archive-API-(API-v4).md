@@ -43,8 +43,7 @@ GET /v4/archive/events/search?apiKey=YOUR_API_KEY&sportIds=7,8
 | lastEventId              | Last event ID from previous response. Used for pagination.                                                                  | BIGINT                                        | No       |
 | limit                    | Maximum number of events in response. Default is 1000. Max is 10 000.                                                       | INT                                           | No       |
 
-(*) Packed events are events which stored in a long-term storage. Access to these events is slower and may be tariffed
-differently. Events are packed after 180 days from the start date (this period may be changed in the future).
+(*) Packed events are events which are stored in a long-term storage. Access to these events is slower and may be billed at a higher price. Events are packed after 180 days from the start date (this period may be changed in the future).
 
 To fetch all events, you should use pagination. Send the first request with `lastEventId` parameter set to `0`. Then use
 the last event ID from the response in the next request. Continue this process until the response is empty or `hasMore`
