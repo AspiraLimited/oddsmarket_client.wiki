@@ -34,7 +34,7 @@ GET /v4/archive/events/search?apiKey=YOUR_API_KEY&sportIds=7,8
 | startedFrom              | Filter by event start time (start, inclusive)                                                                               | TIMESTAMP                                     | Yes      |
 | startedTo                | Filter by event start time (end, inclusive)                                                                                 | TIMESTAMP                                     | Yes      |
 | requiredBookmakerIds     | List of [Bookmaker IDs](Get-Bookmakers-(API-v4)). Every event must have any data (odds, scores, etc.) from all of these BKs | SMALLINT[]                                    | No       |
-| wantedBookmakerIds       | List of [Bookmaker IDs](Get-Bookmakers-(API-v4)). Every event must have any data (odds, scores, etc.) from any of these BKs | SMALLINT[]                                    | No       |
+| wantedBookmakerIds       | List of [Bookmaker IDs](Get-Bookmakers-(API-v4)). Response will include data (odds, scores, etc.) from these BKs | SMALLINT[]                                    | No       |
 | minWantedBookmakersCount | Minimum number of bookmakers present in particular event from `wantedBookmakerIds` list                                     | INT                                           | No       |
 | minBookmakersCount       | Minimum number of bookmakers present in particular event                                                                    | INT                                           | No       |
 | nameContains             | Filter by event name substring                                                                                              | VARCHAR                                       | No       |
