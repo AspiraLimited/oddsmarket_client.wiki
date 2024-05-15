@@ -17,13 +17,13 @@ These limits are individual for each API key. If you need to increase the limit,
 
 ### URL examples
 
-* `https://api-lv.oddsmarket.org/v4/archive/events/search?apiKey=YOUR_API_KEY`
-* `https://api-pr.oddsmarket.org/v4/archive/events/search?apiKey=YOUR_API_KEY`
+* `https://api-lv.oddsmarket.org/v4/archive/events/search?apiKey=YOUR_API_KEY&...`
+* `https://api-pr.oddsmarket.org/v4/archive/events/search?apiKey=YOUR_API_KEY&...`
 
 ## Search Events
 
 ```http request
-GET /v4/archive/events/search?apiKey=YOUR_API_KEY&sportIds=7,8
+GET /v4/archive/events/search?apiKey=YOUR_API_KEY&sportIds=7,8&...
 ```
 
 | Parameter                | Description                                                                                                                 | [Type](https://mariadb.com/kb/en/data-types/) | Required |
