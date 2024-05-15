@@ -39,6 +39,25 @@ identified by eventId and outcomeId of specific bookmaker.
       "4": {
         "odds": { "odds": 1.57, "lastScannedAt": 1680193208013, "oddsLastModifiedAt": 1680171840418 },
         "oddsOpposite": { "odds": 2.2, "lastScannedAt": 1680193208013, "oddsLastModifiedAt": 1680171840418 },
+        "oddsMultiOpposite": [
+          {
+            "odds": 2.4286,
+            "lastScannedAt": 1680193208013,
+            "oddsLastModifiedAt": 1680171840418,
+            "oddsLay": 1.7,
+            "marketDepth": 120,
+            "marketDepthLay": 2000,
+            "rawBetId": "45678994456",
+            "rawBetIdLay": "45678994457",
+            "outcomeSpec": {
+              "marketAndBetTypeId": 12,
+              "marketAndBetTypeParam": 0,
+              "periodIdentifier": -1,
+              "playerId1": 0,
+              "playerId2": 0
+            }
+          }
+        ],
         "arbPercent": -4.6,
         "liveScore": { "scoreType": "MAIN_SCORE", "score": "0-0 (0-0) (0-1)", "scoreLastModifiedAt": 1680193208013 },
         "matchStatus": "LIVE"
@@ -60,25 +79,6 @@ identified by eventId and outcomeId of specific bookmaker.
     "avgLineCalculation": {
       "odds": { "odds": 1.57, "oddsCalculationTrace": "4:4.5, 5:3, 10:8" },
       "oddsOpposite": { "odds": 2.2, "oddsCalculationTrace": "4:4.5, 10:8" },
-      "oddsMultiOpposite": [
-        {
-          "odds": 2.4286,
-          "lastScannedAt": 1680193208013,
-          "oddsLastModifiedAt": 1680171840418,
-          "oddsLay": 1.7,
-          "marketDepth": 120,
-          "marketDepthLay": 2000,
-          "rawBetId": "45678994456",
-          "rawBetIdLay": "45678994457",
-          "outcomeSpec": {
-            "marketAndBetTypeId": 12,
-            "marketAndBetTypeParam": 0,
-            "periodIdentifier": -1,
-            "playerId1": 0,
-            "playerId2": 0
-          }
-        }
-      ],
       "arbPercent": 2.2
     }
   }
