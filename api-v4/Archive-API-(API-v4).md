@@ -332,11 +332,13 @@ GET /v4/archive/events/{eventId}/timeline?apiKey=YOUR_API_KEY&bookmakerIds=1,2&b
 | Parameter      | Description                                                                                                                  | [Type](https://mariadb.com/kb/en/data-types/) | Required |
 |----------------|------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------|----------|
 | eventId        | Event ID in our system                                                                                                       | BIGINT                                        | Yes      |
-| bookmakerIds   | Filter results by bookmaker IDs                                                                                              | SMALLINT[]                                    | Yes      |
+| bookmakerIds   | Filter results by bookmaker IDs. Max `10` bookmakers per request (*)                                                         | SMALLINT[]                                    | Yes      |
 | betSpecs       | List of Bet Specs in the string format (`marketAndBetTypeId,marketAndBetTypeParam,periodIdentifier,lay,playerId1,playerId2`) | VARCHAR[]                                     | No       |
 | startTimestamp | Filter by timestamp (start, inclusive)                                                                                       | BIGINT                                        | No       |
 | endTimestamp   | Filter by timestamp (end, inclusive)                                                                                         | BIGINT                                        | No       |
 | packed         | Indicates if event is packed. You should use a value from a search response. Default `false`                                 | BOOLEAN                                       | No       |
+
+&ast; If you need to fetch more than 10 bookmakers, you should split requests into several parts.
 
 ### Response
 
