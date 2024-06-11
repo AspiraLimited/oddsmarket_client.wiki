@@ -9,7 +9,7 @@ GET https://api-mst.oddsmarket.org/v4/outcomes/single_opposite?marketAndBetTypeI
 
 ### Response:
 
-```json lines
+```json5
 // F2(2.5)
 {
   "marketAndBetTypeId": 18,
@@ -32,7 +32,7 @@ GET https://api-mst.oddsmarket.org/v4/outcomes/multi_opposite?marketAndBetTypeId
 
 ### Response:
 
-```json lines
+```json5
 [
   // EHX(1)
   {
