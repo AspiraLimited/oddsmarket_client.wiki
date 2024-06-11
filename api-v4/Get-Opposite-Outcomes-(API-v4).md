@@ -4,7 +4,7 @@ Get one direct opposite (marketAndBetTypeId, marketAndBetTypeParam) pair by give
 marketAndBetTypeParam
 
 ```http request
-GET /v4/outcomes/single_opposite?marketAndBetTypeId=17&marketAndBetTypeParam=-2.5
+GET https://api-mst.oddsmarket.org/v4/outcomes/single_opposite?marketAndBetTypeId=17&marketAndBetTypeParam=-2.5
 ```
 
 ### Response:
@@ -27,7 +27,7 @@ Get multiple opposite pairs (marketAndBetTypeId, marketAndBetTypeParam) by given
 marketAndBetTypeParam
 
 ```http request
-GET /v4/outcomes/multiple_opposite?marketAndBetTypeId=5&marketAndBetTypeParam=1
+GET https://api-mst.oddsmarket.org/v4/outcomes/multiple_opposite?marketAndBetTypeId=5&marketAndBetTypeParam=1
 ```
 
 ### Response:
@@ -57,7 +57,7 @@ Given outcomes and their multi-opposite outcomes grouped by market with extra ma
 Input parameter is a batch of (marketAndBetTypeId, marketAndBetTypeParam) pairs.
 
 ```http request
-POST /v4/outcomes/grouped_by_market
+POST https://api-mst.oddsmarket.org/v4/outcomes/grouped_by_market
 Content-Type: application/json
 
 [
