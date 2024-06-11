@@ -36,6 +36,8 @@
 
 [Outcome types](Get-Outcome-Types-(API-v4))
 
+[Opposite outcomes](Get-Opposite-Outcomes-(API-v4))
+
 [Sports](Get-Sports-(API-v4))
 
 [Internal events](Get-Internal-Events-(API-v4))
