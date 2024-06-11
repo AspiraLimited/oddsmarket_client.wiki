@@ -27,7 +27,7 @@ Get multiple opposite pairs (marketAndBetTypeId, marketAndBetTypeParam) by given
 marketAndBetTypeParam
 
 ```http request
-GET https://api-mst.oddsmarket.org/v4/outcomes/multiple_opposite?marketAndBetTypeId=5&marketAndBetTypeParam=1
+GET https://api-mst.oddsmarket.org/v4/outcomes/multi_opposite?marketAndBetTypeId=5&marketAndBetTypeParam=1
 ```
 
 ### Response:
@@ -77,7 +77,7 @@ Content-Type: application/json
 
 ### Response:
 
-```json lines
+```json5
 {
   // marketTitle[/marketParam]
   "F/-2.5": {
