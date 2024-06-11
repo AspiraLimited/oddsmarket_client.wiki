@@ -57,7 +57,7 @@ Given outcomes and their multi-opposite outcomes grouped by market with extra ma
 Input parameter is a batch of (marketAndBetTypeId, marketAndBetTypeParam) pairs.
 
 ```http request
-POST https://api-mst.oddsmarket.org/v4/outcomes/grouped_by_market
+POST https://api-mst.oddsmarket.org/v4/outcomes/group_by_market
 Content-Type: application/json
 
 [
