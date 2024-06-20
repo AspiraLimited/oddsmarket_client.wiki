@@ -1,9 +1,11 @@
 MarketAndBetType parameter is a float number required for some parametrized markets.
 Examples of such markets are Totals, Spread, Correct Score, Exact Goals, and so on.
 
-This document covers logic of MarketAndBetType parameter usage on specific markets.
+This document covers the logic of MarketAndBetType parameter usage on specific markets.
 
 ## Spread markets
+
+The following code demonstrates how to format the Spread parameter:
 
 ```java
 public static String formatSpreadParam(short betTypeId, float marketAndBetTypeParamValue) {
@@ -23,14 +25,20 @@ public static String formatSpreadParam(short betTypeId, float marketAndBetTypePa
 ## Exact Goals markets
 
 
-Before Aug 1-st 2024: data consumers may expect only positive parameter values for Exact Goals markets.
+### Before August 1, 2024
 
-After Aug 1-st 2024: data consumers must support positive and negative parameter values for Exact Goals markets.
+Data consumers may expect only positive parameter values for Exact Goals markets.
 
-After Sep 1-st 2024: only negative parameter values for Exact Goals markets will be used in realtime
-data. Archive data may use positive and negative parameter values, depends on the date when data was recorded.
+### After August 1, 2024
 
-Examples of Exact Goals market value encoding are provided in the table below:
+Data consumers must support positive and negative parameter values for Exact Goals markets.
+
+### After September 1, 2024
+
+Only negative parameter values for Exact Goals markets will be used in realtime
+data. Archive data may use positive and negative parameter values, depending on the date when data was recorded.
+
+### Examples of Exact Goals value encoding
 
 | Exact Goals display value | Positive value encoding method (before 01 Aug 2024) | Negative value encoding method (after 01 Aug 2024) |
 |---------------------------|-----------------------------------------------------|----------------------------------------------------|
@@ -42,7 +50,7 @@ Examples of Exact Goals market value encoding are provided in the table below:
 | 0-10                      | -                                                   | -0.01                                              |
 
 
-The code for formatting Exact Goals display values is as follows:
+### Code for formatting Exact Goals display value
 
 ```java
 public static String formatExactGoalsValue(float marketAndBetTypeParamValue) {
@@ -90,9 +98,9 @@ public static String formatNegativeExactGoalsValue(float marketAndBetTypeParamVa
 }
 ```
 
-## Correct score markets
+## Correct Score markets
 
-Score values within 0–9 range are supported. Decoding logic is as follows:
+Score values within 0–9 range are supported. The decoding logic is as follows:
 
 ```java
             int scoreLeft = (int) marketAndBetTypeParamValue;
