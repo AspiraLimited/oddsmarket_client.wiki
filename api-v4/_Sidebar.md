@@ -28,9 +28,11 @@
 
 [Archive REST API](Archive-API-(API-v4))
 
-### REST dictionaries
+### REST dictionaries and support data types
 
 [MarketAndBetTypes](MarketAndBetType-dictionary-(API-v4))
+
+[MarketAndBetType parameter](MarketAndBetType-parameter-(API-v4))
 
 [Markets](Get-Markets-(API-v4))
 
