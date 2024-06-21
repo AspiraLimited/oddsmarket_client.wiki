@@ -32,7 +32,7 @@ Data consumers may expect only positive parameter values for Exact Goals markets
 
 Data consumers must support both positive and negative parameter values for Exact Goals markets.
 The negative value encoding method employs both integer and fractional parts to generate two 
-integer parameters, N1 and N2, ranging from 0 to 999, which can be used to evaluate Exact Goals outcomes: `N1 <= goals <= N2`.
+integer parameters, N1 and N2, ranging from 0 to 999, which can be used to evaluate Exact Goals outcomes using condition `N1 <= goals <= N2`.
 
 ### After September 1, 2024
 
