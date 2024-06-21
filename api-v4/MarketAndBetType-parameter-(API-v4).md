@@ -1,5 +1,4 @@
-MarketAndBetType parameter is a float number required for some parametrized markets.
-Examples of such markets are Totals, Spread, Correct Score, Exact Goals, and so on.
+The `MarketAndBetType` parameter is a float required for some parametrized markets. Examples of such markets include Totals, Spread, Correct Score, and Exact Goals.
 
 This document covers the logic of MarketAndBetType parameter usage on specific markets.
 
@@ -31,12 +30,14 @@ Data consumers may expect only positive parameter values for Exact Goals markets
 
 ### After August 1, 2024
 
-Data consumers must support positive and negative parameter values for Exact Goals markets.
+Data consumers must support both positive and negative parameter values for Exact Goals markets.
+The negative value encoding method employs both integer and fractional parts to generate two 
+integer parameters, N1 and N2, ranging from 0 to 999, which can be used to evaluate Exact Goals outcomes: `N1 <= goals <= N2`.
 
 ### After September 1, 2024
 
 Only negative parameter values for Exact Goals markets will be used in realtime
-data. Archive data may use positive and negative parameter values, depending on the date when data was recorded.
+data. Archive data may use both positive and negative parameter values, depending on the recording date.
 
 ### Examples of Exact Goals value encoding
 
@@ -47,7 +48,7 @@ data. Archive data may use positive and negative parameter values, depending on 
 | 1-2                       | 1.2                                                 | -1.002                                             |
 | 1+                        | 1.1                                                 | -1.999                                             |
 | 8-10                      | 8010                                                | -8.01                                              |
-| 0-10                      | -                                                   | -0.01                                              |
+| 0-10                      | `not available`                                       | -0.01                                              |
 
 
 ### Code for formatting Exact Goals display value
