@@ -33,3 +33,7 @@ your data provider.
 For exchanges also market liquidity is returned, and also LAY side can be queried.
 
 **[Getting Odds By Foreign ID](Getting-Odds-By-Foreign-ID-(API-v4))**
+
+Get same odds from specified bookmakers for a specific outcome.
+
+**[Getting Odds By Bet ID](Getting-Odds-By-Bet-ID-(API-v4))**
