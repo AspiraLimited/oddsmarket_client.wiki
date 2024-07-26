@@ -16,6 +16,8 @@
 
 [Arbs REST API](Get-Arbs-(API-v4))
 
+[Getting Odds By Bet ID](Getting-Odds-By-Bet-ID-(API-v4))
+
 [Event Results REST API](Get-Event-Results-(API-v4))
 
 [BetsProtector REST API](BetsProtector-API-(API-v4))
