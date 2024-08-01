@@ -262,6 +262,8 @@ empty response.
 
 #### BetSpec object
 
+BetSpec is container for parameters which identify outcome within event.
+
 | Field                 | Description                                                 | [Type](https://mariadb.com/kb/en/data-types/) | Example |
 |-----------------------|-------------------------------------------------------------|-----------------------------------------------|---------|
 | marketAndBetTypeId    | Market and bet type ID                                      | SMALLINT                                      | 20      |
@@ -487,5 +489,5 @@ Updates are sorted by timestamp in ascending order.
 | Field              | Description                                                                                         | [Type](https://mariadb.com/kb/en/data-types/) |
 |--------------------|-----------------------------------------------------------------------------------------------------|-----------------------------------------------|
 | betSpec            | [BetSpec](#BetSpec-object) object                                                                   | [BetSpec](#BetSpec-object)                    |
-| koefUpdates        | List of \[timestamp, odds] pairs. If odds is `0`, this means that this outcome has been deactivated | [BIGINT, FLOAT][]                             |
+| koefUpdates        | List of \[timestamp, odds] pairs. The `0` odds value means that this outcome has been deactivated | [BIGINT, FLOAT][]                             |
 | marketDepthUpdates | List of \[timestamp, market depth] pairs                                                            | [BIGINT, FLOAT][]                             |
