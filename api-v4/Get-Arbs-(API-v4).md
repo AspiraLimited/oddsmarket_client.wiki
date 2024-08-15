@@ -376,3 +376,7 @@ GET /v4/bookmakers/arbs/bets/{betId}?apiKey={apiKey}
 ```
 
 See [Bet object](#bet-object) for details.
+
+# Getting Odds By Bet ID
+
+There is a possibility to fetch odds of other bookmakers arbing with a particular outcome. Please refer to the [Getting Odds By Bet ID](https://github.com/AspiraLimited/oddsmarket_client/wiki/Getting-Odds-By-Bet-ID-(API-v4)) for more details.
