@@ -91,7 +91,7 @@ Server will respond with a pong message:
 Right after connecting to the server, the client will receive a message with the list of fields that will be used in the
 updates. The client should use this list to map the field names to the corresponding values in the update messages. This
 message can also be used as an acknowledgment that the client successfully connected to the server and subscribed to
-events.
+events. You MUST tolerate changing the order of fields and adding new fields, because such non-breaking API changes will be performed without additional notice.
 
 ```json
 {
