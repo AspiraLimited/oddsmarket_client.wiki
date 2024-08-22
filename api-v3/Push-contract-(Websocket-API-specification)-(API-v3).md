@@ -142,7 +142,7 @@ Example:
 {
     "cmd":"fields", 
     "msg": {
-        "BookmakerEvent": ["id", "bookmakerId", "active", "eventId", "name", "nameRu", "swapTeams", "currentScore", "startedAt", "sportId", "sportName", "leagueName", "rawId", "directLink", "updatedAt"],
+        "BookmakerEvent": ["id", "bookmakerId", "active", "eventId", "name", "swapTeams", "currentScore", "startedAt", "sportId", "sportName", "leagueName", "rawId", "directLink", "updatedAt"],
         "Odd":["id", "bookmakerEventId", "periodId", "periodIdentifier", "periodName", "betCombinationId", "betCombination", "marketAndBetTypeId", "marketAndBetTypeTitle", "marketAndBetTypeParameterValue", "playerId1", "playerName1", "playerId2", "playerName2", "active", "odd", "oddLay", "marketDepth", "directLink", "updatedAt"]
     }
 ```
@@ -186,7 +186,6 @@ message.
 | active       | Status of the event. True means that the event is running, and false means that the event is finished or not available on bookmaker's website.                                                                | BOOLEAN         ||
 | eventId      | [Internal ID of the event in our system](Get-Internal-Events-(API-v3))                                                                                                                                        | BIGINT          ||
 | name         | Event name taken from the bookmaker                                                                                                                                                                           | VARCHAR         ||
-| nameRu       | Event name in Russian taken from the bookmaker (if exists)                                                                                                                                                    | VARCHAR         ||
 | swapTeams    | Returns true if [internal event](Get-Internal-Events-(API-v3)) has teams swapped (home team in BookmakerEvemt is away team in Internal Event, and away team in BookmakerEvemt is home team in Internal Event) | BOOLEAN         ||
 | currentScore | Returns score for Live event                                                                                                                                                                                  | VARCHAR         | "1:0 (6:2, 1:2) 0:0" |
 | startedAt    | Event start timestamp                                                                                                                                                                                         | BIGINT (seconds from epoch)                  | 1652250600        |
