@@ -124,22 +124,22 @@ Root object is a map from event ID to list of [EventOutcomeSettlement](#EventOut
 
 ### SettlementFeature
 
-| Name                                           | Description |
-|------------------------------------------------|-------------|
+| Name                                           | Description                                                                                                         |
+|------------------------------------------------|---------------------------------------------------------------------------------------------------------------------|
 | VOID_ALL_UNDECIDED_MARKETS                     | Refund ALL undecided bets (regardless of the obvious outcome) in case a match that has already started is canceled. |
-| VOID_ALL_CONDITIONALLY_UNDECIDED_MARKETS       | Refund undecided bets (considering the obvious outcome) in case a match that has already started is canceled. |
-| MATCH_WINNER_IS_SETTLED_IF_FIRST_SET_IS_PLAYED | The “Match Winner” market is settled if the first set is played. |
-| MATCH_WINNER_IS_NOT_SETTLED                    | The “Match Winner” market is not settled at all. |
+| VOID_ALL_CONDITIONALLY_UNDECIDED_MARKETS       | Refund undecided bets (considering the obvious outcome) in case a match that has already started is canceled.       |
+| MATCH_WINNER_IS_SETTLED_IF_FIRST_SET_IS_PLAYED | The “Match Winner” market is settled if the first set is played.                                                    |
+| MATCH_WINNER_IS_NOT_SETTLED                    | The “Match Winner” market is not settled at all.                                                                    |
 
 ### SettlementResult
 
-| Name               | Description |
-|--------------------|-------------|
-| UNKNOWN            | Outcome result is unknown (reserved for future use)         |
-| PENDING            | Outcome result is not yet available (reserved for future use)         |
-| UNSUPPORTED_MARKET | Market is not supported         |
-| WIN                | Win         |
-| LOSE               | Lose         |
-| DRAW               | The outcome of the event ended in a tie, resulting in neither a win nor a loss for the bet.         |
-| HALF_WIN           | The bet partially won, usually applied in Asian handicap betting, resulting in a return that is more than the original stake but less than a full win.  |
-| HALF_LOSE          | The bet partially lost, often related to Asian handicap betting, resulting in a return that is less than the original stake but not a total loss.  |
+| Name               | Description                                                                                                                                            |
+|--------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|
+| UNKNOWN            | Outcome result is unknown (reserved for future use)                                                                                                    |
+| PENDING            | Outcome result is not yet available (reserved for future use)                                                                                          |
+| UNSUPPORTED_MARKET | Market is not supported                                                                                                                                |
+| WIN                | Win                                                                                                                                                    |
+| LOSE               | Lose                                                                                                                                                   |
+| DRAW               | The outcome of the event ended in a tie, resulting in neither a win nor a loss for the bet.                                                            |
+| HALF_WIN           | The bet partially won, usually applied in Asian handicap betting, resulting in a return that is more than the original stake but less than a full win. |
+| HALF_LOSE          | The bet partially lost, often related to Asian handicap betting, resulting in a return that is less than the original stake but not a total loss.      |

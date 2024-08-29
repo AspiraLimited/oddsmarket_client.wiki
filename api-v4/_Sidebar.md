@@ -46,6 +46,8 @@
 
 [Internal events](Get-Internal-Events-(API-v4))
 
+[Countries](Get-Countries-(API-v4))
+
 [Leagues](Get-Leagues-(API-v4))
 
 [Periods](Get-Period-Name-(API-v4))
