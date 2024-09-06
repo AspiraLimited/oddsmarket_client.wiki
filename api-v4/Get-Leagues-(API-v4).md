@@ -40,6 +40,7 @@ Response example:
     "id": 3889,
     "name": "England. Premier League",
     "sportId": 7,
+    "countryId": 5,
     "countryIso3Code": "ENG"
   }
 ]
@@ -50,4 +51,5 @@ Response example:
 | id              | Internal ID of a league in our system                                                                                                                 | INT                                           | 3889                    |
 | name            | Internal name of a league in our system                                                                                                               | VARCHAR                                       | England. Premier League |
 | sportId         | [Sport ID](Get-Sports-(API-v4))                                                                                                                       | SMALLINT                                      | 7                       |
+| countryId       | [Country ID](Get-Countries-(API-v4))                                                                                                                  | SMALLINT                                      | 5                       |
 | countryIso3Code | Country code as per [ISO 3166-1](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3). Present only in case the league is limited to a specific country. | VARCHAR                                       | ENG                     |

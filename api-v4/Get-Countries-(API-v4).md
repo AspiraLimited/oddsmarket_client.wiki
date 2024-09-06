@@ -1,11 +1,10 @@
 ## Countries
 
-* Live: `https://api-lv.oddsmarket.org/v4/countries?sportId={sportId}`
-* Prematch: `https://api-pr.oddsmarket.org/v4/countries?sportId={sportId}`
+`https://api-mst.oddsmarket.org/v4/countries?sportId={sportId}`
 
-| Name    | Description                     | [Type](https://mariadb.com/kb/en/data-types/) | Required |
-|---------|---------------------------------|-----------------------------------------------|----------|
-| sportId | [Sport ID](Get-Sports-(API-v4)) | SMALLINT                                      | No       |
+| Name    | Description                                                                                                 | [Type](https://mariadb.com/kb/en/data-types/) | Required |
+|---------|-------------------------------------------------------------------------------------------------------------|-----------------------------------------------|----------|
+| sportId | Filter countries by available [leagues](Get-Leagues-(API-v4)) for specified [Sport ID](Get-Sports-(API-v4)) | SMALLINT                                      | No       |
 
 Response example:
 
@@ -15,15 +14,23 @@ Response example:
     "id": 2,
     "name": "Italy",
     "code": "it",
+    "iso3Code": "ITA",
     "slug": "italy"
   }
 ]
 ```
 
+| Name     | Description                                                                                | [Type](https://mariadb.com/kb/en/data-types/) | Optional |
+|----------|--------------------------------------------------------------------------------------------|-----------------------------------------------|----------|
+| id       | Country ID                                                                                 | SMALLINT                                      | No       |
+| name     | Country name                                                                               | VARCHAR(255)                                  | No       |
+| code     | Country code as per [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) | VARCHAR(2)                                    | No       |
+| iso3Code | Country code as per [ISO 3166-1 alpha-3](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3) | VARCHAR(3)                                    | Yes      |
+| slug     | Country name in lowercase with spaces replaced by dashes (e.g. "new-zealand")              | VARCHAR(255)                                  | Yes      |
+
 ## Countries By IDs
 
-* Live: `https://api-lv.oddsmarket.org/v4/countries/{countryIds}`
-* Prematch: `https://api-pr.oddsmarket.org/v4/countries/{countryIds}`
+`https://api-mst.oddsmarket.org/v4/countries/{countryIds}`
 
 | Name       | Description                         | [Type](https://mariadb.com/kb/en/data-types/) | Required |
 |------------|-------------------------------------|-----------------------------------------------|----------|
@@ -37,6 +44,7 @@ Response example:
     "id": 2,
     "name": "Italy",
     "code": "it",
+    "iso3Code": "ITA",
     "slug": "italy"
   }
 ]
