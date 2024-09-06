@@ -18,6 +18,7 @@ Response example:
     "id": 3889,
     "name": "England. Premier League",
     "sportId": 7,
+    "countryId": 5,
     "countryIso3Code": "ENG"
   }
 ]
