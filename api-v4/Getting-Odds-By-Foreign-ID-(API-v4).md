@@ -78,8 +78,9 @@ identified by eventId and outcomeId of specific bookmaker.
 
 ### Result status codes
 
-| Code                    | Description             |
-|-------------------------|-------------------------|
-| SUCCESS                 | OK                      |
-| OUTCOME_NOT_FOUND       | Outcome not found       |
-| AMBIGUOUS_OUTCOME_FOUND | Ambiguous outcome found |
+| Code                                                 | Description                                          |
+|------------------------------------------------------|------------------------------------------------------|
+| SUCCESS                                              | OK                                                   |
+| OUTCOME_NOT_FOUND                                    | Outcome not found                                    |
+| AMBIGUOUS_OUTCOME_FOUND                              | Ambiguous outcome found                              |
+| BOOKMAKER_HAS_NO_BOOKMAKER_EVENTS_LINKED_TO_EVENT_ID | Bookmaker has no bookmaker events linked to event ID |
