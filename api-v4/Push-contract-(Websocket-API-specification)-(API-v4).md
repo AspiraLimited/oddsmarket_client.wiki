@@ -281,6 +281,7 @@ Message contains array of "Outcome" array-objects. Mapping of array position to 
 | marketDepth                    | Amount of best bid/ask position on exchange                                                                                                           | FLOAT                                         |               |
 | directLink                     | Data which can be used to construct link to the selection/outcome at the sportsbook's/exchange's website                                              | VARCHAR                                       |               |
 | updatedAt                      | Update date/time                                                                                                                                      | BIGINT (milliseconds since epoch)             | 1660058187000 |
+| outcomeRawId                   | ID of the outcome in bookmaker's system                                                                                                               | VARCHAR                                       |               |
 
 Example:
 
