@@ -201,6 +201,7 @@ identified by eventId and outcomeId of specific bookmaker.
 | EVENT_ID_NOT_FOUND        | Bookmaker event is not linked to our internal event |
 | OUTCOME_NOT_FOUND         | Outcome not found by specified rawBetId             |
 | AMBIGUOUS_OUTCOME_FOUND   | Ambiguous outcome found by specified rawBetId       |
+| BOOKMAKER_EVENT_HAS_NO_ACTIVE_OUTCOMES               | Bookmaker event (identified by `rawEventId`) has no active outcomes|
 
 ### Result status codes
 
@@ -210,6 +211,7 @@ identified by eventId and outcomeId of specific bookmaker.
 | OUTCOME_NOT_FOUND                                    | Outcome not found                                    |
 | AMBIGUOUS_OUTCOME_FOUND                              | Ambiguous outcome found                              |
 | BOOKMAKER_HAS_NO_BOOKMAKER_EVENTS_LINKED_TO_EVENT_ID | Bookmaker has no bookmaker events linked to event ID |
+| BOOKMAKER_EVENT_HAS_NO_ACTIVE_OUTCOMES               | Bookmaker event (identified by `rawEventId`) has no active outcomes|
 
 ### Live match statuses
 
