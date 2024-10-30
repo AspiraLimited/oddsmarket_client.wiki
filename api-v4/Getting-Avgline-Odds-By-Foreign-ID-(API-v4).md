@@ -72,3 +72,4 @@ identified by eventId and outcomeId of specific bookmaker.
 | BOOKMAKER_HAS_NO_BOOKMAKER_EVENTS_LINKED_TO_EVENT_ID | Average line bookmaker has no linked events to the event id |
 | OUTCOME_NOT_FOUND                                    | Outcome not found by specified rawBetId                     |
 | AMBIGUOUS_OUTCOME_FOUND                              | Ambiguous outcome found by specified rawBetId               |
+| BOOKMAKER_EVENT_HAS_NO_ACTIVE_OUTCOMES               | Bookmaker event (identified by `rawEventId`) has no active outcomes|
