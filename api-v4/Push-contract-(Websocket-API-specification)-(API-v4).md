@@ -260,6 +260,15 @@ Example:
 Message contains array of "Outcome" array-objects. Mapping of array position to field name is sent in `fields` message.
 "Outcome" is the object that contains information about an outcome (selection).
 
+Outcome is identified by "id" field, which is the result of Base64-encoding of a string composed from the following fields:
+* bookmakerEventId
+* marketAndBetTypeId
+* marketAndBetTypeParameterValue
+* periodIdentifier
+* isLay
+* playerId1
+* playerId2
+
 "Outcome" object fields:
 
 | Name                           | Description                                                                                                                                           | [Type](https://mariadb.com/kb/en/data-types/) | Example       |
