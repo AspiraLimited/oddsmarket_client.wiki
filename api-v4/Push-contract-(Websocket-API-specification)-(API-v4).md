@@ -151,6 +151,18 @@ Example:
 {"cmd":"pong", "msg":"optional payload"}
 ```
 
+### `initial_state_transferred` response message
+
+Message indicates that initial state of bookmaker events and outcomes has been transferred.
+It means that after receiving this message you have received all bookmaker events and outcomes
+that were available at the moment of subscription.
+
+Example:
+
+```
+{"msg": "", "cmd": "initial_state_transferred"}
+```
+
 ### `fields` response message
 
 Message contains information about fields in BookmakerEvent and Outcome entities which are sent
