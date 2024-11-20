@@ -44,13 +44,15 @@ Typical websocket session workflow is explained on the diagram below:
 
 [//]: # (        Server-->>Client: bookmaker_events/outcomes/bookmaker_events_removed)
 
+[//]: # (        Server->>Client: initial_state_transferred - only once)
+
 [//]: # (    end)
 
 [//]: # (    deactivate Server)
 
 [//]: # (```)
 
-[![](https://mermaid.ink/img/pako:eNqVkUFrAyEQhf-KeG1K7nvIpekvCL0JwdW3jaw6qY5b2pD_HsvGbCikUE_jm--9gZmTNGQhO5nxURANtk6_Jx1UVFHU9-IdIj9vNjukCakTuvCBkvvW7Cg2Sht2k2aImWry_KvmOWUxwzbE4oH3NvipTc6lzya5Hv-dejPah8jg4G1ubU90FG-RnRef6DOZESxcFsZTXkLugu6SeqIx6BFpj6kKeU2FDQXk9e_OPiHQtOQh_rUVIeRKBqSgna3nOv0oSvIBAUp2tbQYdPGspIrnipajrfZX65iS7AbtM1ay7p92X9HIjlNBg64nv1LnC-lSuPI)](https://mermaid-js.github.io/mermaid-live-editor/edit#pako:eNqVkUFrAyEQhf-KeG1K7nvIpekvCL0JwdW3jaw6qY5b2pD_HsvGbCikUE_jm--9gZmTNGQhO5nxURANtk6_Jx1UVFHU9-IdIj9vNjukCakTuvCBkvvW7Cg2Sht2k2aImWry_KvmOWUxwzbE4oH3NvipTc6lzya5Hv-dejPah8jg4G1ubU90FG-RnRef6DOZESxcFsZTXkLugu6SeqIx6BFpj6kKeU2FDQXk9e_OPiHQtOQh_rUVIeRKBqSgna3nOv0oSvIBAUp2tbQYdPGspIrnipajrfZX65iS7AbtM1ay7p92X9HIjlNBg64nv1LnC-lSuPI)
+![](https://mermaid.ink/img/pako:eNqVksFuwjAMhl8lynUg7j1w2d4A7TJVqtLEBYvEZo7TiSHefZlKAU1j0nKIYvv7fytxTtZzANvYDO8FyMMLuq241FJLpq7niEC6XK83ICNIY1zRHQt-OkWmmXJecXQKZqLm9BRV8eRyE0OYkQAPtNfGT3PnXPrsBXv4b9erMDxEBoQY8lyOzAfzSorRfECf2e9BDWbjI-ebyZ3RnVPPvE9uD9LBWBN5xUU9J8irn5VOIPH4q9_NDgkVXeyy1ot2Ko7yACIQzNIwxWPd_PVBgP56V7uwCSQ5DHXcp2-stbqDBK1t6jHA4ErU1rZ0rmgdFW-O5G2jUmBhhct2Z5vBxVyjcgjV-vJXZuTg6I05XaDzF6Mf0gU)
 
 ## Request messages
 
