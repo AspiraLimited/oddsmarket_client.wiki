@@ -43,7 +43,8 @@ GET /v4/archive/events/search?apiKey=YOUR_API_KEY&sportIds=7,8&...
 | lastEventId              | Last event ID from previous response. Used for pagination.                                                                                                                                                                                 | BIGINT                                        | No       |
 | limit                    | Maximum number of events in response. Default is 1000. Max is 10000.                                                                                                                                                                       | INT                                           | No       |
 
-(*) Packed events are events which are stored in a long-term storage. Access to these events is slower and may be billed at a higher price. Events are packed after 180 days from the start date (this period may be changed in the future).
+(*) Packed events are events which are stored in a long-term storage. Access to these events is slower and may be billed
+at a higher price. Events are packed after 180 days from the start date (this period may be changed in the future).
 
 To fetch all events, you should use pagination. Send the first request with `lastEventId` parameter set to `0`. Then use
 the last event ID from the response in the next request. Continue this process until the response is empty or `hasMore`
@@ -328,7 +329,8 @@ GET /v4/archive/events/{eventId}/bet-specs?apiKey=YOUR_API_KEY&bookmakerIds=1,2
 > error response. This limitation can be extended by contacting your account manager.
 
 ```http request
-GET /v4/archive/events/{eventId}/timeline?apiKey=YOUR_API_KEY&bookmakerIds=1,2&betSpecs=20,2.75,1,0,0,0&betSpecs=21,1.5,1,0,0,0
+GET /v4/archive/events/{eventId}/timeline?apiKey=YOUR_API_KEY&bookmakerIds=1,2&betSpecs=20,2.75,1,0,0,0&
+    betSpecs=21,1.5,1,0,0,0
 ```
 
 | Parameter      | Description                                                                                                                  | [Type](https://mariadb.com/kb/en/data-types/) | Required |
@@ -378,6 +380,12 @@ GET /v4/archive/events/{eventId}/timeline?apiKey=YOUR_API_KEY&bookmakerIds=1,2&b
           ]
         ],
         "matchMinuteUpdates": [
+          [
+            1714434183222,
+            0
+          ]
+        ],
+        "matchPeriodUpdates": [
           [
             1714434183222,
             0
@@ -447,6 +455,12 @@ GET /v4/archive/events/{eventId}/timeline?apiKey=YOUR_API_KEY&bookmakerIds=1,2&b
         0
       ]
     ],
+    "matchPeriodUpdates": [
+      [
+        1714434183222,
+        0
+      ]
+    ],
     "matchStatusUpdates": [
       [
         1714434362389,
@@ -474,20 +488,21 @@ Updates are sorted by timestamp in ascending order.
 
 #### EventTimelineUpdates object
 
-| Field                   | Description                                                   | [Type](https://mariadb.com/kb/en/data-types/) |
-|-------------------------|---------------------------------------------------------------|-----------------------------------------------|
-| deactivations           | List of timestamps when the bookmaker deactivated the event   | BIGINT[]                                      |
-| scoreUpdates            | List of \[timestamp, score] pairs                             | [BIGINT, VARCHAR][]                           |
-| cornersScoreUpdates     | List of \[timestamp, score] pairs                             | [BIGINT, VARCHAR][]                           |
-| yellowCardsScoreUpdates | List of \[timestamp, score] pairs                             | [BIGINT, VARCHAR][]                           |
-| redCardsScoreUpdates    | List of \[timestamp, score] pairs                             | [BIGINT, VARCHAR][]                           |
-| matchMinuteUpdates      | List of \[timestamp, minute] pairs                            | [BIGINT, INT][]                               |
-| matchStatusUpdates      | List of \[timestamp, [status](Match-Statuses-(API-v4))] pairs | [BIGINT, TINYINT][]                           |
+| Field                   | Description                                                             | [Type](https://mariadb.com/kb/en/data-types/) |
+|-------------------------|-------------------------------------------------------------------------|-----------------------------------------------|
+| deactivations           | List of timestamps when the bookmaker deactivated the event             | BIGINT[]                                      |
+| scoreUpdates            | List of \[timestamp, score] pairs                                       | [BIGINT, VARCHAR][]                           |
+| cornersScoreUpdates     | List of \[timestamp, score] pairs                                       | [BIGINT, VARCHAR][]                           |
+| yellowCardsScoreUpdates | List of \[timestamp, score] pairs                                       | [BIGINT, VARCHAR][]                           |
+| redCardsScoreUpdates    | List of \[timestamp, score] pairs                                       | [BIGINT, VARCHAR][]                           |
+| matchMinuteUpdates      | List of \[timestamp, minute] pairs                                      | [BIGINT, INT][]                               |
+| matchPeriodUpdates      | List of \[timestamp, [periodIdentifier](Get-Period-Name-(API-v4)) pairs | [BIGINT, SMALLINT][]                          |
+| matchStatusUpdates      | List of \[timestamp, [status](Match-Statuses-(API-v4))] pairs           | [BIGINT, TINYINT][]                           |
 
 #### BetTimeline object
 
-| Field              | Description                                                                                         | [Type](https://mariadb.com/kb/en/data-types/) |
-|--------------------|-----------------------------------------------------------------------------------------------------|-----------------------------------------------|
-| betSpec            | [BetSpec](#BetSpec-object) object                                                                   | [BetSpec](#BetSpec-object)                    |
+| Field              | Description                                                                                       | [Type](https://mariadb.com/kb/en/data-types/) |
+|--------------------|---------------------------------------------------------------------------------------------------|-----------------------------------------------|
+| betSpec            | [BetSpec](#BetSpec-object) object                                                                 | [BetSpec](#BetSpec-object)                    |
 | koefUpdates        | List of \[timestamp, odds] pairs. The `0` odds value means that this outcome has been deactivated | [BIGINT, FLOAT][]                             |
-| marketDepthUpdates | List of \[timestamp, market depth] pairs                                                            | [BIGINT, FLOAT][]                             |
+| marketDepthUpdates | List of \[timestamp, market depth] pairs                                                          | [BIGINT, FLOAT][]                             |
