@@ -488,16 +488,16 @@ Updates are sorted by timestamp in ascending order.
 
 #### EventTimelineUpdates object
 
-| Field                   | Description                                                             | [Type](https://mariadb.com/kb/en/data-types/) |
-|-------------------------|-------------------------------------------------------------------------|-----------------------------------------------|
-| deactivations           | List of timestamps when the bookmaker deactivated the event             | BIGINT[]                                      |
-| scoreUpdates            | List of \[timestamp, score] pairs                                       | [BIGINT, VARCHAR][]                           |
-| cornersScoreUpdates     | List of \[timestamp, score] pairs                                       | [BIGINT, VARCHAR][]                           |
-| yellowCardsScoreUpdates | List of \[timestamp, score] pairs                                       | [BIGINT, VARCHAR][]                           |
-| redCardsScoreUpdates    | List of \[timestamp, score] pairs                                       | [BIGINT, VARCHAR][]                           |
-| matchMinuteUpdates      | List of \[timestamp, minute] pairs                                      | [BIGINT, INT][]                               |
-| matchPeriodUpdates      | List of \[timestamp, [periodIdentifier](Get-Period-Name-(API-v4)) pairs | [BIGINT, SMALLINT][]                          |
-| matchStatusUpdates      | List of \[timestamp, [status](Match-Statuses-(API-v4))] pairs           | [BIGINT, TINYINT][]                           |
+| Field                   | Description                                                              | [Type](https://mariadb.com/kb/en/data-types/) |
+|-------------------------|--------------------------------------------------------------------------|-----------------------------------------------|
+| deactivations           | List of timestamps when the bookmaker deactivated the event              | BIGINT[]                                      |
+| scoreUpdates            | List of \[timestamp, score] pairs                                        | [BIGINT, VARCHAR][]                           |
+| cornersScoreUpdates     | List of \[timestamp, score] pairs                                        | [BIGINT, VARCHAR][]                           |
+| yellowCardsScoreUpdates | List of \[timestamp, score] pairs                                        | [BIGINT, VARCHAR][]                           |
+| redCardsScoreUpdates    | List of \[timestamp, score] pairs                                        | [BIGINT, VARCHAR][]                           |
+| matchMinuteUpdates      | List of \[timestamp, minute] pairs                                       | [BIGINT, INT][]                               |
+| matchPeriodUpdates      | List of \[timestamp, [periodIdentifier](Get-Period-Name-(API-v4))] pairs | [BIGINT, SMALLINT][]                          |
+| matchStatusUpdates      | List of \[timestamp, [status](Match-Statuses-(API-v4))] pairs            | [BIGINT, TINYINT][]                           |
 
 #### BetTimeline object
 
