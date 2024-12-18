@@ -1,4 +1,3 @@
-# Client Implementation Best Practices for Oddsmarket API Integration
 
 ## Overview
 
