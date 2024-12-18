@@ -65,3 +65,5 @@
 ## Other
 
 [Glossary and conventions](Glossary-and-conventions)
+
+[Client implementation best practices](Client-implementation-best-practices-(API-v4))

@@ -195,7 +195,12 @@ Message may be sent as immediate response to `authorization` and `subscribe` req
 As well, message may be sent after sending of data messages is started, for example if
 subscription has expired.
 
-The payload of message contains message explaining error.
+The payload of message contains message explaining error. 
+
+**You MUST NOT ignore `error` messages.** 
+
+We strongly recommend that received `error` message to trigger email/SMS/IM 
+notification. In this way you will have faster reaction on the issue.
 
 Example of failed auth response:
 
