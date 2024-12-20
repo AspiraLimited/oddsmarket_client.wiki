@@ -138,7 +138,7 @@ data. Archive data may use both positive and negative parameter values, dependin
 ### Code for formatting Correct Score display value
 
 ```java
-public static String parseCorrectScoreParam(float marketAndBetTypeParamValue) {
+public static String decodeCorrectScoreParam(float marketAndBetTypeParamValue) {
     if (marketAndBetTypeParamValue < 0) {
         // score up to 999:999 supported
         int marketAndBetTypeParamValuePositiveInt = -(int) marketAndBetTypeParamValue;
