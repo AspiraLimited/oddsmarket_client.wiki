@@ -101,13 +101,62 @@ public static String formatNegativeExactGoalsValue(float marketAndBetTypeParamVa
 
 ## Correct Score markets
 
-Score values within 0–9 range are supported. The decoding logic is as follows:
+### Before February 1, 2025
+
+Data consumers may expect non-negative parameter values for Correct Score markets.
+
+Score values within 0...9 range are supported. The decoding logic is as follows:
 
 ```java
-            int scoreLeft = (int) marketAndBetTypeParamValue;
-int scoreRight = ((int) (10f * marketAndBetTypeParamValue + 0.5f)) % 10;
-            return scoreLeft +":"+scoreRight;
+int home = (int) marketAndBetTypeParamValue;
+int away = ((int) (10f * marketAndBetTypeParamValue + 0.5f)) % 10;
+return home + ":" + away;
 ```
+
+### After February 1, 2025
+
+Data consumers must support both positive and negative parameter values for Correct Score markets.
+The negative value encoding method can encode two integer parameters N1 and N2 ranging from 0 to 999, using formula `-(N1 * 1000 + N2)`.
+
+
+### After March 1, 2025
+
+Only non-positive parameter values for Correct Score markets will be used in realtime
+data. Archive data may use both positive and negative parameter values, depending on the recording date.
+
+### Examples of Correct Score value encoding
+
+| Exact Goals display value | Positive value encoding method (before 01 Feb 2025) | Negative value encoding method (after 01 Feb 2025) |
+|---------------------------|-----------------------------------------------------|----------------------------------------------------|
+| 0:0                       | 0                                                   | 0                                                  |
+| 1:0                       | 1                                                   | -1000.0                                            |
+| 1:9                       | 1.9                                                 | -1009.0                                            |
+| 0:1                       | 0.1                                                 | -1.0                                               |
+| 25:20                     | `not available`                                     | -25020.0                                           |
+
+
+### Code for formatting Correct Score display value
+
+```java
+public static CorrectScoreParam parseCorrectScoreParam(float marketAndBetTypeParamValue) {
+    if (marketAndBetTypeParamValue < 0) {
+        // score up to 999:999 supported
+        int marketAndBetTypeParamValuePositiveInt = -(int) marketAndBetTypeParamValue;
+        int home = marketAndBetTypeParamValuePositiveInt / 1000;
+        int away = marketAndBetTypeParamValuePositiveInt % 1000;
+        return  home + ":" + away;
+    } else if (marketAndBetTypeParamValue == 0) {
+        return "0:0";
+    } else {
+        // only score up to 9:9 supported
+        // encoding into positive values is deprecated since 2025-02-01
+        int home = (int) marketAndBetTypeParamValue;
+        int away = ((int) (10f * marketAndBetTypeParamValue + 0.5f)) % 10;
+        return home + ":" + away;
+    }
+}
+```
+
 
 ## Other markets
 
