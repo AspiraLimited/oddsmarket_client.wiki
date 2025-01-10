@@ -256,6 +256,11 @@ message.
 | eventType      | [Event type](Event-Types-(API-v4))                                                                                                                                                                            | SMALLINT                                      | 1                          |
 | uniformEventId | Match ID, which is equal for live and prematch events, and can be used to link live and prematch event records. May change in rare cases.                                                                     | BIGINT                                        | 3664623247                 |
 
+IMPORTANT: Some fields are available only if bookmaker’s event is matched with our system event. 
+`eventId`, `uniformEventId`, `eventHomeId`, `eventAwayId`, `eventHome`, `eventAway` are properties of our system event. They may be null when bookmaker’s event is not matched with our system event.
+`homeId`, `awayId`, `home`, `away`, `name` are properties of bookmaker’s event. They are not subject for unification, these names repeat what’s displayed on the bookmaker’s website.
+
+
 #### `Player` object fields:
 
 | Name | Description                              | [Type](https://mariadb.com/kb/en/data-types/) | Example         |
