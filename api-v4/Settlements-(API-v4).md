@@ -119,13 +119,13 @@ Root object is a map from event ID to list of [EventOutcomeSettlement](#EventOut
 
 ### OutcomeSpec
 
-| Name                  | Description                                                             | [Type](https://mariadb.com/kb/en/data-types/) |
-|-----------------------|-------------------------------------------------------------------------|-----------------------------------------------|
-| marketAndBetTypeId    | ID of [MarketAndBetType](MarketAndBetType-dictionary-(API-v4))          | SMALLINT                                      |
-| marketAndBetTypeParam | Parameter value for some outcome types (such as handicaps, totals, etc) | FLOAT                                         |
-| periodIdentifier      | [Period identifier](Get-Period-Name-(API-v4))                           | SMALLINT                                      |
-| playerId1             | Internal ID of a [player](Get-Players-(API-v4)) in our system           | BIGINT                                        |
-| playerId2             | Internal ID of a [player](Get-Players-(API-v4)) in our system           | BIGINT                                        |
+| Name                  | Description                                                                                                    | [Type](https://mariadb.com/kb/en/data-types/) |
+|-----------------------|----------------------------------------------------------------------------------------------------------------|-----------------------------------------------|
+| marketAndBetTypeId    | ID of [MarketAndBetType](MarketAndBetType-dictionary-(API-v4))                                                 | SMALLINT                                      |
+| marketAndBetTypeParam | [Parameter value](MarketAndBetType-parameter-(API-v4)) for some outcome types (such as handicaps, totals, etc) | FLOAT                                         |
+| periodIdentifier      | [Period identifier](Get-Period-Name-(API-v4))                                                                  | SMALLINT                                      |
+| playerId1             | Internal ID of a [player](Get-Players-(API-v4)) in our system                                                  | INT                                           |
+| playerId2             | Internal ID of a [player](Get-Players-(API-v4)) in our system                                                  | INT                                           |
 
 ### SettlementResult
 
