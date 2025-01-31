@@ -1,9 +1,9 @@
 ## Archive API
 
-All requests must be authenticated by sending the API key in the `apiKey` query parameter. Please contact your account
+All requests must be authenticated using an API key in the `apiKey` query parameter. Please contact your account
 manager to receive your personal API key.
 
-We are strongly recommend to use gzip or deflate compression for all requests. It will reduce traffic usage and response
+We strongly recommend using gzip or deflate compression for all requests. It will reduce traffic usage and response
 time. To enable compression, add `Accept-Encoding: gzip, deflate` header to your requests. Before adding this header,
 make sure your HTTP client supports compression.
 
@@ -55,8 +55,8 @@ set), events are sorted by id in
 ascending order.
 
 Maximum interval between `startedFrom` and `startedTo` is 180 days. If you need to fetch events for a longer period, you
-should split requests into several parts. Smaller intervals will reduce response time. Recommended interval is 30 days (
-1 month).
+should split requests into several parts. Smaller intervals will reduce response time. Recommended interval is 30 days
+(1 month).
 
 ### Response
 
@@ -329,7 +329,8 @@ GET /v4/archive/events/{eventId}/bet-specs?apiKey=YOUR_API_KEY&bookmakerIds=1,2
 > error response. This limitation can be extended by contacting your account manager.
 
 ```http request
-GET /v4/archive/events/{eventId}/timeline?apiKey=YOUR_API_KEY&bookmakerIds=1,2&betSpecs=20,2.75,1,0,0,0&betSpecs=21,1.5,1,0,0,0
+GET /v4/archive/events/{eventId}/timeline?apiKey=YOUR_API_KEY&bookmakerIds=1,2&betSpecs=20,2.75,1,0,0,0&
+    betSpecs=21,1.5,1,0,0,0
 ```
 
 | Parameter      | Description                                                                                                                  | [Type](https://mariadb.com/kb/en/data-types/) | Required |

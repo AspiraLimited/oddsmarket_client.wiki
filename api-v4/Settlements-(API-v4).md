@@ -1,9 +1,9 @@
 ## Settlements API
 
-All requests must be authenticated by sending the API key in the `apiKey` query parameter. Please contact your account
+All requests must be authenticated using an API key in the `apiKey` query parameter. Please contact your account
 manager to receive your personal API key.
 
-We are strongly recommend to use gzip or deflate compression for all requests. It will reduce traffic usage and response
+We strongly recommend using gzip or deflate compression for all requests. It will reduce traffic usage and response
 time. To enable compression, add `Accept-Encoding: gzip, deflate` header to your requests. Before adding this header,
 make sure your HTTP client supports compression.
 
@@ -14,46 +14,55 @@ make sure your HTTP client supports compression.
 
 ### URL examples
 
-* `https://api-lv.oddsmarket.org/v4/settlements/events/search?apiKey=YOUR_API_KEY`
-* `https://api-pr.oddsmarket.org/v4/settlements/events/search?apiKey=YOUR_API_KEY`
+* `https://api-lv.oddsmarket.org/v4/settlements/events/123456/poll?apiKey=YOUR_API_KEY`
+* `https://api-pr.oddsmarket.org/v4/settlements/events/123456/poll?apiKey=YOUR_API_KEY`
 
-## Event settlements
+## Event settlements (polling)
 
 ```http request
-GET /v4/settlements/events/{eventId}?apiKey=YOUR_API_KEY&minEffectiveSince=1710348713000&requiredSettlementFeatures=VOID_ALL_UNDECIDED_MARKETS
+GET /v4/settlements/events/{eventId}/poll?apiKey=YOUR_API_KEY&minEffectiveSince=1710348713000
 ```
 
-| Parameter                  | Description                                                | [Type](https://mariadb.com/kb/en/data-types/) | Required |
-|----------------------------|------------------------------------------------------------|-----------------------------------------------|----------|
-| eventId                    | Event ID in our system                                     | BIGINT                                        | Yes      |
-| minEffectiveSince          | Filter by effective since value (milliseconds since epoch) | BIGINT                                        | No       |
-| requiredSettlementFeatures | List of required settlement features                       | [SettlementFeature](#SettlementFeature)[]     | No       |
+| Parameter         | Description                                                | [Type](https://mariadb.com/kb/en/data-types/) | Required |
+|-------------------|------------------------------------------------------------|-----------------------------------------------|----------|
+| eventId           | Event ID in our system                                     | BIGINT                                        | Yes      |
+| minEffectiveSince | Filter by effective since value (milliseconds since epoch) | BIGINT                                        | No       |
+
+* Initial request should not include `minEffectiveSince` parameter or must be set to `0`.
+* Use the `effectiveSince` value from the last response as `minEffectiveSince` in the subsequent request.
+* We recommend polling updates for **24 hours** after the event start time to ensure all updates are received.
 
 ### Response
 
 ```json lines
-[
-  {
-    "outcomeSpec": {
-      "marketAndBetTypeId": 1,
-      "marketAndBetTypeParam": 0.0,
-      "periodIdentifier": 1,
-      "playerId1": 0,
-      "playerId2": 0
-    },
-    "settlementResult": "LOSE",
-    "effectiveSince": 1710348713000,
-    "dataProviderId": 2
-  }
-]
+{
+  "settlements": [
+    {
+      "outcomeSpec": {
+        "marketAndBetTypeId": 1,
+        "marketAndBetTypeParam": 0.0,
+        "periodIdentifier": 1,
+        "playerId1": 0,
+        "playerId2": 0
+      },
+      "settlementResult": "LOSE",
+      "effectiveSince": 1710348713000,
+      "settlementType": "FINAL"
+    }
+  ],
+  "effectiveSince": 1710348713000
+}
 ```
 
-Root object is a list of [EventOutcomeSettlement](#EventOutcomeSettlement) objects.
+| Field          | Description                                                       | [Type](https://mariadb.com/kb/en/data-types/) |
+|----------------|-------------------------------------------------------------------|-----------------------------------------------|
+| settlements    | List of [EventOutcomeSettlement](#EventOutcomeSettlement) objects | [EventOutcomeSettlement](#OutcomeSpec)[]      |
+| effectiveSince | Timestamp of the last effective update (milliseconds since epoch) | BIGINT                                        |
 
-## Search settlements
+## Event settlements (batch query)
 
 ```http request
-POST /v4/settlements/events/search?apiKey=YOUR_API
+POST /v4/settlements/batch/query?apiKey=YOUR_API
 
 {
     "outcomeSpecsByEventId": {
@@ -66,17 +75,13 @@ POST /v4/settlements/events/search?apiKey=YOUR_API
                 "playerId2": 0
             }
         ]
-    },
-    "requiredSettlementFeatures": [
-        "VOID_ALL_UNDECIDED_MARKETS"
-    ]
+    }
 }
 ```
 
-| Field                      | Description                                         | [Type](https://mariadb.com/kb/en/data-types/)    | Required |
-|----------------------------|-----------------------------------------------------|--------------------------------------------------|----------|
-| outcomeSpecsByEventId      | Map from event ID to list of outcome specifications | Map from BIGINT to [OutcomeSpec](#OutcomeSpec)[] | Yes      |
-| requiredSettlementFeatures | List of required settlement features                | [SettlementFeature](#SettlementFeature)[]        | No       |
+| Field                 | Description                                                                                                          | [Type](https://mariadb.com/kb/en/data-types/)    | Required |
+|-----------------------|----------------------------------------------------------------------------------------------------------------------|--------------------------------------------------|----------|
+| outcomeSpecsByEventId | Map from event ID to list of outcome specifications. Max 10000 events per request and 10000 outcome specs per event. | Map from BIGINT to [OutcomeSpec](#OutcomeSpec)[] | Yes      |
 
 ### Response
 
@@ -93,7 +98,7 @@ POST /v4/settlements/events/search?apiKey=YOUR_API
       },
       "settlementResult": "LOSE",
       "effectiveSince": 1710348713000,
-      "dataProviderId": 2
+      "settlementType": "FINAL"
     }
   ]
 }
@@ -105,12 +110,12 @@ Root object is a map from event ID to list of [EventOutcomeSettlement](#EventOut
 
 ### EventOutcomeSettlement
 
-| Field            | Description                                | [Type](https://mariadb.com/kb/en/data-types/) |
-|------------------|--------------------------------------------|-----------------------------------------------|
-| outcomeSpec      | Outcome specification                      | [OutcomeSpec](#OutcomeSpec)                   |
-| settlementResult | Settlement result                          | [SettlementResult](#SettlementResult)         |
-| effectiveSince   | Effective since (milliseconds since epoch) | BIGINT                                        |
-| dataProviderId   | Data provider ID                           | TINYINT                                       |
+| Field            | Description                                                               | [Type](https://mariadb.com/kb/en/data-types/) |
+|------------------|---------------------------------------------------------------------------|-----------------------------------------------|
+| outcomeSpec      | Outcome specification                                                     | [OutcomeSpec](#OutcomeSpec)                   |
+| settlementResult | Settlement result                                                         | [SettlementResult](#SettlementResult)         |
+| effectiveSince   | Timestamp when the settlement was last updated (milliseconds since epoch) | BIGINT                                        |
+| settlementType   | Either `LIVE` or `FINAL`                                                  | VARCHAR                                       |
 
 ### OutcomeSpec
 
@@ -121,15 +126,6 @@ Root object is a map from event ID to list of [EventOutcomeSettlement](#EventOut
 | periodIdentifier      | [Period identifier](Get-Period-Name-(API-v4))                           | SMALLINT                                      |
 | playerId1             | Internal ID of a [player](Get-Players-(API-v4)) in our system           | BIGINT                                        |
 | playerId2             | Internal ID of a [player](Get-Players-(API-v4)) in our system           | BIGINT                                        |
-
-### SettlementFeature
-
-| Name                                           | Description                                                                                                         |
-|------------------------------------------------|---------------------------------------------------------------------------------------------------------------------|
-| VOID_ALL_UNDECIDED_MARKETS                     | Refund ALL undecided bets (regardless of the obvious outcome) in case a match that has already started is canceled. |
-| VOID_ALL_CONDITIONALLY_UNDECIDED_MARKETS       | Refund undecided bets (considering the obvious outcome) in case a match that has already started is canceled.       |
-| MATCH_WINNER_IS_SETTLED_IF_FIRST_SET_IS_PLAYED | The “Match Winner” market is settled if the first set is played.                                                    |
-| MATCH_WINNER_IS_NOT_SETTLED                    | The “Match Winner” market is not settled at all.                                                                    |
 
 ### SettlementResult
 

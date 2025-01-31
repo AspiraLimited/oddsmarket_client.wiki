@@ -30,6 +30,10 @@
 
 [Archive REST API](Archive-API-(API-v4))
 
+[Final Scores REST API](Getting-Event-Final-Scores-(API-v4))
+
+[Final Statuses REST API](Getting-Event-Final-Statuses-(API-v4))
+
 ### REST dictionaries and support data types
 
 [MarketAndBetTypes](MarketAndBetType-dictionary-(API-v4))

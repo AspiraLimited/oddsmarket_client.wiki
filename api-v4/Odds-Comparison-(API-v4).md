@@ -1,9 +1,9 @@
 ## Odds Comparison API
 
-All requests must be authenticated by sending the API key in the `apiKey` query parameter. Please contact your account
+All requests must be authenticated using an API key in the `apiKey` query parameter. Please contact your account
 manager to receive your personal API key.
 
-We are strongly recommend to use gzip or deflate compression for all requests. It will reduce traffic usage and response
+We strongly recommend using gzip or deflate compression for all requests. It will reduce traffic usage and response
 time. To enable compression, add `Accept-Encoding: gzip, deflate` header to your requests. Before adding this header,
 make sure your HTTP client supports compression.
 
