@@ -126,7 +126,7 @@ data. Archive data may use both positive and negative parameter values, dependin
 
 ### Examples of Correct Score value encoding
 
-| Exact Goals display value | Positive value encoding method (before 01 Feb 2025) | Negative value encoding method (after 01 Feb 2025) |
+| Correct Score display value | Positive value encoding method (before 01 Feb 2025) | Negative value encoding method (after 01 Feb 2025) |
 |---------------------------|-----------------------------------------------------|----------------------------------------------------|
 | 0:0                       | 0                                                   | 0                                                  |
 | 1:0                       | 1                                                   | -1000.0                                            |
