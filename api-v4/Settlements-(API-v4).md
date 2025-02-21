@@ -26,7 +26,7 @@ GET /v4/settlements/events/{eventId}/poll?apiKey=YOUR_API_KEY&minEffectiveSince=
 | Parameter         | Description                                                | [Type](https://mariadb.com/kb/en/data-types/) | Required |
 |-------------------|------------------------------------------------------------|-----------------------------------------------|----------|
 | eventId           | Event ID in our system                                     | BIGINT                                        | Yes      |
-| minEffectiveSince | Filter by effective since value (milliseconds since epoch) | BIGINT                                        | No       |
+| minEffectiveSince | Filter by effective since value (milliseconds since epoch). Recommended parameter value formula: `{effectiveSince from last response} - 30000`. 30 seconds overlap with previous response's data is required to ensure changes being saved at the moment of data selection from database are included in either result. | BIGINT                                        | No       |
 
 * Initial request should not include `minEffectiveSince` parameter or must be set to `0`.
 * Use the `effectiveSince` value from the last response as `minEffectiveSince` in the subsequent request.
