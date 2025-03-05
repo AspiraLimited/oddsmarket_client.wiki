@@ -142,8 +142,7 @@ GET /v4/archive/events/{eventId}?apiKey=YOUR_API_KEY&includeBookmakerEventsField
     {
       "id": 1,
       "rawId": "123",
-      "directLink": "456",
-      "providerEventId": "789",
+      "directLink": "456"
     },
   ]
 }
@@ -175,7 +174,7 @@ Root object is an [Single event](#Single-event-object) object.
 | id              | Bookmaker ID                                                                                                                                                | SMALLINT                                      | 1       |
 | rawId           | Unique identifier of event in a bookmaker system                                                                                                            | VARCHAR                                       | "123"   |
 | directLink      | Set of params and identifiers to reach an event in a bookmaker system. Should be parsed individually for every bookmaker. Format can be changed at any time | VARCHAR                                       | "456"   |
-| providerEventId | Same as `rawId`, but uniqueness is not guaranteed. Can be used as a fallback value for `rawId` in case it is not present                                    | VARCHAR                                       | "789"   |
+| VARCHAR                                       | "789"   |
 
 ## Get Multiple Events by IDs
 
