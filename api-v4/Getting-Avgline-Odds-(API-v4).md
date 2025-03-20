@@ -15,8 +15,8 @@ The endpoint allows you to get odds from specified Avgline for a specific event 
 | marketAndBetTypeId     | Internal ID of an [outcome type](Get-Outcome-Types-(API-v4))            | SMALLINT                                      | true     |
 | marketAndBetTypeParam  | Parameter value for some outcome types (such as handicaps, totals, etc) | FLOAT                                         | true     |
 | periodIdentifier       | [Period identifier](Get-Period-Name-(API-v4))                           | SMALLINT                                      | true     |
-| playerId1              | Internal ID of a [player](Get-Players-(API-v4)) in our system           | BIGINT                                        | true     |
-| playerId2              | Internal ID of a [player](Get-Players-(API-v4)) in our system           | BIGINT                                        | true     |
+| playerId1              | Internal ID of a [player](Get-Players-(API-v4)) in our system           | INT                                        | true     |
+| playerId2              | Internal ID of a [player](Get-Players-(API-v4)) in our system           | INT                                        | true     |
 
 ## URL example
 
