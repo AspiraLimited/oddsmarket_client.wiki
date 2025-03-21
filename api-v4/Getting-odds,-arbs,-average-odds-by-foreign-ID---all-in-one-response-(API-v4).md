@@ -78,7 +78,7 @@ identified by eventId and outcomeId of specific bookmaker.
         "status": "OUTCOME_NOT_FOUND"
       },
       "8": {
-        "status": "EVENT_ID_NOT_FOUND"
+        "status": "BOOKMAKER_HAS_NO_BOOKMAKER_EVENTS_LINKED_TO_EVENT_ID"
       },
       "11": {
         "odds": {
