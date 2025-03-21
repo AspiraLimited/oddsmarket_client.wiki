@@ -193,6 +193,8 @@ identified by eventId and outcomeId of specific bookmaker.
 
 ### Query status codes
 
+Query status codes are errors at the query execution level in general, which explains why we will not have data for any requested bookmaker.
+
 | Code                      | Description                                         |
 |---------------------------|-----------------------------------------------------|
 | SUCCESS                   | OK                                                  |
@@ -204,6 +206,9 @@ identified by eventId and outcomeId of specific bookmaker.
 | BOOKMAKER_EVENT_HAS_NO_ACTIVE_OUTCOMES               | Bookmaker event (identified by `rawEventId`) has no active outcomes|
 
 ### Result status codes
+
+Result status code is an error at the data collection level for a single bookmaker. One bookmaker may have such an error, and another may be fine.
+
 
 | Code                                                 | Description                                          |
 |------------------------------------------------------|------------------------------------------------------|
