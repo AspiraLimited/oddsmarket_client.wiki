@@ -27,7 +27,7 @@ identified by `eventId` and outcome (uniquely identified by `marketAndBetTypeId`
 
 ## URL example
 
-`https://api-lv.oddsmarket.org/v4/all_outcome_info?apiKey=YourSecretApiKey&bookmakerIds=15,21&eventId=70069214&periodIdentifier=0&marketAndBetTypeId=1&marketAndBetTypeParam=0&playerId1=0&playerId2=0
+https://api-lv.oddsmarket.org/v4/all_outcome_info?apiKey=YourSecretApiKey&bookmakerIds=15,21&eventId=70069214&periodIdentifier=0&marketAndBetTypeId=1&marketAndBetTypeParam=0&playerId1=0&playerId2=0
 
 ## Response example
 
