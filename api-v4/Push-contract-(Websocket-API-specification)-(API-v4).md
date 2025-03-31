@@ -1,4 +1,15 @@
-Oddsmarket websocket API uses JSON and UTF-8 for serializing/deserializing messages.  
+## Encoding format and mandatory websocket messages compression
+
+Oddsmarket websocket API uses JSON and UTF-8 for serializing/deserializing messages.
+
+Oddsmarket backend supports `permessage-deflate` websocket compression
+algorithm, which is widely supported and standardized for both clients and servers.
+
+All websocket connections to our APIs **must** use the `permessage-deflate` extension for
+data compression. This ensures minimal latency and reduced bandwidth usage for client and server.
+
+## Protocol overview
+
 Each message has the following structure:
 
 ```
