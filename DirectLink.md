@@ -25,11 +25,11 @@ needed to construct the full URL to a specific betting selection or event.
 
 There are several formats:
 
-### Pipe-separated values
+#### Pipe-separated values
 
 Parameters are separated by the pipe character `|`. The parameters are individual for each bookmaker.
 
-### URL-encoded parameters
+#### URL-encoded parameters
 
 Parameters are URL-encoded and separated by the ampersand character `&`.
 There may be parameters that are common for all bookmakers, as well as bookmaker-specific parameters.
