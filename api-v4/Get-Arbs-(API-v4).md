@@ -282,7 +282,7 @@ Possible options for arbs sorting
 | isLay                 | 	Outcome is calculated from LAY odds (exchanges only) [more details on LAY odds](Push-contract-(Websocket-API-specification)-(API-v4)#oddslay-field-details) | 	BOOLEAN (`true` or `false`)                  |
 | marketDepth           | 	Amount of best bid/ask position on exchang                                                                                                                  | 	FLOAT                                        |
 | diff                  | 	Last odds change direction (1 - up, 2 - down)                                                                                                               | 	TINYINT                                      |
-| directLink            | 	Shows the id of the event that can be used to construct a URL that leads to an event                                                                        | 	VARCHAR                                      |
+| directLink            | 	Shows the id of the event that can be used to construct a URL that leads to an event. See [DirectLink](DirectLink) for details on formats and parsing.                                                                        | 	VARCHAR                                      |
 | updatedAt             | 	Update date/time                                                                                                                                            | 	BIGINT (seconds from epoch)                  |
 
 ### BookmakerEvent object
@@ -298,7 +298,7 @@ Possible options for arbs sorting
 | swap              | 	Set to `true` if [internal event](Get-Internal-Events-(API-v4)) has teams swapped (home team in BookmakerEvemt is away team in Internal Event, and away team in BookmakerEvemt is home team in Internal Event) | 	BOOLEAN                                      |
 | startDatetime     | 	Match start timestamp                                                                                                                                                                                          | 	BIGINT (milliseconds from epoch)             |
 | score             | 	Bookmaker match score (only for Live)                                                                                                                                                                          | 	VARCHAR                                      |
-| directLink        | Shows the id of the event that can be used to construct a URL that leads to this event                                                                                                                          | 	VARCHAR                                      |
+| directLink        | Shows the id of the event that can be used to construct a URL that leads to this event. See [DirectLink](DirectLink) for details on formats and parsing.                                                                                                                          | 	VARCHAR                                      |
 | status            | Bookmaker [match status](Match-Statuses-(API-v4)) (live only)                                                                                                                                                   | SMALLINT                                      |
 
 ### BookmakerLeague object

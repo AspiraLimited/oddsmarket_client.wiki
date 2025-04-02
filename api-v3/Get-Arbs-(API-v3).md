@@ -217,7 +217,7 @@ Possible options for arbs sorting
 | isLay            | 	Outcome calculated from LAY odd (exchanges only)                                    | 	BOOLEAN (`true` or `false`)                  | 	true    |
 | marketDepth      | 	Amount of best bid/ask position on exchang                                          | 	FLOAT                                        | 	true    |
 | diff             | 	Last odds change direction (1 - up, 2 - down)                                       | 	TINYINT                                      | 	true    |
-| directLink       | 	Shows the id of the event that can be used to contruct a URL that leads to an event | 	VARCHAR                                      | 	true    |
+| directLink       | 	Shows the id of the event that can be used to contruct a URL that leads to an event. See [DirectLink](DirectLink) for details on formats and parsing. | 	VARCHAR                                      | 	true    |
 | updatedAt        | 	Update date/time                                                                    | 	BIGINT (seconds from epoch)                  | 	true    |
 
 ### BookmakerEvent object
@@ -232,7 +232,7 @@ Possible options for arbs sorting
 | swap              | 	Set to `true` if [internal event](Get-Internal-Events-(API-v3)) has teams swapped (home team in BookmakerEvemt is away team in Internal Event, and away team in BookmakerEvemt is home team in Internal Event) | 	BOOLEAN                                      | 	true    |
 | startedAt         | 	Match start timestamp                                                                                                                                                                                          | 	BIGINT (milliseconds from epoch)             | 	true    |
 | score             | 	Bookmaker match score (only for Live)                                                                                                                                                                          | 	VARCHAR                                      | 	false   |
-| directLink        | Shows the id of the event that can be used to contruct a URL that leads to this event                                                                                                                           | 	VARCHAR                                      | 	false   |
+| directLink        | Shows the id of the event that can be used to contruct a URL that leads to this event. See [DirectLink](DirectLink) for details on formats and parsing.                                                                                                                           | 	VARCHAR                                      | 	false   |
 
 ### BookmakerLeague object
 

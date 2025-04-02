@@ -371,7 +371,7 @@ GET /v4/odds_comparison/events?leagueIds=4780&bookmakerIds=200,255&marketIds=1&p
 |------------|-------------------------|----------|----------|
 | id         | Bookmaker ID            | SMALLINT | false    |
 | rawId      | Event ID from bookmaker | VARCHAR  | true     |
-| directLink | Direct link             | VARCHAR  | true     |
+| directLink | Direct link to the bookmaker's event. See [DirectLink](DirectLink) for details on formats and parsing.             | VARCHAR  | true     |
 
 ### EventMarket
 

@@ -173,7 +173,7 @@ Root object is an [Single event](#Single-event-object) object.
 |-----------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------|---------|
 | id              | Bookmaker ID                                                                                                                                                | SMALLINT                                      | 1       |
 | rawId           | Unique identifier of event in a bookmaker system                                                                                                            | VARCHAR                                       | "123"   |
-| directLink      | Set of params and identifiers to reach an event in a bookmaker system. Should be parsed individually for every bookmaker. Format can be changed at any time | VARCHAR                                       | "456"   |
+| directLink      | Set of params and identifiers to reach an event in a bookmaker system. Should be parsed individually for every bookmaker. See [DirectLink](DirectLink) for details on formats and parsing. | VARCHAR                                       | "456"   |
 | VARCHAR                                       | "789"   |
 
 ## Get Multiple Events by IDs
