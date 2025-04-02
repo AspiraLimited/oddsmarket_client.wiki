@@ -25,20 +25,40 @@ needed to construct the full URL to a specific betting selection or event.
 
 There are several formats:
 
+#### Non-encoded single value
+
+A single value that is not encoded.
+
+Example:
+```text
+1555947309
+```
+
 #### Pipe-separated values
 
 Parameters are separated by the pipe character `|`. The parameters are individual for each bookmaker.
+
+Example:
+```text
+1555947309/1757929096||M|0/0/1/0/1.763?line=
+```
 
 #### URL-encoded parameters
 
 Parameters are URL-encoded and separated by the ampersand character `&`.
 There may be parameters that are common for all bookmakers, as well as bookmaker-specific parameters.
 
+Example:
+```text
+sportId=5&league=cile-doppi&countryId=8358&sport=tennis&eventName=kirkov-v-soto-m-britto-l-dutra-da-silva-d&country=Challenger&eventId=12965043&leagueId=537805
+```
+
 ### Non-breaking format changes
 
 Your parser must tolerate following directLink format changes:
 
 * adding new value to pipe-separated values at the end of the directLink string;
+* converting non-encoded single value to pipe-separated values;
 * adding new key-value pair to URL-encoded parameters;
 * changing order of key-value pairs in URL-encoded parameters.
 
