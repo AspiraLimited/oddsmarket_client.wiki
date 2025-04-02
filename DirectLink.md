@@ -34,7 +34,7 @@ Parameters are separated by the pipe character `|`. The parameters are individua
 Parameters are URL-encoded and separated by the ampersand character `&`.
 There may be parameters that are common for all bookmakers, as well as bookmaker-specific parameters.
 
-### Important Notes
+### Non-breaking format changes
 
 Your parser must tolerate following directLink format changes:
 
