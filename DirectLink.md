@@ -1,66 +1,59 @@
-## What is DirectLink?
+## Overview
 
-DirectLink is a feature of the Oddsmarket API that provides data which can be used to construct URLs to specific betting
-selections (outcomes) or events at bookmakers' and exchanges' websites. This allows for direct navigation to the
-relevant betting page on the bookmaker's platform.
+DirectLink is a specialized feature of the Oddsmarket API that provides encoded data necessary for constructing URLs to specific betting selections (outcomes) or events at bookmakers' and exchanges' websites. This functionality enables direct navigation to relevant betting pages on bookmaker platforms.
 
-## API Context
+## Implementation Context
 
-DirectLink appears in several contexts within the Oddsmarket APIs:
+The DirectLink property appears in multiple contexts throughout the Oddsmarket APIs:
 
 ### BookmakerEvent Object
 
-The directLink property in a BookmakerEvent object encodes data about the event that can be used to construct a URL that
-leads to that event on the bookmaker's website.
+In a `BookmakerEvent` object, the `directLink` property contains encoded data that enables the construction of a URL directing to the specific event on the bookmaker's website.
 
 ### Outcome/Odd Object
 
-The directLink property in an Outcome/Odd object encodes data about the selection/outcome that can be used to construct
-a link to the specific selection/outcome at the sportsbook's/exchange's website or betting request.
+In an `Outcome/Odd` object, the `directLink` property contains encoded data that enables the construction of a URL directing to the specific selection or outcome at the sportsbook's/exchange's website, or for forming a betting request.
 
-## Format and Parsing
+## Format Specifications
 
-The DirectLink format varies depending on the bookmaker and context. It typically contains identifiers and parameters
-needed to construct the full URL to a specific betting selection or event.
+The DirectLink format varies by bookmaker and context. It contains identifiers and parameters required to construct a complete URL to a specific betting selection or event. The following formats are commonly used:
 
-There are several formats:
+### 1. Non-encoded Single Value
 
-#### Non-encoded single value
+This format consists of a single identifier with no additional encoding.
 
-A single value that is not encoded.
-
-Example:
-```text
+**Example:**
+```
 1555947309
 ```
 
-#### Pipe-separated values
+### 2. Pipe-separated Values
 
-Parameters are separated by the pipe character `|`. The parameters are individual for each bookmaker.
+In this format, parameters are separated by the pipe character (`|`). The meaning and position of each parameter is bookmaker-specific.
 
-Example:
-```text
+**Example:**
+```
 1555947309/1757929096||M|0/0/1/0/1.763?line=
 ```
 
-#### URL-encoded parameters
+### 3. URL-encoded Parameters
 
-Parameters are URL-encoded and separated by the ampersand character `&`.
-There may be parameters that are common for all bookmakers, as well as bookmaker-specific parameters.
+This format uses URL-encoded parameters separated by the ampersand character (`&`). Some parameters may be common across all bookmakers, while others are bookmaker-specific.
 
-Example:
-```text
+**Example:**
+```
 sportId=5&league=cile-doppi&countryId=8358&sport=tennis&eventName=kirkov-v-soto-m-britto-l-dutra-da-silva-d&country=Challenger&eventId=12965043&leagueId=537805
 ```
 
-### Non-breaking format changes
+## Compatibility Requirements
 
-Your parser must tolerate following directLink format changes:
+### Handling Format Changes
 
-* adding new value to pipe-separated values at the end of the directLink string;
-* converting non-encoded single value to pipe-separated values;
-* adding new key-value pair to URL-encoded parameters;
-* changing order of key-value pairs in URL-encoded parameters.
+Your parsing implementation **must** be designed to tolerate the following non-breaking format changes:
 
-You **must** tolerate non-breaking format changes explained above, because such
-changes will be performed without additional notice.
+* Addition of new values at the end of pipe-separated directLink strings
+* Conversion of non-encoded single values to pipe-separated values
+* Addition of new key-value pairs to URL-encoded parameters
+* Changes in the order of key-value pairs in URL-encoded parameters
+
+**Important:** These format changes can occur without prior notification, making robust parsing implementation essential for maintaining compatibility with the Oddsmarket API.
