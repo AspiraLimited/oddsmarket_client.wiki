@@ -16,8 +16,8 @@ identified by `eventId` and outcome (uniquely identified by `marketAndBetTypeId`
 | marketAndBetTypeId | Internal ID of an [outcome type](Get-Outcome-Types-(API-v4)) | SMALLINT  | true |
 | marketAndBetTypeParam | Parameter value for some outcome types (such as handicaps, totals, etc) | FLOAT                                     | true     |
 | periodIdentifier       | [Period identifier](Get-Period-Name-(API-v4))                           | SMALLINT                                      | true     |
-| playerId1              | Internal ID of a [player](Get-Players-(API-v4)) in our system           | INT                                        | true     |
-| playerId2              | Internal ID of a [player](Get-Players-(API-v4)) in our system           | INT                                        | true     |
+| playerId1              | Internal ID of a [player](Get-Players-(API-v4)) in our system. May be non-zero in player-props outcomes. Submit 0 if outcome is NOT player-props.          | INT                                        | true     |
+| playerId2              | Internal ID of a [player](Get-Players-(API-v4)) in our system. May be non-zero in player-props outcomes. Submit 0 if outcome is NOT player-props.           | INT                                        | true     |
 | | <p align="center">**Arbs**</p> | |
 | myOdds                 | The odds of the bookmaker for calculating arb percent                                                                                                                                                                            | FLOAT                                         | false    |
 |                        | <p align="center">**AvgLine**</p>                                                                                                                                                                                                |                                               |          |
