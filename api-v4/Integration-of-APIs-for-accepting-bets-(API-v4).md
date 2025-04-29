@@ -13,7 +13,7 @@ These APIs include:
 * realtime [Websocket Odds feed](Push-contract-(Websocket-API-specification)-(API-v4))
 * realtime [Websocket Events feed](Events-WebSocket-(API-v4))
 * [Settlement API](Settlements-(API-v4))
-* [Final Match Statuses API](Match-Statuses-(API-v4).md)
+* [Final Match Statuses API](Getting-Event-Final-Statuses-(API-v4).md)
 * [Final Match Scores API](Getting-Event-Final-Scores-(API-v4))
 
 This document outlines high-level concepts of integration.
