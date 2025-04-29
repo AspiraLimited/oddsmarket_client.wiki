@@ -4,7 +4,9 @@ This guide provides detailed instructions on properly integrating with Oddsmarke
 APIs for accepting bets. Following these practices ensures accurate odds data, proper event lifecycle management,
 and resilient connection handling.
 
-Oddsmarket offers APIs that bookmakers can use for accepting bets from bettors.
+# Overview of Available APIs
+
+Oddsmarket offers APIs that bookmakers can use for trading (accepting bets from bettors).
 
 These APIs include:
 
@@ -16,62 +18,62 @@ These APIs include:
 
 This document outlines high-level concepts of integration.
 
-# Typical flow setup
+## Data-Ingestion Workflow
 
-## Receiving initial data and subsequent updates
+1. **Connect** to both (live and prematch) Odds feeds.
+2. **Connect** to both (live and prematch) Events feed.
+3. **Wait** for the `initial_state_transferred` message on Odds feed.
+4. **Cache** everything you receive:
+    * Odds & markets → from the Odds feed.
+    * Event attributes (league, teams, start time, status) → from the Events feed.
+5. **Process incremental updates** in the order received.
 
-1. **Websocket Odds feed**: user subscribes to the Odds feed and receives initial state on all available events, then
-   updates about odds changes.
-2. **Websocket Events feed**: user subscribes to the Events feed and receives initial state on all available events,
-   then updates about events metadata.
+Use only the Odds feed for prices and the Events feed for metadata. Never expose an event referenced by the Odds feed if
+its eventId is not present in the Events feed.
 
-Odds should be used from Odds feed, while events metadata should be used from Events feed. If BookmakerEvent.eventId from Odds feed refers to 
-non-existing event, then such event should not be made visible to customers.
+## Event-Status Transitions
+
+| From → To                       | Trigger                                                                                          | Action                                                                        |
+|---------------------------------|--------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------|
+| **Prematch → LIVE**             | A corresponding event with the same `uniformEventId` appears in the live feed with status `LIVE`. | Mark event live; merge metadata.                                              |
+| **Prematch → Void / Cancelled** | Prematch item disappears **and** no live counterpart appears.                                    | Poll [Final Match Statuses API](Match-Statuses-(API-v4).md) until status is known, then apply.          |
+| **LIVE → Finished**             | Live event status becomes `UNDEFINED` OR Event is removed from Events feed.                       | Poll [Final Match Statuses API](Match-Statuses-(API-v4).md) until status ≠ `UNKNOWN`, then close event. |
 
 
-## Event status transition
+## Settlement Strategy
 
-1. **Prematch to Live**: when a prematch event appears in live events feed and it's status becomes `LIVE`, then this event should be transitioned to `LIVE`
-   state. Matching the same live event is performed by finding live event with same `uniformEventId` field value as in
-   prematch event.
-2. **Prematch to Cancelled/Void**: if prematch event is removed from prematch list and doesn't appear in live list, [Final Match Statuses API](Match-Statuses-(API-v4).md) should
-   be polled to find out event status.
-3. **Live to Finished**: if live event status is undefined, then [Final Match Statuses API](Match-Statuses-(API-v4).md) should 
-   be polled to find out whether event is finished. If final status exists and it is NOT `UNKNOWN`, then this event should be transitioned to corresponding state.
+While an event is **LIVE**
 
-## Settlement of accepted bets
+*   Poll [Settlement API](Settlements-(API-v4)) not more than once per minute for markets that can settle early (e.g., _First Goal_, _Total_).
 
-[Settlement API](Settlements-(API-v4)) polling should be performed:
-* **During match being in `LIVE` state** poll frequently, but not more than once per minute to find out settlement of outcomes that can be settled during match (e.g. first goal, first corner, total under, etc.).
-* **After match transition to terminal state and before settlement of all outcomes** poll frequently, but not more than once per minute.
-* **After match in terminal state and all outcomes are settled** poll once per hour, during 24 hours after event transition to terminal state
+After the event reaches a **terminal status**
 
-# Odds Feed Connection Management
+*   Continue polling not more than once per minute until **all** outcomes are settled.
 
-## Handling Connection Loss
+For the next **24 hours** once fully settled
 
-If the connection to the Odds feed is lost, follow these steps for proper recovery:
+*   Poll once per hour to capture any late corrections.
 
-1. **Immediately attempt to reconnect** to the WebSocket Odds feed. Interval between reconnection attempts should be at least 1 second.
-2. After receiving the initial state (signaled by the `initial_state_transferred` message), **synchronize your local
-   cache** with the newly received state:
+# Connection Resiliency
 
-    * **Remove events** from your local cache that are no longer present in the fresh state, following these procedures:
+1.  **Detect loss** of the Odds feed using PING/PONG commands.
 
-        * For **previously prematch events**:
-            * Check if the event status changed to live by searching for events with the same `uniformEventId` in the
-              live feed
-            * If no live event is found, poll for finished event information using:
-                * [Settlement API](#settlement-api-details) to determine outcome results
-                * [Final Match Statuses API](#match-status-api-details) to verify event completion status
-                * [Final Match Scores API](#final-scores-api-details) (optional) for final scores
+2.  **Reconnect** immediately, but wait ≥ 1 second between attempts.
 
-        * For **previously live events**:
-            * Check the event's final status by polling:
-                * [Settlement API](#settlement-api-details) to determine outcome results
-                * [Final Match Statuses API](#match-status-api-details) to verify event completion status
-                * [Final Match Scores API](#final-scores-api-details) (optional) for final scores
+3.  Upon the next `initial_state_transferred` message:
 
-    * **Remove odds** from your local cache that are no longer present in the fresh state
-    * **Remove or deactivate markets** without active odds
+    *   **Re-sync your cache**
+
+        *   **Remove events** no longer present.
+
+            *   For _former prematch_ events, try to match a live counterpart by `uniformEventId`.
+
+            *   Otherwise poll Final Match Statuses / Scores and Settlement APIs to resolve their final state.
+
+        *   **Remove live events** that vanished; verify their final status via the same APIs.
+
+        *   **Purge markets / odds** absent from the refreshed snapshot or deactivate empty markets.
+
+Following these practices ensures you always display valid events, prices remain accurate, and settled results are applied promptly—even after an unexpected disconnect.
+
 
