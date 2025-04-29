@@ -66,10 +66,10 @@
 
 [How do I know that the market is closed?](How-do-I-know-that-market-is-closed%3F-(API-v4))
 
-[Integration of APIs for accepting bets](Integration-of-APIs-for-accepting-bets-(API-v4))
-
 ## Other
 
 [Glossary and conventions](Glossary-and-conventions)
 
 [Client implementation best practices](Client-implementation-best-practices-(API-v4))
+
+[Integration of APIs for accepting bets](Integration-of-APIs-for-accepting-bets-(API-v4))
