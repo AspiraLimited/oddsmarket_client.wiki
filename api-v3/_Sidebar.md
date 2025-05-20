@@ -29,7 +29,7 @@
 
 [Leagues](Get-Leagues-(API-v3))
 
-[Periods](Get-Period-Name-(API-v3))
+[Periods](Getting-Periods-(API-v4))
 
 [Players](Get-Players-(API-v3))
 
