@@ -1,4 +1,78 @@
-# Getting period name using REST endpoint
+# Getting sport periods structure using REST endpoint
+1) Send REST request to the following endpoint: `https://api-mst.oddsmarket.org/v4/periods?sportId=1&sportId=7`
+
+Parameter `sportId` is multiple, so periods structure of few sports could be retrieved by a single API call.
+This endpoint supports both XML and JSON format, e.g. you can set query parameter `format=json` or `format=xml`
+
+## Examples
+
+`sportId=2` (Basketball)
+
+```json
+{
+   "sports":[
+      {
+         "sportId":2,
+         "periods":[
+            {
+               "periodIdentifier":-200,
+               "name":"To Win Outright"
+            },
+            {
+               "periodIdentifier":-100,
+               "name":"To Qualify"
+            },
+            {
+               "periodIdentifier":-20,
+               "name":"2nd Half + OT"
+            },
+            {
+               "periodIdentifier":-1,
+               "name":"Full time with overtimes"
+            },
+            {
+               "periodIdentifier":0,
+               "name":"Regular time"
+            },
+            {
+               "periodIdentifier":1,
+               "name":"1st Quarter",
+               "nextPeriodIdentifier":2,
+               "upperLevelPeriodIdentifier":10
+            },
+            {
+               "periodIdentifier":2,
+               "name":"2nd Quarter",
+               "nextPeriodIdentifier":3,
+               "upperLevelPeriodIdentifier":10
+            },
+            {
+               "periodIdentifier":3,
+               "name":"3rd Quarter",
+               "nextPeriodIdentifier":4,
+               "upperLevelPeriodIdentifier":20
+            },
+            {
+               "periodIdentifier":4,
+               "name":"4th Quarter",
+               "upperLevelPeriodIdentifier":20
+            },
+            {
+               "periodIdentifier":10,
+               "name":"1st Half",
+               "nextPeriodIdentifier":20
+            },
+            {
+               "periodIdentifier":20,
+               "name":"2nd Half"
+            }
+         ]
+      }
+   ]
+}
+```
+
+# Getting period name using REST endpoint 
 1) Send REST request to the following
    endpoint: `https://api-mst.oddsmarket.org/v4/periodName?identifier={periodIdentifier}&sportId={sportId}`.
 
