@@ -9,12 +9,10 @@ make sure your HTTP client supports compression.
 
 ### Base URL
 
-* **Live**: `https://api-lv.oddsmarket.org`
 * **Prematch**: `https://api-pr.oddsmarket.org`
 
 ### URL examples
 
-* `https://api-lv.oddsmarket.org/v4/odds_comparison/countries?apiKey=YOUR_API_KEY`
 * `https://api-pr.oddsmarket.org/v4/odds_comparison/sports?apiKey=YOUR_API_KEY`
 
 ## Countries
