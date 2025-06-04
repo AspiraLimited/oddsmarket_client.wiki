@@ -1,7 +1,7 @@
 # Getting sport periods structure using REST endpoint
-1) Send REST request to the following endpoint: `https://api-mst.oddsmarket.org/v4/periods?sportId=1&sportId=7`
+1) Send REST request to the following endpoint: `https://api-mst.oddsmarket.org/v4/periods?sportId=1,7`
 
-Parameter `sportId` is multiple, so periods structure of few sports could be retrieved by a single API call.
+Parameter `sportId` supports multiple comma-separated values, so periods structure of several sports could be retrieved by a single API call.
 This endpoint supports both XML and JSON format, e.g. you can set query parameter `format=json` or `format=xml`
 
 ## Examples
