@@ -8,6 +8,12 @@ algorithm, which is widely supported and standardized for both clients and serve
 All websocket connections to our APIs **must** use the `permessage-deflate` extension for
 data compression. This ensures minimal latency and reduced bandwidth usage for client and server.
 
+If your WebSocket client does not support or does not have the compression feature enabled, the following error occurs during the handshake:
+- `The status code of the opening handshake response is not '101 Switching Protocols'. The status line is: HTTP/1.1 406`
+- `Connection error: Unexpected server response: 406`
+
+**If you are encountering a `406` error code** while trying to connect to the WebSocket feed, it almost certainly indicates that your client does not have compression enabled.
+
 ## Protocol overview
 
 Each message has the following structure:
