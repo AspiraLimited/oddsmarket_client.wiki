@@ -249,3 +249,15 @@ For example, the final object for the above message will be:
 | periodIdentifier      | [Period identifier](Get-Period-Name-(API-v4))     | SMALLINT                                      | 2                |
 | scoreModifiedDateTime | Score last modified date time in milliseconds     | BIGINT                                        | 1697386057331    |
 | modifiedDateTime      | Live info last modified date time in milliseconds | BIGINT                                        | 1697386057331    |
+
+## Initial state transferred
+
+The message indicates that the initial state of events and their live info have been transferred. It means that after receiving this message, you have received all events and their live info that were available at the moment of subscription.
+
+```json
+{
+  "type": "INITIAL_STATE_TRANSFERRED"
+}
+```
+
+This message is sent once per connection.
