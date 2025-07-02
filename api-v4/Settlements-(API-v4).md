@@ -31,6 +31,10 @@ GET /v4/settlements/events/{eventId}/poll?apiKey=YOUR_API_KEY&minEffectiveSince=
 * Initial request should not include `minEffectiveSince` parameter or must be set to `0`.
 * Recommended `minEffectiveSince` parameter value formula: `{effectiveSince from last response} - 30000`. **30 seconds overlap** with previous response's data is required to ensure changes being saved at the moment of data selection from database are included in either result. Your code must tolerate processing duplicate settlement objects which will be returned in subsequent responses.
 * We recommend polling updates for **24 hours** after the event start time to ensure all updates are received.
+* Recommended minimum polling period:
+  * once per minute while match is live
+  * each 5 minutes during one hour after match finish
+  * once per hour during next 24 hours after match is finished
 
 ### Response
 
