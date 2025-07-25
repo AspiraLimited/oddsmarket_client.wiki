@@ -273,4 +273,6 @@ participant Server
     
     Server-->>Client: ErrorMessage (if error occurs)
     deactivate Server
+![trading-feed-diagram.svg](trading-feed-diagram.svg)
+
 
