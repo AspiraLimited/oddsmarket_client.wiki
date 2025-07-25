@@ -248,31 +248,49 @@ Message structure ([`ErrorMessage message (in oddsmarket-trading-dto.proto)`](ht
 
 Typical websocket session workflow is explained on the diagram below:
 
-sequenceDiagram
-participant Client
-participant Server
+[//]: # (sequenceDiagram)
 
-    Client->>Server: Connect (API key + params)
-    activate Server
-    
-    Server-->>Client: SessionStart (sessionId)
-    
-    loop Per Event Initialization
-        Server-->>Client: EventSnapshot (full state)
-        Client->>Server: Ack (messageId)
-    end
-    
-    Server-->>Client: InitialSyncComplete
-    
-    loop Continuous Updates
-        Server-->>Client: EventPatch (delta)
-        Server-->>Client: EventsRemoved (when needed)
-        Server-->>Client: Heartbeat (regular interval)
-        Client->>Server: Ack (messageId)
-    end
-    
-    Server-->>Client: ErrorMessage (if error occurs)
-    deactivate Server
-![trading-feed-diagram.svg](trading-feed-diagram.svg)
+[//]: # (participant Client)
+
+[//]: # (participant Server)
+
+[//]: # ()
+[//]: # (    Client->>Server: Connect &#40;API key + params&#41;)
+
+[//]: # (    activate Server)
+
+[//]: # (    )
+[//]: # (    Server-->>Client: SessionStart &#40;sessionId&#41;)
+
+[//]: # (    )
+[//]: # (    loop Per Event Initialization)
+
+[//]: # (        Server-->>Client: EventSnapshot &#40;full state&#41;)
+
+[//]: # (        Client->>Server: Ack &#40;messageId&#41;)
+
+[//]: # (    end)
+
+[//]: # (    )
+[//]: # (    Server-->>Client: InitialSyncComplete)
+
+[//]: # (    )
+[//]: # (    loop Continuous Updates)
+
+[//]: # (        Server-->>Client: EventPatch &#40;delta&#41;)
+
+[//]: # (        Server-->>Client: EventsRemoved &#40;when needed&#41;)
+
+[//]: # (        Server-->>Client: Heartbeat &#40;regular interval&#41;)
+
+[//]: # (        Client->>Server: Ack &#40;messageId&#41;)
+
+[//]: # (    end)
+
+[//]: # (    )
+[//]: # (    Server-->>Client: ErrorMessage &#40;if error occurs&#41;)
+
+[//]: # (    deactivate Server)
+![trading-feed-diagram.svg](https://raw.githubusercontent.com/wiki/AspiraLimited/oddsmarket_client/api-v4/trading-feed-diagram.svg)
 
 
