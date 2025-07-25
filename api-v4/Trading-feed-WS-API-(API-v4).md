@@ -9,6 +9,7 @@ delivers updates immediately as they become available.
   the `apiKey` query parameter.
 * WebSocket communication between the client and the server is based on binary messages
   in  [Protocol Buffers (proto3)](https://developers.google.com/protocol-buffers) format.
+* Protocol is based on initial full object messages and later patch messages. Client must maintain state of received data to have ability to apply patch messages to objects which were received earlier.
 * Data consistency guaranteed by the server: delta messages are referring to events and outcomes that were previously transmitted in full messages.
 
 ## Connecting and subscribing
