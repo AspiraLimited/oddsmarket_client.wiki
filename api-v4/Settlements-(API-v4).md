@@ -55,7 +55,7 @@ GET /v4/settlements/events/{eventId}/poll?apiKey=YOUR_API_KEY&minEffectiveSince=
       "settlementResult": "LOSE",
       "effectiveSince": 1710348713000,
       "settlementType": "FINAL",
-      "score": "1:0 (0:0 1:0)",
+      "score": "1:0 (0:0, 1:0)",
       "scoreType": "MAIN"
     }
   ],
@@ -108,7 +108,7 @@ POST /v4/settlements/batch/query?apiKey=YOUR_API
       "settlementResult": "LOSE",
       "effectiveSince": 1710348713000,
       "settlementType": "FINAL",
-      "score": "1:0 (0:0 1:0)",
+      "score": "1:0 (0:0, 1:0)",
       "scoreType": "MAIN"
     }
   ]
