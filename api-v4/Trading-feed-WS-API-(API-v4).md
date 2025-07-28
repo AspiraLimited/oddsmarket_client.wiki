@@ -155,7 +155,7 @@ message InitialSyncComplete {
 ### EventPatch
 
 Whenever any event data is updated (such as metadata, scores, or odds), an EventPatch message is sent. It contains
-only the fields that have changed. If odds equal zero, it means that the outcome has been removed.
+only the fields that have changed. If outcomes is empty(updatedMarkets field), the market should be removed.
 If the event is new, the server sends an EventSnapshot message first.
 
 [Protobuf message](https://github.com/AspiraLimited/oddsmarket_client/blob/master/api/src/main/resources/oddsmarket-trading-dto.proto):
@@ -191,8 +191,7 @@ message EventPatch {
 ```
 ### EventsRemoved
 
-Events that have been removed are sent by the server in an EventsRemoved message. Removed outcomes are sent by the server
-with their odds set to zero within an EventPatch message.
+Events that have been removed are sent by the server in an EventsRemoved message.
 
 [Protobuf message](https://github.com/AspiraLimited/oddsmarket_client/blob/master/api/src/main/resources/oddsmarket-trading-dto.proto):
 
