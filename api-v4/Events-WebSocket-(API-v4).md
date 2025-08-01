@@ -252,7 +252,7 @@ For example, the final object for the above message will be:
 
 ## Initial state transferred
 
-The message indicates that the initial state of events and their live info have been transferred. It means that after receiving this message, you have received all events and their live info that were available at the moment of subscription.
+The **`INITIAL_STATE_TRANSFERRED`** message indicates that the server has finished sending the complete, up-to-date list of events (and their live data) that existed _at the moment you subscribed_. From this point on you can safely process or display events, confident you haven’t missed any active events.
 
 ```json
 {
@@ -260,4 +260,13 @@ The message indicates that the initial state of events and their live info have 
 }
 ```
 
-This message is sent once per connection.
+#### What to do after you receive it
+
+1.  **Prune stale events**  
+    If an event disappeared while the connection was down, its ID _won’t_ arrive later in an `EVENT_DELETED` message.
+    *   Compare your local list with the current active set received above.
+    *   Remove any events that no longer exist on the server.
+2.  **Timing of the cleanup**  
+    Perform the cleanup **immediately after** receiving `INITIAL_STATE_TRANSFERRED`. This guarantees you minimize exposure time of incorrect data.
+
+> **Note:** This message is sent **once per connection**.
