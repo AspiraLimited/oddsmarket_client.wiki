@@ -29,12 +29,15 @@ GET /v4/settlements/events/{eventId}/poll?apiKey=YOUR_API_KEY&minEffectiveSince=
 | minEffectiveSince | Filter by effective since value (milliseconds since epoch) | BIGINT                                        | No       |
 
 * Initial request should not include `minEffectiveSince` parameter or must be set to `0`.
-* Recommended `minEffectiveSince` parameter value formula: `{effectiveSince from last response} - 30000`. **30 seconds overlap** with previous response's data is required to ensure changes being saved at the moment of data selection from database are included in either result. Your code must tolerate processing duplicate settlement objects which will be returned in subsequent responses.
+* Recommended `minEffectiveSince` parameter value formula: `{effectiveSince from last response} - 30000`. **30 seconds
+  overlap** with previous response's data is required to ensure changes being saved at the moment of data selection from
+  database are included in either result. Your code must tolerate processing duplicate settlement objects which will be
+  returned in subsequent responses.
 * We recommend polling updates for **24 hours** after the event finish time to ensure all updates are received.
 * Recommended minimum polling period:
-  * once per minute while match is live
-  * each 5 minutes during one hour after match finish
-  * once per hour during next 24 hours after match is finished
+    * once per minute while match is live
+    * each 5 minutes during one hour after match finish
+    * once per hour during next 24 hours after match is finished
 
 ### Response
 
@@ -51,7 +54,9 @@ GET /v4/settlements/events/{eventId}/poll?apiKey=YOUR_API_KEY&minEffectiveSince=
       },
       "settlementResult": "LOSE",
       "effectiveSince": 1710348713000,
-      "settlementType": "FINAL"
+      "settlementType": "FINAL",
+      "score": "1:0 (0:0, 1:0)",
+      "scoreType": "MAIN"
     }
   ],
   "effectiveSince": 1710348713000
@@ -102,7 +107,9 @@ POST /v4/settlements/batch/query?apiKey=YOUR_API
       },
       "settlementResult": "LOSE",
       "effectiveSince": 1710348713000,
-      "settlementType": "FINAL"
+      "settlementType": "FINAL",
+      "score": "1:0 (0:0, 1:0)",
+      "scoreType": "MAIN"
     }
   ]
 }
@@ -114,12 +121,14 @@ Root object is a map from event ID to list of [EventOutcomeSettlement](#EventOut
 
 ### EventOutcomeSettlement
 
-| Field            | Description                                                               | [Type](https://mariadb.com/kb/en/data-types/) |
-|------------------|---------------------------------------------------------------------------|-----------------------------------------------|
-| outcomeSpec      | Outcome specification                                                     | [OutcomeSpec](#OutcomeSpec)                   |
-| settlementResult | Settlement result                                                         | [SettlementResult](#SettlementResult)         |
-| effectiveSince   | Timestamp when the settlement was last updated (milliseconds since epoch) | BIGINT                                        |
-| settlementType   | Either `LIVE` or `FINAL`                                                  | VARCHAR                                       |
+| Field            | Description                                                               | [Type](https://mariadb.com/kb/en/data-types/)              | Optional |
+|------------------|---------------------------------------------------------------------------|------------------------------------------------------------|----------|
+| outcomeSpec      | Outcome specification                                                     | [OutcomeSpec](#OutcomeSpec)                                | No       |
+| settlementResult | Settlement result                                                         | [SettlementResult](#SettlementResult)                      | No       |
+| effectiveSince   | Timestamp when the settlement was last updated (milliseconds since epoch) | BIGINT                                                     | No       |
+| settlementType   | Either `LIVE` or `FINAL`                                                  | VARCHAR                                                    | No       |
+| score            | Score of the event used for settlement                                    | VARCHAR                                                    | Yes      |
+| scoreType        | Type of score (MAIN, CORNERS, etc.)                                       | [ScoreType](Getting-Event-Final-Scores-(API-v4)#ScoreType) | Yes      |
 
 ### OutcomeSpec
 
