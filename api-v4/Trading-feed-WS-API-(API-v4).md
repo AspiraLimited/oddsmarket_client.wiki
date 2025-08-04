@@ -73,13 +73,14 @@ these cases and reconnect to the server if needed.
 
 ## Close codes:
 
-| Code | Message               | Description                                                          |
-|------|-----------------------|----------------------------------------------------------------------|
-| 1000 |                       | Normal close                                                         |
+| Code | Message               | Description                                                         |
+|------|-----------------------|---------------------------------------------------------------------|
+| 1000 |                       | Normal close                                                        |
 | 4000 | BAD REQUEST           | The server cannot parse the message or unknown command was received |
 | 4001 | AUTHENTICATION FAILED | Invalid API key                                                     |
 | 4003 | SUBSCRIPTION FAILED   | Invalid subscription                                                |
-| 4004 | JSON ACCESS TIMEOUT   | JSON was last accessed more than 5 minutes ago                     |
+| 4004 | SESSION NOT FOUND     | Invalid session ID                                                  |
+| 4005 | JSON ACCESS TIMEOUT   | JSON was last accessed more than 5 minutes ago                      |
 
 ## Commands (client -> server)
 
