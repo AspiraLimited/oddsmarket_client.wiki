@@ -23,12 +23,12 @@ Client must open connection for every subscription. Along with `apiKey`, the cli
 the query string:
 
 * `tradingFeedId` (required) - unique identifier of the data feed to subscribe to
-* `sportIds` - comma-separated list of sport IDs to subscribe to
+* `sportIds` - comma-separated list of sport IDs to subscribe to. Empty = all sports.
 * `locales` - Comma-separated list of [ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes) locale codes
 * `rawIdOriginBookmakerId` - ID of the raw IDs feed. The specified bookmaker will be used as the source for rawEventId
   and rawOutcomeId
 * `fillRawOutcomeId` - Set to "true" or "1" to populate the rawOutcomeId field
-* `resumeBufferLimitSeconds` - Time window (in seconds) during which the server stores messages for resumption. If
+* `resumeBufferLimitSeconds` (required for session resumption) - Time window (in seconds) during which the server stores messages for resumption. If
   not specified or non-positive, then resume is not supported for this session. Maximum: 60 seconds for live feeds,
   240 seconds for prematch feeds.
 * `json` - If "true" or "1", feed messages are serialized into JSON. The JSON serialization option is provided for test purposes in manual mode, max session duration is 5 minutes. 
@@ -50,8 +50,9 @@ the query string:
 * **Live**: wss://api-lv.oddsmarket.org/trading/resume_ws_session
 * **Prematch**: wss://api-pr.oddsmarket.org/trading/resume_ws_session
 
-The client may resume the session if the websocket connection is lost. The client must send the following parameters in
-the query string:
+The client may resume the session if the websocket connection is lost. To enable this feature, the client must provide
+`resumeBufferLimitSeconds` when creating the session and implement the logic for sending acknowledgment messages.
+To resume a session after a loss the client must send the following parameters in the query string:
 
 * `sessionId` (required) - Unique identifier for the existing session
 * `lastConsumedMessageId` (required) - Identifier of the last processed message. The server resumes from
@@ -86,9 +87,9 @@ these cases and reconnect to the server if needed.
 
 ### Acknowledge message
 
-Client should send an acknowledgment message to inform the server that the message was received and processed.
-This approach helps the server manage buffer sizes appropriately.
-If client doesn't implement sending acknowledgment messages, session resume function for the sesion is disabled. 
+The client must send an acknowledgment (ACK) within 10 seconds after receiving the first message.
+Otherwise, the server will respond with an error: ACK_NOT_RECEIVED. Acknowledgment message to inform the server that the message was received and processed.
+This approach helps the server manage buffer sizes appropriately. If client doesn't implement sending acknowledgment messages, session resume function for the sesion is disabled. 
 
 [Protobuf message](https://github.com/AspiraLimited/oddsmarket_client/blob/master/api/src/main/resources/oddsmarket-trading-dto.proto):
 
@@ -296,4 +297,22 @@ The typical WebSocket session workflow is explained in the diagram below:
 [//]: # (    deactivate Server)
 ![trading-feed-diagram.svg](https://raw.githubusercontent.com/wiki/AspiraLimited/oddsmarket_client/api-v4/trading-feed-diagram.svg)
 
+## High‑Availability & Best Practices
+### Dual‑endpoint strategy
+Two independent WS origins (wsapi1‑lv and wsapi2‑lv) are redeployed with a 2‑minute gap.
+Run two consumers:
+* **Primary** on one origin.
+* **Fallback** on the other.
 
+Switch to the fallback when:
+* **Primary** is disconnected or lag > maxLag (4 s live / 10 s prematch), and
+* **Fallback** lag < maxLag ÷ 2.
+
+### Outage playbook
+
+
+| Scenario                 | Client action                                                                                |
+|--------------------------|----------------------------------------------------------------------------------------------|
+| Transient drop (< 3 s)   | Send one resume attempt immediately.                                                         |
+| Short outage (< buffer)  | Continue resume attempts every 1 s; if resume fails (4xxx) start new session.                |
+| Long outage              | Stop accepting bets; consider deactivating live events after 30 s (live) / 120 s (prematch). | 
