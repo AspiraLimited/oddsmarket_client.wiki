@@ -89,9 +89,9 @@ these cases and reconnect to the server if needed.
 
 ### Acknowledge message
 
-The client must send an acknowledgment (ACK) within 10 seconds after receiving the first message.
+If the session resumption is enabled via specifying `resumeBufferLimitSeconds` parameter, the client must send an acknowledgment (ACK) message within 10 seconds after receiving the first message.
 Otherwise, the server will respond with an error: ACK_NOT_RECEIVED. Acknowledgment message to inform the server that the message was received and processed.
-This approach helps the server manage buffer sizes appropriately. If client doesn't implement sending acknowledgment messages, session resume function for the sesion is disabled. 
+This approach helps the server manage buffer sizes appropriately. If client doesn't implement sending acknowledgment messages, session resume function should not be requested. 
 
 [Protobuf message](https://github.com/AspiraLimited/oddsmarket_client/blob/master/api/src/main/resources/oddsmarket-trading-dto.proto):
 
@@ -159,8 +159,8 @@ message InitialSyncComplete {
 ### EventPatch
 
 Whenever any event data is updated (such as metadata, scores, or odds), an EventPatch message is sent. It contains
-only the fields that have changed. If outcomes is empty(updatedMarkets field), the market should be removed.
-If the event is new, the server sends an EventSnapshot message first.
+only the fields that have changed. If the outcomes list is empty in market object from updatedMarkets list, the market should be removed.
+If the event is new, the server guarantees that full EventSnapshot message is sent first.
 
 [Protobuf message](https://github.com/AspiraLimited/oddsmarket_client/blob/master/api/src/main/resources/oddsmarket-trading-dto.proto):
 
