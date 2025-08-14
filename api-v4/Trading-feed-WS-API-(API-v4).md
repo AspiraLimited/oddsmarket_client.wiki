@@ -279,14 +279,11 @@ Enable by adding `json=1` (or `true`) to the query string. Messages are then ser
 
 ---
 
-## Dictionaries & IDs
-Some fields reference public dictionaries:
-- **Regions:** https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-Countries-(API-v4)
-- **Market & bet type IDs:** https://github.com/AspiraLimited/oddsmarket_client/wiki/MarketAndBetType-dictionary-(API-v4)
-- **Parameters:** https://github.com/AspiraLimited/oddsmarket_client/wiki/MarketAndBetType-parameter-(API-v4)
-- **Period identifiers & names:** https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-Period-Name-(API-v4)
+## Raw IDs
 
-`rawEventId` and `rawOutcomeId` allow aligning entities with an external IDs origin when `rawIdOriginBookmakerId` is supplied. `rawOutcomeId` is unique **within the origin bookmaker’s event** and is only populated when `fillRawOutcomeId` is `true`/`1`.
+`rawEventId` and `rawOutcomeId` allow matching Oddsmarket's event ID and outcome ID (OutcomeKey) with an external 
+bookmaker's IDs (specified by `rawIdOriginBookmakerId`).
+`rawOutcomeId` is unique **within the origin bookmaker’s event** and is only populated when `fillRawOutcomeId` is `true`/`1`.
 
 ---
 
@@ -313,8 +310,6 @@ sequenceDiagram
   end
   S-->>C: ErrorMessage(if any)
 ```
-
-> SVG fallback: ![trading-feed-diagram.svg](https://raw.githubusercontent.com/wiki/AspiraLimited/oddsmarket_client/api-v4/trading-feed-diagram.svg)
 
 ---
 
