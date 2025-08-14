@@ -1,320 +1,326 @@
-# Trading feed API
+The **Trading feed WebSocket API** provides real‑time updates for odds and sports‑event attributes. 
+It is a push‑based stream: updates are delivered immediately as they occur.
+This API is intented for consuming synthetic Avgline-alike feeds.
 
-The Trading feed WebSocket API provides real-time updates for odds and sports events attributes in our system. This push-based API
-delivers updates immediately as they become available.
+---
 
 ## Main concepts
 
-* WebSocket server uses the same authentication key as the REST API. The authentication is done by sending the API key in
-  the `apiKey` query parameter.
-* WebSocket communication between the client and the server is based on binary messages
-  in  [Protocol Buffers (proto3)](https://developers.google.com/protocol-buffers) format.
-* Protocol is based on initial full object messages and later patch messages. Client must maintain state of received data to have ability to apply patch messages to objects which were received earlier.
-* All websocket connections to our APIs **must** use the `permessage-deflate` extension for
-  data compression. This ensures minimal latency and reduced bandwidth usage for client and server.
-* Data consistency guaranteed by the server: delta messages are referring to events and outcomes that were previously transmitted in full messages.
+- **Auth:** pass the same API key you use for REST as the `apiKey` query parameter.
+- **Transport & encoding:** messages are serialized in binary format using [Protocol Buffers (proto3)](https://developers.google.com/protocol-buffers). For manual testing, you can enable a temporary JSON serialization mode (see **JSON test mode**).
+- **State model:** the server sends full objects first and later **patches** (diffs). Clients **must maintain local state** to apply patches correctly.
+- **Ordering & consistency:** each server message carries a strictly increasing `messageId` (no gaps). Patch messages only reference events/markets/outcomes previously sent in full. Websocket protocol guarantees to preserve messages order.
+- **Required compression:** websocket client must use the `permessage-deflate` extension for data compression.
 
-## Connecting and subscribing
+---
 
-**New session URLs**
+## Endpoints
 
-* **Live**: wss://api-lv.oddsmarket.org/trading/new_ws_session
-* **Prematch**: wss://api-pr.oddsmarket.org/trading/new_ws_session
+### New session
+- **Live:** `wss://api-lv.oddsmarket.org/trading/new_ws_session`
+- **Prematch:** `wss://api-pr.oddsmarket.org/trading/new_ws_session`
 
-Client must open connection for every subscription. Along with `apiKey`, the client may send the following parameters in
-the query string:
+### Resume session
+- **Live:** `wss://api-lv.oddsmarket.org/trading/resume_ws_session`
+- **Prematch:** `wss://api-pr.oddsmarket.org/trading/resume_ws_session`
 
-* `tradingFeedId` (required) - unique identifier of the data feed to subscribe to
-* `sportIds` - comma-separated list of sport IDs to subscribe to. Empty = all sports.
-* `locales` - Comma-separated list of [ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes) locale codes
-* `rawIdOriginBookmakerId` - ID of the raw IDs feed. The specified bookmaker will be used as the source for rawEventId
-  and rawOutcomeId
-* `fillRawOutcomeId` - Set to "true" or "1" to populate the rawOutcomeId field
-* `resumeBufferLimitSeconds` (required for session resumption) - Time window (in seconds) during which the server stores messages for resumption. If
-  not specified or non-positive, then resume is not supported for this session. Maximum: 60 seconds for live feeds,
-  240 seconds for prematch feeds.
-* `json` - If "true" or "1", feed messages are serialized into JSON. The JSON serialization option is provided for test purposes in manual mode, max session duration is 5 minutes. 
+All parameters are supplied via the WebSocket URL query string. No additional “subscribe” message is required.
 
-## Examples:
+---
 
-### Subscribe to trading feed with ID 123 and all sports:
+## Connection parameters
 
-`wss://api-lv.oddsmarket.org/trading/new_ws_session?apiKey=YOUR_API_KEY&tradingFeedId=123`
+| Name | Type | Required | Description |
+|---|---|---------:|---|
+| `apiKey` | string |        ✅ | Your API key for authentication. |
+| `tradingFeedId` | integer |        ✅ | Identifier of the trading feed to subscribe to. |
+| `sportIds` | comma‑separated integers |          | Filter by sport IDs. Empty → all sports. |
+| `locales` | comma‑separated strings |          | ISO 639‑1 language codes to include localized titles (e.g., `en,es`). |
+| `rawIdOriginBookmakerId` | integer |          | Use IDs from this bookmaker as the origin for `rawEventId` / `rawOutcomeId`. |
+| `fillRawOutcomeId` | `"true" |     "1"` |  | Populate `rawOutcomeId` when origin bookmaker is set. |
+| `resumeBufferLimitSeconds` | integer (seconds) |          | Enables session resumption. If omitted or ≤ 0, resume is **disabled**. **Max:** 60 (live), 240 (prematch). |
+| `json` | `"true" |     "1"` |  | **JSON test mode.** Serializes messages to JSON for manual/debugging use; **max session: 5 minutes**. |
 
-### Subscribe to trading feed with ID 123 and sport IDs 1 and 2:
+### Examples
+- Subscribe to feed **123**, all sports:
+  ```text
+  wss://api-lv.oddsmarket.org/trading/new_ws_session?apiKey=YOUR_API_KEY&tradingFeedId=123
+  ```
+- Subscribe to feed **123**, sports **1** and **2**:
+  ```text
+  wss://api-lv.oddsmarket.org/trading/new_ws_session?apiKey=YOUR_API_KEY&tradingFeedId=123&sportIds=1,2
+  ```
 
-`wss://api-lv.oddsmarket.org/trading/new_ws_session?apiKey=YOUR_API_KEY&tradingFeedId=123&sportIds=1,2`
+---
 
-## Resuming sessions
+## Session resumption
 
-**Resume session URLs**
+To resume after a disconnect, you must:
+1. **Enable buffering** by setting `resumeBufferLimitSeconds` when creating the session.
+2. **Send ACKs** (see below) while consuming.
+3. On reconnect, call the **resume endpoint** with:
+    - `sessionId` – the ID you received from the server, and
+    - `lastConsumedMessageId` – the last processed `messageId` (resume starts from `messageId = lastConsumedMessageId + 1`).
 
-* **Live**: wss://api-lv.oddsmarket.org/trading/resume_ws_session
-* **Prematch**: wss://api-pr.oddsmarket.org/trading/resume_ws_session
+**Resume example:**
+```text
+wss://api-lv.oddsmarket.org/trading/resume_ws_session?sessionId=123456&lastConsumedMessageId=30
+```
 
-The client may resume the session if the websocket connection is lost. To enable this feature, the client must provide
-`resumeBufferLimitSeconds` when creating the session and implement the logic for sending acknowledgment messages.
-To resume a session after a loss the client must send the following parameters in the query string:
+### ACKs (client → server)
+- **When required:** If you requested resumption via `resumeBufferLimitSeconds`, you **must** send ACKs.
+- **Initial ACK deadline:** send your first ACK **within 10 seconds** after receiving the first server message.
+- **Ongoing ACK cadence:** continue sending ACKs while new messages arrive. Choose an interval **between 100–1000 ms**; each ACK should contain the **highest** `messageId` you have fully processed. Duplicate or regressive ACKs may be ignored.
+- **If ACKs are missing:** the server may signal an error (`ACK_NOT_RECEIVED`) and resume may be unavailable for that session.
 
-* `sessionId` (required) - Unique identifier for the existing session
-* `lastConsumedMessageId` (required) - Identifier of the last processed message. The server resumes from
-  lastConsumedMessageId + 1
+**ACK payload (JSON test mode example):**
+```json
+{ "ack": { "messageId": 30 } }
+```
 
-## Examples:
+---
 
-### Resume session with ID 123456 and last consumed message ID 30:
+## Message envelopes
 
-`wss://api-lv.oddsmarket.org/trading/resume_ws_session?sessionId=123456&lastConsumedMessageId=30`
-
-## Handling errors
-
-If authentication fails, the request will not be upgraded to a WebSocket connection. The server will respond with
-HTTP status code 401.
-
-In some cases, the server may close the connection with a specific close code and message. The client should handle
-these cases and reconnect to the server if needed.
-
-## Close codes:
-
-| Code | Message               | Description                                                         |
-|------|-----------------------|---------------------------------------------------------------------|
-| 1000 |                       | Normal close                                                        |
-| 4000 | BAD REQUEST           | The server cannot parse the message or unknown command was received |
-| 4001 | AUTHENTICATION FAILED | Invalid API key                                                     |
-| 4003 | SUBSCRIPTION FAILED   | Invalid subscription                                                |
-| 4004 | SESSION NOT FOUND     | Invalid session ID                                                  |
-| 4005 | JSON ACCESS TIMEOUT   | JSON was last accessed more than 5 minutes ago                      |
-
-## Commands (client -> server)
-
-### Acknowledge message
-
-If the session resumption is enabled via specifying `resumeBufferLimitSeconds` parameter, the client must send an acknowledgment (ACK) message within 10 seconds after receiving the first message.
-Otherwise, the server will respond with an error: ACK_NOT_RECEIVED. Acknowledgment message to inform the server that the message was received and processed.
-This approach helps the server manage buffer sizes appropriately. If client doesn't implement sending acknowledgment messages, session resume function should not be requested. 
-
-[Protobuf message](https://github.com/AspiraLimited/oddsmarket_client/blob/master/api/src/main/resources/oddsmarket-trading-dto.proto):
+All server messages are wrapped in a **ServerMessage** with a monotonically increasing `messageId`. Client messages are wrapped in **ClientMessage**.
 
 ```protobuf
-message Ack {
-  uint64 messageId = 1;
+// Server -> Client
+message ServerMessage {
+  uint64 messageId = 1; // strictly increasing, no gaps
+  oneof payload {
+    SessionStart sessionStart = 2;
+    EventSnapshot eventSnapshot = 3;
+    EventPatch eventPatch = 4;
+    EventsRemoved eventsRemoved = 5;
+    InitialSyncComplete initialSyncComplete = 6;
+    Heartbeat heartbeat = 7;
+    ErrorMessage errorMessage = 8;
+  }
+}
+
+// Client -> Server
+message ClientMessage {
+  oneof payload {
+    Ack ack = 1;
+  }
+}
+
+message Ack { uint64 messageId = 1; }
+```
+
+Refer to the full [proto schema](https://github.com/AspiraLimited/oddsmarket_client/blob/master/api/src/main/resources/oddsmarket-trading-dto.proto) for message fields and enums.
+
+---
+
+## Server → Client messages
+
+### 1) `SessionStart`
+Sent immediately after a successful connection. Contains the `sessionId` you can use to resume.
+
+**Example (JSON test mode):**
+```json
+{ "sessionStart": { "sessionId": "8c1c2c49-0c9b-4bde-9d4a-2a2a3b8a2f90" } }
+```
+
+### 2) `EventSnapshot`
+Full initial state for an event (match) including metadata, optional live info, and the full list of markets (each with outcomes).
+
+**Notes**
+- Expect **many** `EventSnapshot` messages during initialization (one per matching event).
+- Maintain them in your local store keyed by `eventId`.
+
+**Skeleton (JSON test mode):**
+```json
+{
+  "eventSnapshot": {
+    "eventId": 10101,
+    "eventMetadata": {
+      "sportId": 7,
+      "names": [{"languageIso2Code":"en","name": "Team A - Team B"}],
+      "home": { "id": 501, "names": [{"languageIso2Code":"en","name":"Team A"}] },
+      "away": { "id": 502, "names": [{"languageIso2Code":"en","name":"Team B"}] },
+      "league": { "id": 301, "names": [{"languageIso2Code":"en","name":"Premier League"}] },
+      "plannedStartTimestamp": 1733930400000
+    },
+    "liveEventInfo": { "matchStatus": "LIVE", "currentSecond": 1234 },
+    "markets": [
+      {
+        "marketKey": { "marketId": 1, "marketParam": 0.0, "periodIdentifier": 0 },
+        "marketInfo": { "shortMarketTitle": "1X2" },
+        "outcomes": [
+          {
+            "outcomeKey": { "marketAndBetTypeId": 9, "marketAndBetTypeParam": 0.0, "periodIdentifier": 0 },
+            "outcomeData": { "odds": 1.95, "shortOutcomeTitle": "Home" }
+          }
+        ]
+      }
+    ]
+  }
 }
 ```
 
-## Updates (server -> client)
+### 3) `InitialSyncComplete`
+Signals that all initial snapshots for your subscription have been sent. Use it to trigger reconciliation (e.g., remove locally cached events that did not arrive).
 
-### SessionId
+```json
+{ "initialSyncComplete": {} }
+```
 
-Right after connecting to the server, the client will receive a message with sessionId. This may be used to restore the connection in case of a disconnect.
+### 4) `EventPatch`
+Delta update for a previously sent event.
 
-[Protobuf message](https://github.com/AspiraLimited/oddsmarket_client/blob/master/api/src/main/resources/oddsmarket-trading-dto.proto):
+**Apply rules**
+- If `updatedEventMetadata` is present → merge/replace corresponding attributes.
+- If `updatedLiveEventInfo` is present → merge/replace live attributes.
+- For each `updatedMarkets` item:
+    - Identify the market by its `marketKey`.
+    - If the **outcomes list is empty**, **remove** the market.
+    - Otherwise, **replace** the market’s state with the provided snapshot.
 
-```protobuf
-message SessionStart {
-  string sessionId = 1;
+**Skeleton (JSON test mode):**
+```json
+{
+  "eventPatch": {
+    "eventId": 10101,
+    "updatedLiveEventInfo": { "matchStatus": "LIVE", "currentSecond": 1305 },
+    "updatedMarkets": [
+      {
+        "marketKey": { "marketId": 1, "marketParam": 0.0, "periodIdentifier": 0 },
+        "outcomes": [
+          {
+            "outcomeKey": { "marketAndBetTypeId": 1001, "marketAndBetTypeParam": 0.0, "periodIdentifier": 0 },
+            "outcomeData": { "odds": 1.88, "shortOutcomeTitle": "Home" }
+          }
+        ]
+      }
+    ]
+  }
 }
 ```
 
-### EventSnapshot
+### 5) `EventsRemoved`
+Instructs you to delete events by ID.
 
-The server then sends existing event snapshots that match the required trading feed.
-
-[Protobuf message](https://github.com/AspiraLimited/oddsmarket_client/blob/master/api/src/main/resources/oddsmarket-trading-dto.proto):
-```protobuf
-/**
- * Full initial state of an event (match).
- */
-message EventSnapshot {
-  /**
-   * Unique identifier of the event.
-   */
-  uint64 eventId = 1;
-  /**
-   * Attributes of the event.
-   */
-  EventMetadata eventMetadata = 2;
-  /**
-   * Attributes of the live event, if available.
-   */
-  LiveEventInfo liveEventInfo = 3;
-  /**
-   * Full list of markets associated with the event.
-   */
-  repeated MarketSnapshot markets = 4;
-}
+```json
+{ "eventsRemoved": { "eventIds": [10101, 10102] } }
 ```
 
-### InitialSyncComplete
+### 6) `Heartbeat`
+Sent at a fixed cadence — **every 1 s (live)**, **every 3 s (prematch)** — with the server timestamp.
 
-The server sends this message when the initial transmission of all event snapshots is complete.
-The client may use this message to trigger data synchronization, for example, to start removing events that no longer exist.
+**Consumer lag (ms)** ≈ `now() - heartbeat.serverTimestamp`.
 
-[Protobuf message](https://github.com/AspiraLimited/oddsmarket_client/blob/master/api/src/main/resources/oddsmarket-trading-dto.proto):
-
-```protobuf
-message InitialSyncComplete {
-}
+```json
+{ "heartbeat": { "serverTimestamp": 1733930454321 } }
 ```
 
-### EventPatch
+### 7) `ErrorMessage`
+Indicates an error condition. Inspect `code` and optional `details`.
 
-Whenever any event data is updated (such as metadata, scores, or odds), an EventPatch message is sent. It contains
-only the fields that have changed. If the outcomes list is empty in market object from updatedMarkets list, the market should be removed.
-If the event is new, the server guarantees that full EventSnapshot message is sent first.
-
-[Protobuf message](https://github.com/AspiraLimited/oddsmarket_client/blob/master/api/src/main/resources/oddsmarket-trading-dto.proto):
-
-
-```protobuf
-/**
- * Patch (diff, delta) message for event updates, containing modifications to event attributes and markets.
- */
-message EventPatch {
-  /**
-   * Unique identifier of the event.
-   */
-  uint64 eventId = 1;
-  /**
-   * Updated event attributes, if any.
-   * If updatedEventMetadata is not present, then the eventMetadata is not modified.
-   */
-  EventMetadata updatedEventMetadata = 2;
-  /**
-   * Updated live event attributes, if any.
-   * If updatedLiveEventInfo is not present, then the liveEventInfo is not modified.
-   */
-  LiveEventInfo updatedLiveEventInfo = 3;
-  /**
-   * List of updated markets.
-   * Markets are identified by their MarketKey.
-   * New markets should be added to the list, and existing markets should be replaced.
-   * If new market state comes with empty list of outcomes, then the market should be removed.
-   */
-  repeated MarketSnapshot updatedMarkets = 4;
-}
-```
-### EventsRemoved
-
-Events that have been removed are sent by the server in an EventsRemoved message.
-
-[Protobuf message](https://github.com/AspiraLimited/oddsmarket_client/blob/master/api/src/main/resources/oddsmarket-trading-dto.proto):
-
-
-```protobuf
-/**
- * Patch message for events removal.
- */
-message EventsRemoved {
-  /**
-   * Unique identifiers of the events to be removed.
-   */
-  repeated uint64 eventIds = 1;
-}
-```
-### Heartbeat
-
-The server sends a heartbeat message every second for live events and every 3 seconds for prematch events.
-This may be used for computing consumer lag.
-
-[Protobuf message](https://github.com/AspiraLimited/oddsmarket_client/blob/master/api/src/main/resources/oddsmarket-trading-dto.proto):
-
-
-```protobuf
-/**
- * Heartbeat message. Sent by the server every N milliseconds and may be used for computing consumer lag.
- */
-message Heartbeat {
-  /**
-   * Server timestamp in milliseconds since epoch.
-   */
-  uint64 serverTimestamp = 1;
-}
-```
-### ErrorMessage
-
-In case of errors, the server sends an ErrorMessage.
-
-[Protobuf message](https://github.com/AspiraLimited/oddsmarket_client/blob/master/api/src/main/resources/oddsmarket-trading-dto.proto):
-
-```protobuf
-/**
- * Error message. Sent by the server in case of an error.
- */
-message ErrorMessage {
-  /**
-   * Error code.
-   */
-  ErrorCode code = 1;
-  /**
-   * Error details.
-   */
-  string details = 2;
-}
+```json
+{ "errorMessage": { "code": "AUTHENTICATION_FAILED", "details": "Invalid apiKey" } }
 ```
 
-The typical WebSocket session workflow is explained in the diagram below:
+---
 
-[//]: # (sequenceDiagram)
+## Error handling
 
-[//]: # (participant Client)
+### HTTP upgrade
+If authentication fails, the HTTP request will **not** be upgraded to WebSocket and the server responds **401**.
 
-[//]: # (participant Server)
+### WebSocket close codes
 
-[//]: # ()
-[//]: # (    Client->>Server: Connect &#40;API key + params&#41;)
+| Code | Message | Meaning |
+|---:|---|---|
+| 1000 |  | Normal closure. |
+| 4000 | BAD REQUEST | The server could not parse the message or an unknown command was received. |
+| 4001 | AUTHENTICATION FAILED | Invalid `apiKey`. |
+| 4003 | SUBSCRIPTION FAILED | Invalid subscription. |
+| 4004 | SESSION NOT FOUND | Invalid `sessionId` on resume. |
+| 4005 | JSON ACCESS TIMEOUT | JSON mode was used for more than 5 minutes. |
 
-[//]: # (    activate Server)
 
-[//]: # (    )
-[//]: # (    Server-->>Client: SessionStart &#40;sessionId&#41;)
+---
 
-[//]: # (    )
-[//]: # (    loop Per Event Initialization)
+## High‑availability & best practices
 
-[//]: # (        Server-->>Client: EventSnapshot &#40;full state&#41;)
-
-[//]: # (        Client->>Server: Ack &#40;messageId&#41;)
-
-[//]: # (    end)
-
-[//]: # (    )
-[//]: # (    Server-->>Client: InitialSyncComplete)
-
-[//]: # (    )
-[//]: # (    loop Continuous Updates)
-
-[//]: # (        Server-->>Client: EventPatch &#40;delta&#41;)
-
-[//]: # (        Server-->>Client: EventsRemoved &#40;when needed&#41;)
-
-[//]: # (        Server-->>Client: Heartbeat &#40;regular interval&#41;)
-
-[//]: # (        Client->>Server: Ack &#40;messageId&#41;)
-
-[//]: # (    end)
-
-[//]: # (    )
-[//]: # (    Server-->>Client: ErrorMessage &#40;if error occurs&#41;)
-
-[//]: # (    deactivate Server)
-![trading-feed-diagram.svg](https://raw.githubusercontent.com/wiki/AspiraLimited/oddsmarket_client/api-v4/trading-feed-diagram.svg)
-
-## High‑Availability & Best Practices
 ### Dual‑endpoint strategy
-Two independent WS origins (wsapi1‑lv and wsapi2‑lv) are redeployed with a 2‑minute gap.
-Run two consumers:
-* **Primary** on one origin.
-* **Fallback** on the other.
+To ensure uninterrupted service during service redeployment or single (of two) server outage, client should implement failover switch strategy.
 
-Switch to the fallback when:
-* **Primary** is disconnected or lag > maxLag (4 s live / 10 s prematch), and
-* **Fallback** lag < maxLag ÷ 2.
+Each service server has direct sub-domain which are used for WS connections:
+
+Service  | Server 1                   | Server 2                   |
+|---|----------------------------|----------------------------|
+| **Live** - `api-lv.oddsmarket.org` | `wsapi1‑lv.oddsmarket.org` | `wsapi2‑lv.oddsmarket.org` | 
+| **Prematch** - `api-pr.oddsmarket.org` | `wsapi1‑pr.oddsmarket.org` | `wsapi2‑pr.oddsmarket.org` |
+
+Primary server should be chosen randomly when initiating new session.
+
+Redeployment restarts wsapi1-xx and wsapi2-xx with a two-minute gap. Client has two minutes to fetch 
+initial state from wsapi1-xx after wsapi1-xx restart to have both consumer instances in healthy state before wsapi2-xx restart initiated.
+Backend guarantees sending complete initial state in 2 minutes (prematch) or 30 seconds (live).
+
+**Failover rule:** switch to fallback when **primary** connection is disconnected _or_ its lag exceeds **maxLag** (4 s live / 10 s prematch), 
+**and** fallback lag < **maxLag / 2**.
 
 ### Outage playbook
 
+| Scenario                       | Client action |
+|--------------------------------|---|
+| Transient drop (< 3 s)         | Attempt **one** resume immediately. |
+| Short outage (< resume buffer) | Continue resume attempts every 1 s; if resume fails (4xxx), start a **new session**. |
+| Long outage                    | Stop accepting bets; consider deactivating live events after **30 s (live)** / **120 s (prematch)**. |
 
-| Scenario                 | Client action                                                                                |
-|--------------------------|----------------------------------------------------------------------------------------------|
-| Transient drop (< 3 s)   | Send one resume attempt immediately.                                                         |
-| Short outage (< buffer)  | Continue resume attempts every 1 s; if resume fails (4xxx) start new session.                |
-| Long outage              | Stop accepting bets; consider deactivating live events after 30 s (live) / 120 s (prematch). | 
+---
+
+## JSON test mode (manual/debugging only)
+Enable by adding `json=1` (or `true`) to the query string. Messages are then serialized to JSON. The session will be closed after **5 minutes** (close code **4005**). Do not use JSON for production consumption.
+
+---
+
+## Dictionaries & IDs
+Some fields reference public dictionaries:
+- **Regions:** https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-Countries-(API-v4)
+- **Market & bet type IDs:** https://github.com/AspiraLimited/oddsmarket_client/wiki/MarketAndBetType-dictionary-(API-v4)
+- **Parameters:** https://github.com/AspiraLimited/oddsmarket_client/wiki/MarketAndBetType-parameter-(API-v4)
+- **Period identifiers & names:** https://github.com/AspiraLimited/oddsmarket_client/wiki/Get-Period-Name-(API-v4)
+
+`rawEventId` and `rawOutcomeId` allow aligning entities with an external IDs origin when `rawIdOriginBookmakerId` is supplied. `rawOutcomeId` is unique **within the origin bookmaker’s event** and is only populated when `fillRawOutcomeId` is `true`/`1`.
+
+---
+
+## Sequence diagram
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant C as Client
+  participant S as Server
+
+  C->>S: Connect (apiKey + params)
+  S-->>C: SessionStart(sessionId)
+  loop Per Event Initialization
+    S-->>C: EventSnapshot(full state)
+    C->>S: Ack(messageId)
+  end
+  S-->>C: InitialSyncComplete
+  loop Continuous Updates
+    S-->>C: EventPatch(delta)
+    S-->>C: EventsRemoved(when needed)
+    S-->>C: Heartbeat(interval)
+    C->>S: Ack(messageId)
+  end
+  S-->>C: ErrorMessage(if any)
+```
+
+> SVG fallback: ![trading-feed-diagram.svg](https://raw.githubusercontent.com/wiki/AspiraLimited/oddsmarket_client/api-v4/trading-feed-diagram.svg)
+
+---
+
+## Proto schema
+The full schema is public here:
+- https://github.com/AspiraLimited/oddsmarket_client/blob/master/api/src/main/resources/oddsmarket-trading-dto.proto
+
+It defines all message types, keys, enums (e.g., `LiveMatchStatus`, `MarketGroup`, `ScoreType`), and error codes used in this API.
+
