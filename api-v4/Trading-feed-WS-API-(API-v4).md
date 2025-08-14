@@ -30,16 +30,16 @@ All parameters are supplied via the WebSocket URL query string. No additional �
 
 ## Connection parameters
 
-| Name | Type | Required | Description |
-|---|---|---------:|---|
-| `apiKey` | string |        ✅ | Your API key for authentication. |
-| `tradingFeedId` | integer |        ✅ | Identifier of the trading feed to subscribe to. |
-| `sportIds` | comma‑separated integers |          | Filter by sport IDs. Empty → all sports. |
-| `locales` | comma‑separated strings |          | ISO 639‑1 language codes to include localized titles (e.g., `en,es`). |
-| `rawIdOriginBookmakerId` | integer |          | Use IDs from this bookmaker as the origin for `rawEventId` / `rawOutcomeId`. |
-| `fillRawOutcomeId` | `"true" |     "1"` |  | Populate `rawOutcomeId` when origin bookmaker is set. |
-| `resumeBufferLimitSeconds` | integer (seconds) |          | Enables session resumption. If omitted or ≤ 0, resume is **disabled**. **Max:** 60 (live), 240 (prematch). |
-| `json` | `"true" |     "1"` |  | **JSON test mode.** Serializes messages to JSON for manual/debugging use; **max session: 5 minutes**. |
+| Name | Type          |   Required | Description |
+|---|---------------|-----------:|---|
+| `apiKey` | string        |          + | Your API key for authentication. |
+| `tradingFeedId` | integer       |          + | Identifier of the trading feed to subscribe to. |
+| `sportIds` | comma‑separated integers |            | Filter by sport IDs. Empty → all sports. |
+| `locales` | comma‑separated strings |            | ISO 639‑1 language codes to include localized titles (e.g., `en,es`). |
+| `rawIdOriginBookmakerId` | integer       |            | Use IDs from this bookmaker as the origin for `rawEventId` / `rawOutcomeId`. |
+| `fillRawOutcomeId` | `true` / `1`   |            |  | Populate `rawOutcomeId` when origin bookmaker is set. |
+| `resumeBufferLimitSeconds` | integer (seconds) |            | Enables session resumption. If omitted or ≤ 0, resume is **disabled**. **Max:** 60 (live), 240 (prematch). |
+| `json` | `true`/     `1` |            | **JSON test mode.** Serializes messages to JSON for manual/debugging use; **max session: 5 minutes**. |
 
 ### Examples
 - Subscribe to feed **123**, all sports:
