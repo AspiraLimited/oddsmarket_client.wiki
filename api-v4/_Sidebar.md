@@ -8,7 +8,7 @@
 
 [Trading feed WS API](Trading-feed-WS-API-(API-v4))
 
-[Event feed WS API](Events-feed-WS-API-(API-v4))
+[Events feed WS API](Events-feed-WS-API-(API-v4))
 
 ### REST APIs - Realtime data
 
