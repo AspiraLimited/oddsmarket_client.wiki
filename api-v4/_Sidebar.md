@@ -12,11 +12,11 @@
 
 ### Websocket APIs - Realtime data
 
-[Push contract (Odds and BookmakerEvents updates)](Push-contract-(Websocket-API-specification)-(API-v4))
+[Odds feed WS API](Odds-feed-WS-API-(API-v4))
 
 [Trading feed WS API](Trading-feed-WS-API-(API-v4))
 
-[Event Data WS API](Events-WebSocket-(API-v4))
+[Event feed WS API](Events-feed-WS-API-(API-v4))
 
 ### REST APIs - Realtime data
 
