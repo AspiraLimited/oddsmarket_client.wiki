@@ -1,6 +1,6 @@
 The **Trading feed WebSocket API** provides real‑time updates for odds and sports‑event attributes. 
 It is a push‑based stream: updates are delivered immediately as they occur.
-This API is intented for consuming synthetic Avgline-alike feeds.
+This API is intended for consuming synthetic Avgline-alike feeds.
 
 ---
 

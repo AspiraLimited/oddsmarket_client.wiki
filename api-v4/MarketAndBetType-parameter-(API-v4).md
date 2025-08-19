@@ -1,6 +1,6 @@
 The `MarketAndBetType` parameter is a float required for some parametrized markets. Examples of such markets include Totals, Spread, Correct Score, and Exact Goals.
 
-This document covers the logic of MarketAndBetType parameter usage on specific markets.
+This document covers the logic of MarketAndBetType parameter usage on specific markets. **Important:** Consumers need to handle different encoding methods for Exact Goals (negative encoding from Aug 1, 2024 onward) and Correct Score (negative encoding from Feb 1, 2025 onward) based on the timeline specified in each section.
 
 ## Spread markets
 
