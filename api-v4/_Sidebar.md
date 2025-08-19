@@ -1,11 +1,5 @@
 [Home](https://github.com/AspiraLimited/oddsmarket_client/wiki)
 
-[What's new in API v4 vs API v3](What's-new-(API-v4))
-
-### Integration examples
-
-[Java client](Java-client-integration-example-(API-v4))
-
 ## API Documentation
 
 ### Websocket APIs - Realtime data
@@ -67,6 +61,14 @@
 
 [Bookmakers](Get-Bookmakers-(API-v4))
 
+## Integration guidelines
+
+[Odds feed Java client](Java-client-integration-example-(API-v4))
+
+[Trading feed integration for accepting bets](Trading-feed-integration-for-accepting-bets-(API-v4))
+
+[Client implementation best practices](Client-implementation-best-practices-(API-v4))
+
 ## FAQ
 
 [How to check the connection using a browser?](How-to-check-the-connection-using-browser%3F-(API-v4))
@@ -75,10 +77,9 @@
 
 [Quick start: How to use our data?](How-to-use-our-data%3F-(API-v4))
 
-[Integration of APIs for accepting bets](Integration-of-APIs-for-accepting-bets-(API-v4))
-
 ## Other
 
 [Glossary and conventions](Glossary-and-conventions)
 
-[Client implementation best practices](Client-implementation-best-practices-(API-v4))
+[What's new in API v4 vs API v3](What's-new-(API-v4))
+
