@@ -10,8 +10,7 @@ Oddsmarket offers APIs that bookmakers can use for trading (accepting bets from 
 
 These APIs include:
 
-* realtime [Websocket Odds feed](Push-contract-(Websocket-API-specification)-(API-v4))
-* realtime [Websocket Events feed](Events-WebSocket-(API-v4))
+* realtime [Trading feed WS API](Trading-feed-WS-API-(API-v4))
 * [Settlement API](Settlements-(API-v4))
 * [Final Match Statuses API](Getting-Event-Final-Statuses-(API-v4))
 * [Final Match Scores API](Getting-Event-Final-Scores-(API-v4))
@@ -20,16 +19,10 @@ This document outlines high-level concepts of integration.
 
 ## Data-Ingestion Workflow
 
-1. **Connect** to both (live and prematch) Odds feeds.
-2. **Connect** to both (live and prematch) Events feed.
-3. **Wait** for the `initial_state_transferred` message on Odds feed.
-4. **Cache** everything you receive:
-    * Odds & markets → from the Odds feed.
-    * Event attributes (league, teams, start time, status) → from the Events feed.
-5. **Process incremental updates** in the order received.
-
-Use only the Odds feed for prices and the Events feed for metadata. Never expose an event referenced by the Odds feed if
-its eventId is not present in the Events feed.
+1. **Connect** to both (live and prematch) Trading feeds.
+2. **Wait** for the `InitialSyncComplete` message on Trading feed.
+3. **Cache** everything you receive.
+4. **Process incremental updates** in the order received.
 
 ## Event-Status Transitions
 
@@ -56,11 +49,13 @@ For the next **24 hours** once fully settled
 
 # Connection Resiliency
 
-1.  **Detect loss** of the Odds feed using PING/PONG commands.
+1.  **Detect loss** of the Trading feed using Heartbeat messages.
 
-2.  **Reconnect** immediately, but wait ≥ 1 second between attempts.
+2. **Try to resume session**, if successful - resume operations.
 
-3.  Upon the next `initial_state_transferred` message:
+3. **If resume failed, then reconnect** immediately, but wait ≥ 1 second between attempts.
+
+4. Upon the next `InitialSyncComplete` message:
 
     *   **Re-sync your cache**
 
