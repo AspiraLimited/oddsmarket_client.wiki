@@ -2,8 +2,6 @@
 
 [What's new in API v4 vs API v3](What's-new-(API-v4))
 
-[Quick start: How to use our data?](How-to-use-our-data%3F-(API-v4))
-
 ### Integration examples
 
 [Java client](Java-client-integration-example-(API-v4))
@@ -75,10 +73,12 @@
 
 [How do I know that the market is closed?](How-do-I-know-that-market-is-closed%3F-(API-v4))
 
+[Quick start: How to use our data?](How-to-use-our-data%3F-(API-v4))
+
+[Integration of APIs for accepting bets](Integration-of-APIs-for-accepting-bets-(API-v4))
+
 ## Other
 
 [Glossary and conventions](Glossary-and-conventions)
 
 [Client implementation best practices](Client-implementation-best-practices-(API-v4))
-
-[Integration of APIs for accepting bets](Integration-of-APIs-for-accepting-bets-(API-v4))
