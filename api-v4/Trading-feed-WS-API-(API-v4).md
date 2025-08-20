@@ -239,6 +239,8 @@ If authentication fails, the HTTP request will **not** be upgraded to WebSocket 
 | 4003 | SUBSCRIPTION FAILED | Invalid subscription. |
 | 4004 | SESSION NOT FOUND | Invalid `sessionId` on resume. |
 | 4005 | JSON ACCESS TIMEOUT | JSON mode was used for more than 5 minutes. |
+| 4006 | SLOW CONSUMER        | Client is not consuming messages fast enough to catch up with the feed.  |
+| 4007 | ACK NOT RECEIVED     | Client is not sending Ack messages                           |
 
 
 ---
