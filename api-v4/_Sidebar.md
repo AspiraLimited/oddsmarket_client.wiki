@@ -59,6 +59,8 @@
 
 [Players](Get-Players-(API-v4))
 
+[Teams](Teams-(API-v4))
+
 [Bookmakers](Get-Bookmakers-(API-v4))
 
 ## Integration guidelines
