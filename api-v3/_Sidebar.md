@@ -33,6 +33,8 @@
 
 [Players](Get-Players-(API-v3))
 
+[Teams](Teams-(API-v4))
+
 [Bookmakers](Get-Bookmakers-(API-v3))
 
 ## FAQ

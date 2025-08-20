@@ -4,8 +4,6 @@
 
   where `{eventIds}` is a comma-separated list of IDs
 
-EventId value should be taken from the BookmakerEvent.eventId field from the [websocket feed](Push-contract-(Websocket-API-specification)).
-
 2) Get an array of Event objects as a response.
 
 Query example:

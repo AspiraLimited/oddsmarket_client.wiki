@@ -189,7 +189,7 @@ in `bookmaker_events` and `outcomes` data
 messages. To reduce traffic, data in these messages is sent as arrays without field
 names, and `fields` message is here to map position in array to field name.
 
-If you don't use [Java client](Java-client-integration-example-(API-v4)), in your implementation
+If you don't use [Odds feed Java client](Odds-feed-Java-client-integration-example-(API-v4)), in your implementation
 you **MUST** tolerate changing the order of fields and adding new fields, because such
 non-breaking API changes will be performed without additional notice.
 

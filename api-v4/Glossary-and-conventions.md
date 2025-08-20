@@ -7,4 +7,4 @@ Business domain terms used in this documentation and for naming endpoints, comma
 
 **Bookmaker event** - sports event webpage on the website of the certain bookmaker
 
-**Event** - internal event
+**Event** - internal event (sports event)

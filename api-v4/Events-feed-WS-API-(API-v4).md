@@ -1,4 +1,4 @@
-Events WebSocket API provides real-time updates for events in our system. It's a push-based API, meaning that the server
+Events WebSocket API provides real-time updates for events metadata (no odds data) in our system. It's a push-based API, meaning that the server
 will send updates to the client as soon as they are available, without the client having to request them. The client can
 subscribe to events for specific sports, or events, or for all events in the system.
 

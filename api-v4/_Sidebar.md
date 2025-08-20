@@ -1,16 +1,17 @@
 [Home](https://github.com/AspiraLimited/oddsmarket_client/wiki)
 
-[What's new in API v4](What's-new-(API-v4))
+## API Documentation
 
-[Quick start: How to use our data?](How-to-use-our-data%3F-(API-v4))
+### Websocket APIs - Realtime data
 
-### Integration examples
+[Odds feed WS API](Odds-feed-WS-API-(API-v4))
 
-[Java client](Java-client-integration-example-(API-v4))
+[Trading feed WS API](Trading-feed-WS-API-(API-v4))
 
-## Documentation
+[Events feed WS API](Events-feed-WS-API-(API-v4))
 
-[Push contract (Odds and BookmakerEvents updates)](Push-contract-(Websocket-API-specification)-(API-v4))
+### REST APIs - Realtime data
+
 
 [Datahealth endpoint](Get-Data-Health-(API-v4))
 
@@ -18,13 +19,13 @@
 
 [Getting Odds By Bet ID](Getting-Odds-By-Bet-ID-(API-v4))
 
-[Event Results REST API](Get-Event-Results-(API-v4))
-
 [BetsProtector REST API](BetsProtector-API-(API-v4))
 
-[Event Data WS API](Events-WebSocket-(API-v4))
-
 [Odds Comparison REST API](Odds-Comparison-(API-v4))
+
+### REST APIs - Historical data
+
+[Event Results REST API](Get-Event-Results-(API-v4))
 
 [Settlements REST API](Settlements-(API-v4))
 
@@ -58,7 +59,17 @@
 
 [Players](Get-Players-(API-v4))
 
+[Teams](Teams-(API-v4))
+
 [Bookmakers](Get-Bookmakers-(API-v4))
+
+## Integration guidelines
+
+[Odds feed Java client](Java-client-integration-example-(API-v4))
+
+[Trading feed integration for accepting bets](Trading-feed-integration-for-accepting-bets-(API-v4))
+
+[Client implementation best practices](Client-implementation-best-practices-(API-v4))
 
 ## FAQ
 
@@ -66,10 +77,11 @@
 
 [How do I know that the market is closed?](How-do-I-know-that-market-is-closed%3F-(API-v4))
 
+[Quick start: How to use our data?](How-to-use-our-data%3F-(API-v4))
+
 ## Other
 
 [Glossary and conventions](Glossary-and-conventions)
 
-[Client implementation best practices](Client-implementation-best-practices-(API-v4))
+[What's new in API v4 vs API v3](What's-new-(API-v4))
 
-[Integration of APIs for accepting bets](Integration-of-APIs-for-accepting-bets-(API-v4))

@@ -1,3 +1,7 @@
+This endpoint deals with `marketAndBetTypeId` and `marketAndBetTypeParam`. For more information about these concepts, see the [MarketAndBetType dictionary](MarketAndBetType-dictionary-(API-v4)) and [MarketAndBetType parameter](MarketAndBetType-parameter-(API-v4)) documentation.
+
+**Note:** The response examples include comments in the format `// MarketCode(Parameter)` to help identify the specific market and bet type being referenced (e.g., `F2(2.5)` represents a specific formatted outcome).
+
 ## One direct opposite
 
 Get one direct opposite (marketAndBetTypeId, marketAndBetTypeParam) pair by given marketAndBetTypeId,

@@ -10,7 +10,7 @@ See [MarketsAndBetTypes dictionary documentation](MarketAndBetType-dictionary-(A
 
 <b>Step 2</b>
 
-Subscribe to the WebSocket feed:
+Subscribe to the Odds WS feed:
 
 Prematch events - `wss://api-pr.oddsmarket.org/v4/odds_ws`
 

@@ -7,7 +7,7 @@ provide information about:
 * the liquidity of the outcome on popular exchanges
 * the Avgline odds
 
-# Avgline odds retrieval
+## Avgline odds retrieval
 
 Oddsmarket calculates and provides feeds for a set of "Avgline" (Average Line)
 bookmakers. The odds in Avgline are calculated using odds of other bookmakers.
@@ -21,7 +21,7 @@ As well, it is possible to use IDs of other bookmaker, such as your own or your 
 
 **[Getting Avgline Odds By Foreign ID](Getting-Avgline-Odds-By-Foreign-ID-(API-v4))**
 
-# Other bookmakers odds retrieval
+## Other bookmakers odds retrieval
 
 Getting odds, arbs, average odds from specified bookies for a specific event and outcome
 identified by eventId and outcomeId of specific bookmaker.
