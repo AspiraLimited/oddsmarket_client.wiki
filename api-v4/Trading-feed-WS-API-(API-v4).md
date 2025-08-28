@@ -171,8 +171,8 @@ Signals that all initial snapshots for your subscription have been sent. Use it 
 Delta update for a previously sent event.
 
 **Apply rules**
-- If `updatedEventMetadata` is present → merge/replace corresponding attributes.
-- If `updatedLiveEventInfo` is present → merge/replace live attributes.
+- If `updatedEventMetadata` is present → replace eventMetaData with updatedEventMetadata.
+- If `updatedLiveEventInfo` is present → replace liveEventInfo with updatedLiveEventInfo.
 - For each `updatedMarkets` item:
     - Identify the market by its `marketKey`.
     - If the **outcomes list is empty**, **remove** the market.
