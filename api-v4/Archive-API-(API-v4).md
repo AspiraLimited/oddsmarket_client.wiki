@@ -521,7 +521,8 @@ GET /v4/archive/events/clv_by_foreign_ids?apiKey=YOUR_API_KEY&rawIdOriginBookmak
 | rawBetIds              | Outcome ID at the IDs origin bookmaker. Max `10000` IDs per request (*)         | VARCHAR[]                                     | Yes      |
 | bookmakerIds           | Filter results by bookmaker IDs. Max `10` bookmakers per request (*)            | SMALLINT[]                                    | Yes      |
 
-* If you need to fetch more than 10 bookmakers or more than 10000 outcomes, you should split requests into several parts.
+* If you need to fetch more than 10 bookmakers or more than 10000 outcomes, you should split requests into several
+  parts.
 
 ### Response
 
@@ -600,6 +601,8 @@ GET /v4/archive/events/clv_by_foreign_ids?apiKey=YOUR_API_KEY&rawIdOriginBookmak
   cannot be guaranteed. You should consider this when mapping your data or using these values in other API endpoints.
 * `rawBetId` may be absent in the response if the outcome does not exist in our system or if none of the specified
   bookmakers have data for this outcome.
+* If you need to get `eventId` and `betSpec` for a given `rawEventId` and `rawBetId` even if none of the specified
+  bookmakers have data for this outcome, you should add `rawIdOriginBookmakerId` to the `bookmakerIds` list.
 
 ### Response
 
