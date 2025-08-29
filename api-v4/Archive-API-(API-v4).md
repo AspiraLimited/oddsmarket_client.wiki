@@ -514,6 +514,20 @@ Updates are sorted by timestamp in ascending order.
 GET /v4/archive/events/clv_by_foreign_ids?apiKey=YOUR_API_KEY&rawIdOriginBookmakerId=1&rawEventId=E2423&rawBetIds=B34314&rawBetIds=B54314&bookmakerIds=2,3
 ```
 
+OR
+
+```http request
+POST /v4/archive/events/clv_by_foreign_ids?apiKey=YOUR_API_KEY
+Content-Type: application/json
+
+{
+  "rawIdOriginBookmakerId": 1,
+  "rawEventId": "E2423",
+  "rawBetIds": ["B34314", "B54314"],
+  "bookmakerIds": [2, 3]
+}
+```
+
 | Parameter              | Description                                                                     | [Type](https://mariadb.com/kb/en/data-types/) | Required |
 |------------------------|---------------------------------------------------------------------------------|-----------------------------------------------|----------|
 | rawIdOriginBookmakerId | [Bookmaker ID](Get-Bookmakers-(API-v4)) which is origin of rawEventId, rawBetId | SMALLINT                                      | Yes      |
