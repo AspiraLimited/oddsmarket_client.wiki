@@ -23,6 +23,7 @@ The endpoint accepts two combinations of parameters to identify the bookmaker ev
 either you provide the bookmakerEventID or the eventID and the bookmakerID.
 
 Params list for both combinations:
+
 **Resolving by bookmakerEventID**
 
 | Parameter        | Description        | [Type](https://mariadb.com/kb/en/data-types/) | Required |
