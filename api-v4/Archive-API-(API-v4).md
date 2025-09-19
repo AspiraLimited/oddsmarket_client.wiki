@@ -169,12 +169,12 @@ Root object is an [Single event](#Single-event-object) object.
 
 #### BookmakerEvent object
 
-| Field           | Description                                                                                                                                                 | [Type](https://mariadb.com/kb/en/data-types/) | Example |
-|-----------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------|---------|
-| id              | Bookmaker ID                                                                                                                                                | SMALLINT                                      | 1       |
-| rawId           | Unique identifier of event in a bookmaker system                                                                                                            | VARCHAR                                       | "123"   |
-| directLink      | Set of params and identifiers to reach an event in a bookmaker system. Should be parsed individually for every bookmaker. See [DirectLink](DirectLink) for details on formats and parsing. | VARCHAR                                       | "456"   |
-| VARCHAR                                       | "789"   |
+| Field      | Description                                                                                                                                                                                | [Type](https://mariadb.com/kb/en/data-types/) | Example |
+|------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------|---------|
+| id         | Bookmaker ID                                                                                                                                                                               | SMALLINT                                      | 1       |
+| rawId      | Unique identifier of event in a bookmaker system                                                                                                                                           | VARCHAR                                       | "123"   |
+| directLink | Set of params and identifiers to reach an event in a bookmaker system. Should be parsed individually for every bookmaker. See [DirectLink](DirectLink) for details on formats and parsing. | VARCHAR                                       | "456"   |
+| VARCHAR    | "789"                                                                                                                                                                                      |
 
 ## Get Multiple Events by IDs
 
@@ -328,8 +328,7 @@ GET /v4/archive/events/{eventId}/bet-specs?apiKey=YOUR_API_KEY&bookmakerIds=1,2
 > error response. This limitation can be extended by contacting your account manager.
 
 ```http request
-GET /v4/archive/events/{eventId}/timeline?apiKey=YOUR_API_KEY&bookmakerIds=1,2&betSpecs=20,2.75,1,0,0,0&
-    betSpecs=21,1.5,1,0,0,0
+GET /v4/archive/events/{eventId}/timeline?apiKey=YOUR_API_KEY&bookmakerIds=1,2&betSpecs=20,2.75,1,0,0,0&betSpecs=21,1.5,1,0,0,0
 ```
 
 | Parameter      | Description                                                                                                                  | [Type](https://mariadb.com/kb/en/data-types/) | Required |
@@ -505,3 +504,137 @@ Updates are sorted by timestamp in ascending order.
 | betSpec            | [BetSpec](#BetSpec-object) object                                                                 | [BetSpec](#BetSpec-object)                    |
 | koefUpdates        | List of \[timestamp, odds] pairs. The `0` odds value means that this outcome has been deactivated | [BIGINT, FLOAT][]                             |
 | marketDepthUpdates | List of \[timestamp, market depth] pairs                                                          | [BIGINT, FLOAT][]                             |
+
+## Get Closing Line Values (CLV) by Foreign IDs
+
+> **WARNING!** You can only send **5** requests at a time (concurrency limit). This limitation can be extended by
+> contacting your account manager.
+
+```http request
+GET /v4/archive/events/clv_by_foreign_ids?apiKey=YOUR_API_KEY&rawIdOriginBookmakerId=1&rawEventId=E2423&rawBetIds=B34314&rawBetIds=B54314&bookmakerIds=2,3
+```
+
+OR
+
+```http request
+POST /v4/archive/events/clv_by_foreign_ids?apiKey=YOUR_API_KEY
+Content-Type: application/json
+
+{
+  "rawIdOriginBookmakerId": 1,
+  "rawEventId": "E2423",
+  "rawBetIds": ["B34314", "B54314"],
+  "bookmakerIds": [2, 3]
+}
+```
+
+| Parameter              | Description                                                                     | [Type](https://mariadb.com/kb/en/data-types/) | Required |
+|------------------------|---------------------------------------------------------------------------------|-----------------------------------------------|----------|
+| rawIdOriginBookmakerId | [Bookmaker ID](Get-Bookmakers-(API-v4)) which is origin of rawEventId, rawBetId | SMALLINT                                      | Yes      |
+| rawEventId             | Event ID at the IDs origin bookmaker                                            | VARCHAR                                       | Yes      |
+| rawBetIds              | Outcome ID at the IDs origin bookmaker. Max `10000` IDs per request (*)         | VARCHAR[]                                     | Yes      |
+| bookmakerIds           | Filter results by bookmaker IDs. Max `10` bookmakers per request (*)            | SMALLINT[]                                    | Yes      |
+
+* If you need to fetch more than 10 bookmakers or more than 10000 outcomes, you should split requests into several
+  parts.
+
+### Response
+
+```json lines
+{
+  "B34314": {
+    "bookmakers": {
+      "2": {
+        "eventId": 71230521,
+        "betSpec": {
+          "marketAndBetTypeId": 11,
+          "marketAndBetTypeParam": 0.0,
+          "periodIdentifier": 0,
+          "lay": false,
+          "playerId1": 0,
+          "playerId2": 0
+        },
+        "lastKnownOdds": 1.031,
+        "status": "DEACTIVATED",
+        "lastModifiedAt": 1755962860962
+      },
+      "3": {
+        "eventId": 71230521,
+        "betSpec": {
+          "marketAndBetTypeId": 11,
+          "marketAndBetTypeParam": 0.0,
+          "periodIdentifier": 0,
+          "lay": false,
+          "playerId1": 0,
+          "playerId2": 0
+        },
+        "lastKnownOdds": 1.04,
+        "status": "DEACTIVATED",
+        "lastModifiedAt": 1755962856927
+      }
+    }
+  },
+  "B54314": {
+    "bookmakers": {
+      "2": {
+        "eventId": 71230521,
+        "betSpec": {
+          "marketAndBetTypeId": 12,
+          "marketAndBetTypeParam": 0.0,
+          "periodIdentifier": 0,
+          "lay": false,
+          "playerId1": 0,
+          "playerId2": 0
+        },
+        "lastKnownOdds": 12.0,
+        "status": "DEACTIVATED",
+        "lastModifiedAt": 1755962860962
+      },
+      "3": {
+        "eventId": 71230521,
+        "betSpec": {
+          "marketAndBetTypeId": 12,
+          "marketAndBetTypeParam": 0.0,
+          "periodIdentifier": 0,
+          "lay": false,
+          "playerId1": 0,
+          "playerId2": 0
+        },
+        "lastKnownOdds": 9.5,
+        "status": "DEACTIVATED",
+        "lastModifiedAt": 1755962856927
+      }
+    }
+  }
+}
+```
+
+**Important notes:**
+
+* In most cases `eventId` and `betSpec` are the same for all bookmakers for a given `rawEventId` and `rawBetId`, but it
+  cannot be guaranteed. You should consider this when mapping your data or using these values in other API endpoints.
+* `rawBetId` may be absent in the response if the outcome does not exist in our system or if none of the specified
+  bookmakers have data for this outcome.
+* If you need to get `eventId` and `betSpec` for a given `rawEventId` and `rawBetId` even if none of the specified
+  bookmakers have data for this outcome, you should add `rawIdOriginBookmakerId` to the `bookmakerIds` list.
+
+### Response
+
+| Field       | Description                                                  | [Type](https://mariadb.com/kb/en/data-types/)        |
+|-------------|--------------------------------------------------------------|------------------------------------------------------|
+| root object | Map from rawBetId to [OutcomeCLV](#OutcomeCLV-object) object | Map from VARCHAR to [OutcomeCLV](#OutcomeCLV-object) |
+
+#### OutcomeCLV object
+
+| Field      | Description                                                                        | [Type](https://mariadb.com/kb/en/data-types/)                           |
+|------------|------------------------------------------------------------------------------------|-------------------------------------------------------------------------|
+| bookmakers | Map from bookmaker ID to [BookmakerOutcomeCLV](#BookmakerOutcomeCLV-object) object | Map from SMALLINT to [BookmakerOutcomeCLV](#BookmakerOutcomeCLV-object) |
+
+#### BookmakerOutcomeCLV object
+
+| Field          | Description                                 | [Type](https://mariadb.com/kb/en/data-types/) |
+|----------------|---------------------------------------------|-----------------------------------------------|
+| eventId        | Event ID in our system                      | BIGINT                                        |
+| betSpec        | [BetSpec](#BetSpec-object) object           | [BetSpec](#BetSpec-object)                    |
+| lastKnownOdds  | Last known odds value                       | FLOAT                                         |
+| lastModifiedAt | Last odds modification time in milliseconds | BIGINT                                        |

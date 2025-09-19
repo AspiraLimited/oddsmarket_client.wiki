@@ -10,6 +10,8 @@
 
 [Events feed WS API](Events-feed-WS-API-(API-v4))
 
+[Feed Snapshots REST API](Feed-Snapshots-Endpoint-(API-v4))
+
 ### REST APIs - Realtime data
 
 
