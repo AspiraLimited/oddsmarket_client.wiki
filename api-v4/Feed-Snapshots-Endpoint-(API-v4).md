@@ -31,7 +31,7 @@ Params list for both combinations:
 | bookmakerEventId | Bookmaker event ID | BIGINT                                        | YES      |
 
 ```http request
-GET /v4/snapshots/event?apiKey={{YOUR_API_KEY}}&eventId=123456789&bookmakerId=1
+GET /v4/snapshots/event?apiKey={{YOUR_API_KEY}}&bookmakerEventId=123456789
 ```
 
 **Resolving by eventId and bookmakerId**
@@ -41,8 +41,9 @@ GET /v4/snapshots/event?apiKey={{YOUR_API_KEY}}&eventId=123456789&bookmakerId=1
 | eventId          | Event ID (id of event in our system) | BIGINT                                        | YES      |
 | bookmakerId      | Bookmaker ID                         | SMALLINT                                      | YES      |
 
+
 ```http request
-GET /v4/snapshots/event?apiKey={{YOUR_API_KEY}}&bookmakerEventId=123456789
+GET /v4/snapshots/event?apiKey={{YOUR_API_KEY}}&eventId=123456789&bookmakerId=1
 ```
 
 ## Response
