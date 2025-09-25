@@ -38,7 +38,6 @@ GET /v4/snapshots/event?apiKey={{YOUR_API_KEY}}&eventId=123456789&bookmakerId=1
 
 | Parameter        | Description                          | [Type](https://mariadb.com/kb/en/data-types/) | Required |
 |------------------|--------------------------------------|-----------------------------------------------|----------|
-| bookmakerEventId | Bookmaker event ID                   | BIGINT                                        | YES      |
 | eventId          | Event ID (id of event in our system) | BIGINT                                        | YES      |
 | bookmakerId      | Bookmaker ID                         | SMALLINT                                      | YES      |
 
