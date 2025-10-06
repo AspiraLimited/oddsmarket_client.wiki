@@ -394,3 +394,9 @@ Example:
     }
 }
 ```
+
+### State verification
+
+You may want to check from time to time if your internal state is up to date and matches with the internal state in our system.
+For this purpose [Feed Snapshots REST API](Feed-Snapshots-Endpoint-(API-v4)) was created. You can get a current state of event
+an event in our system and compare it with your internal state to make sure everything is in sync.
