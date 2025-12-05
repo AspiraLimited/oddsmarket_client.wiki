@@ -88,39 +88,89 @@ POST /v4/final-scores/batch/poll?apiKey=YOUR_API_KEY
 
 ### ScoreType
 
-| Type            | Description                  |
-|-----------------|------------------------------|
-| MAIN            | Main score                   |
-| CORNERS         | Corners score                |
-| YELLOW_CARDS    | Yellow cards score           |
-| RED_CARDS       | Red cards score              |
-| PENALTY         | Penalty score                |
-| SUBSTITUTION    | Substitution score           |
-| SHOTS_ON_GOAL   | Shots on goal score          |
-| FOULS           | Fouls score                  |
-| OFFSIDE         | Offside score                |
-| BALL_POSSESSION | Ball possession score        |
-| CARDS           | Cards score                  |
-| BOOKING_POINTS  | Booking points score         |
-| ACE             | Ace score                    |
-| DOUBLE_FAULT    | Double fault score           |
-| FIRST_SERVE_PCT | First serve percentage score |
-| THREE_POINTS    | Three points score           |
-| REBOUNDS        | Rebounds score               |
-| ASSISTS         | Assists score                |
-| KILLS           | Kills score                  |
-| BARONS          | Barons score                 |
-| INHIBITORS      | Inhibitors score             |
-| DRAGONS         | Dragons score                |
-| TOWERS          | Towers score                 |
-| ROSHANS         | Roshans score                |
-| BARRACKS        | Barracks score               |
-| TOUCHDOWN       | Touchdown score              |
-| FIELD_GOALS     | Field goals score            |
-| HITS            | Hits score                   |
-| ERRORS          | Errors score                 |
-| SIXES           | Sixes score                  |
-| FOURS           | Fours score                  |
-| THROW_INS       | Throw ins score              |
-| TOSS            | Toss score                   |
-| WICKETS         | Wickets score                |
+| Type                     | Description                                                                                                                                                                              |
+|--------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| MAIN                     | Main match score                                                                                                                                                                         |
+| CORNERS                  | Number of corner kicks                                                                                                                                                                   |
+| YELLOW_CARDS             | Yellow cards count, second yellow excluded                                                                                                                                               |
+| RED_CARDS                | Red cards count                                                                                                                                                                          |
+| PENALTY                  | Number of penalties awarded during match (periodIdentifier = 0) or extra time (periodIdentifier = -4). Penalties used to decide winner go to ScoreType = MAIN with periodIdentifier = -5 |
+| SUBSTITUTION             | Player substitutions made                                                                                                                                                                |
+| SHOTS_ON_GOAL            | Shots on target count                                                                                                                                                                    |
+| FOULS                    | Committed fouls                                                                                                                                                                          |
+| OFFSIDE                  | Offside calls count                                                                                                                                                                      |
+| BALL_POSSESSION          | Ball possession percentage                                                                                                                                                               |
+| CARDS                    | YC = 1 pt, RC = 2 pts, second YC excluded                                                                                                                                                |
+| BOOKING_POINTS           | YC = 10 pts, RC = 25 pts, second YC not counted twice                                                                                                                                    |
+| ACE                      | Aces served                                                                                                                                                                              |
+| DOUBLE_FAULT             | Double faults committed                                                                                                                                                                  |
+| FIRST_SERVE_PCT          | First serve percentage                                                                                                                                                                   |
+| THREE_POINTS             | Three-point shots made                                                                                                                                                                   |
+| REBOUNDS                 | Total rebounds made                                                                                                                                                                      |
+| ASSISTS                  | Assists recorded                                                                                                                                                                         |
+| KILLS                    | Enemy eliminations                                                                                                                                                                       |
+| BARONS                   | Number of Barons killed                                                                                                                                                                  |
+| INHIBITORS               | Inhibitors destroyed                                                                                                                                                                     |
+| DRAGONS                  | Number of Dragons killed                                                                                                                                                                 |
+| TOWERS                   | Towers destroyed                                                                                                                                                                         |
+| ROSHANS                  | Number of Roshans killed                                                                                                                                                                 |
+| BARRACKS                 | Barracks destroyed                                                                                                                                                                       |
+| TOUCHDOWN                | Touchdowns scored                                                                                                                                                                        |
+| FIELD_GOALS              | Field goals scored                                                                                                                                                                       |
+| HITS                     | Hits made                                                                                                                                                                                |
+| ERRORS                   | Count of mistakes                                                                                                                                                                        |
+| SIXES                    | Deliveries hit for six runs                                                                                                                                                              |
+| FOURS                    | Deliveries hit for four runs                                                                                                                                                             |
+| THROW_INS                | Throw-ins taken                                                                                                                                                                          |
+| TOSS                     | Toss result                                                                                                                                                                              |
+| WICKETS                  | Wickets lost                                                                                                                                                                             |
+| TO_QUALIFY               | Qualified to next round                                                                                                                                                                  |
+| SHOTS_ALL                | All shots made                                                                                                                                                                           |
+| SAVES                    | Goalkeeper saves count                                                                                                                                                                   |
+| PASSES_COMPLETED         | Completed passes count                                                                                                                                                                   |
+| BLOCK_SHOTS              | Blocked shots count                                                                                                                                                                      |
+| TURNOVERS                | Turnovers count                                                                                                                                                                          |
+| BLOCKS                   | Number of blocks made                                                                                                                                                                    ||
+| STEALS                   | Number of steals made                                                                                                                                                                    |
+| DURATION                 | Map or game duration (minutes)                                                                                                                                                           |
+| TRIES                    | Tries scored                                                                                                                                                                             |
+| HITS_SINGLE              | Singles hit count (1B)                                                                                                                                                                   |
+| HITS_DOUBLE              | Doubles hit count (2B)                                                                                                                                                                   |
+| HITS_TRIPLE              | Triples hit count (3B)                                                                                                                                                                   |
+| HOMERUN                  | Home runs scored (HR)                                                                                                                                                                    |
+| TOTAL_BASES              | Total bases count (TB)                                                                                                                                                                   |
+| STOLEN_BASES             | Stolen bases count (SB)                                                                                                                                                                  |
+| WALKS                    | Walks count                                                                                                                                                                              |
+| WALKS_ALLOWED            | Walks allowed count                                                                                                                                                                      |
+| STRIKEOUTS               | Strikeouts count (SO)                                                                                                                                                                    |
+| STRIKEOUTS_PITCHED       | Strikeouts pitched count (K)                                                                                                                                                             |
+| EARNED_RUNS              | Earned runs count (ER)                                                                                                                                                                   |
+| HITS_ALLOWED             | Hits allowed count                                                                                                                                                                       |
+| OUTS                     | Outs count                                                                                                                                                                               |
+| RBI                      | RBIs (Runs batted in) count                                                                                                                                                              |
+| HITS_RUNS_RBI            | Hits, runs, RBIs total                                                                                                                                                                   |
+| PASSING_TD               | Passing touchdowns count                                                                                                                                                                 |
+| RUSHING_TD               | Rushing touchdowns count                                                                                                                                                                 |
+| RECEIVING_TD             | Receiving touchdowns count                                                                                                                                                               |
+| PASSING_YARDS            | Passing yards gained                                                                                                                                                                     |
+| RUSHING_YARDS            | Rushing yards gained                                                                                                                                                                     |
+| RECEIVING_YARDS          | Receiving yards gained                                                                                                                                                                   |
+| RECEPTIONS               | Receptions count (catches)                                                                                                                                                               |
+| PASSING_ATTEMPTS         | Passing attempts count                                                                                                                                                                   |
+| PASSING_COMPLETIONS      | Completed passes count                                                                                                                                                                   |
+| RUSHING_ATTEMPTS         | Rushing attempts count                                                                                                                                                                   |
+| INTERCEPTIONS_THROWN     | Interceptions thrown count                                                                                                                                                               |
+| INTERCEPTIONS_DEFENSIVE  | Defensive interceptions count                                                                                                                                                            |
+| RECEIVING_RUSHING_YARDS  | Receiving + rushing yards total                                                                                                                                                          |
+| RUSHING_PASSING_YARDS    | Rushing + passing yards total                                                                                                                                                            |
+| PASSING_COMPLETION_YARDS | Yards from completed passes                                                                                                                                                              |
+| RECEPTION_YARDS          | Yards gained per reception                                                                                                                                                               |
+| TACKLES                  | Tackles count                                                                                                                                                                            |
+| DEFENSIVE_ASSISTS        | Defensive assists count                                                                                                                                                                  |
+| TACKLES_ASSISTS          | Tackles + assists count                                                                                                                                                                  |
+| KICKING                  | Kicking points count (FG + PAT)                                                                                                                                                          |
+| SACKS                    | Quarterback sacks count                                                                                                                                                                  |
+| TOUCHDOWN_YARDS          | Touchdown yards distance                                                                                                                                                                 |
+| FIELD_GOALS_YARDS        | Field goal yards distance                                                                                                                                                                |
+| PUNTS                    | Punts count                                                                                                                                                                              |
+| DOWNS                    | Downs achieved count                                                                                                                                                                     |
