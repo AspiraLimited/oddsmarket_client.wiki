@@ -632,9 +632,139 @@ Content-Type: application/json
 
 #### BookmakerOutcomeCLV object
 
-| Field          | Description                                 | [Type](https://mariadb.com/kb/en/data-types/) |
-|----------------|---------------------------------------------|-----------------------------------------------|
-| eventId        | Event ID in our system                      | BIGINT                                        |
-| betSpec        | [BetSpec](#BetSpec-object) object           | [BetSpec](#BetSpec-object)                    |
-| lastKnownOdds  | Last known odds value                       | FLOAT                                         |
-| lastModifiedAt | Last odds modification time in milliseconds | BIGINT                                        |
+| Field         | Description                       | [Type](https://mariadb.com/kb/en/data-types/)            |
+|---------------|-----------------------------------|----------------------------------------------------------|
+| eventId       | Event ID in our system            | BIGINT                                                   |
+| betSpec       | [BetSpec](#BetSpec-object) object | [BetSpec](#BetSpec-object)                               |
+| lastKnownOdds | Last known odds value             | FLOAT                                                    |
+| status        | Last known odds status            | Enumeration of (ACTIVE,DEACTIVATED,EXPIRED,UNRECOGNIZED) |
+
+| lastModifiedAt | Last odds modification time in milliseconds | BIGINT |
+
+## Get Opposite/Multi-Opposite Closing Line Values (CLV) by Foreign IDs
+
+> **WARNING!** You can only send **5** requests at a time (concurrency limit). This limitation can be extended by
+> contacting your account manager.
+
+```http request
+GET /v4/archive/events/clv_multi_opposite_by_foreign_ids?apiKey=YOUR_API_KEY&rawIdOriginBookmakerId=193&
+        rawEventId=BG-2475377&rawBetIds=BG-191941866:W2-1&bookmakerIds=335
+```
+
+OR
+
+```http request
+POST /v4/archive/events/clv_multi_opposite_by_foreign_ids?apiKey=YOUR_API_KEY
+Content-Type: application/json
+
+{
+  "rawIdOriginBookmakerId": 193,
+  "rawEventId": "BG-2475377",
+  "rawBetIds": ["BG-191941866:W2-1"],
+  "bookmakerIds": [335]
+}
+```
+
+| Parameter              | Description                                                                     | [Type](https://mariadb.com/kb/en/data-types/) | Required |
+|------------------------|---------------------------------------------------------------------------------|-----------------------------------------------|----------|
+| rawIdOriginBookmakerId | [Bookmaker ID](Get-Bookmakers-(API-v4)) which is origin of rawEventId, rawBetId | SMALLINT                                      | Yes      |
+| rawEventId             | Event ID at the IDs origin bookmaker                                            | VARCHAR                                       | Yes      |
+| rawBetIds              | Outcome ID at the IDs origin bookmaker. Max `10000` IDs per request (*)         | VARCHAR[]                                     | Yes      |
+| bookmakerIds           | Filter results by bookmaker IDs. Max `10` bookmakers per request (*)            | SMALLINT[]                                    | Yes      |
+
+* If you need to fetch more than 10 bookmakers or more than 10000 outcomes, you should split requests into several
+  parts.
+
+### Response
+
+```json lines
+{
+  "BG-191941866:W2-1": {
+    "bookmakers": {
+      "335": {
+        "eventId": 410062937,
+        "odds": {
+          "betSpec": {
+            "marketAndBetType": 11,
+            "marketAndBetTypeParam": 0.0,
+            "periodIdentifier": 1,
+            "isLay": false,
+            "playerId1": 0,
+            "playerId2": 0
+          },
+          "lastKnownOdds": 2.472,
+          "status": "DEACTIVATED",
+          "lastModifiedAt": 1766956393409
+        },
+        "oddsMultiOpposite": [
+          {
+            "betSpec": {
+              "marketAndBetType": 13,
+              "marketAndBetTypeParam": 0.0,
+              "periodIdentifier": 1,
+              "isLay": false,
+              "playerId1": 0,
+              "playerId2": 0
+            },
+            "lastKnownOdds": 2.811,
+            "status": "DEACTIVATED",
+            "lastModifiedAt": 1766956393409
+          },
+          {
+            "betSpec": {
+              "marketAndBetType": 12,
+              "marketAndBetTypeParam": 0.0,
+              "periodIdentifier": 1,
+              "isLay": false,
+              "playerId1": 0,
+              "playerId2": 0
+            },
+            "lastKnownOdds": 4.17,
+            "status": "DEACTIVATED",
+            "lastModifiedAt": 1766956393409
+          }
+        ]
+      }
+    }
+  }
+}
+```
+
+**Important notes:**
+
+* In most cases `eventId` and `betSpec` are the same for all bookmakers for a given `rawEventId` and `rawBetId`, but it
+  cannot be guaranteed. You should consider this when mapping your data or using these values in other API endpoints.
+* `rawBetId` may be absent in the response if the outcome does not exist in our system or if none of the specified
+  bookmakers have data for this outcome.
+* If you need to get `eventId` and `betSpec` for a given `rawEventId` and `rawBetId` even if none of the specified
+  bookmakers have data for this outcome, you should add `rawIdOriginBookmakerId` to the `bookmakerIds` list.
+
+### Response
+
+| Field       | Description                                                                            | [Type](https://mariadb.com/kb/en/data-types/)                                  |
+|-------------|----------------------------------------------------------------------------------------|--------------------------------------------------------------------------------|
+| root object | Map from rawBetId to [OutcomeCLVMultiOpposite](#OutcomeCLVMultiOpposite-object) object | Map from VARCHAR to [OutcomeCLVMultiOpposite](#OutcomeCLVMultiOpposite-object) |
+
+#### OutcomeCLVMultiOpposite object
+
+| Field      | Description                                                                                                  | [Type](https://mariadb.com/kb/en/data-types/)                                                     |
+|------------|--------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
+| bookmakers | Map from bookmaker ID to [BookmakerOutcomeCLVMultiOpposite](#BookmakerOutcomeCLVMultiOpposite-object) object | Map from SMALLINT to [BookmakerOutcomeCLVMultiOpposite](#BookmakerOutcomeCLVMultiOpposite-object) |
+
+#### BookmakerOutcomeCLVMultiOpposite object
+
+| Field             | Description                                                                                 | [Type](https://mariadb.com/kb/en/data-types/) |
+|-------------------|---------------------------------------------------------------------------------------------|-----------------------------------------------|
+| eventId           | Event ID in our system                                                                      | BIGINT                                        |
+| odds              | Direct odds data [BetData](#BetData-object) object                                          | [BetData](#BetData-object)                    |
+| oddsOpposite      | Opposite odds (if applicable) data [BetData](#BetData-object) object                        | [BetData](#BetData-object)                    |
+| oddsMultiOpposite | Array of [BetData](#BetData-object) objects that represents all opposite outcomes odds data | Array of [BetData](#BetData-object)           |
+
+#### BetData object
+
+| Field          | Description                                 | [Type](https://mariadb.com/kb/en/data-types/)            |
+|----------------|---------------------------------------------|----------------------------------------------------------|
+| betSpec        | [BetSpec](#BetSpec-object) object           | [BetSpec](#BetSpec-object)                               |
+| lastKnownOdds  | Last known odds value                       | FLOAT                                                    |
+| status         | Last known odds status                      | Enumeration of (ACTIVE,DEACTIVATED,EXPIRED,UNRECOGNIZED) |
+| lastModifiedAt | Last odds modification time in milliseconds | BIGINT                                                   |
