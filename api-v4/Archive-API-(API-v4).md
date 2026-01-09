@@ -646,8 +646,7 @@ Content-Type: application/json
 > contacting your account manager.
 
 ```http request
-GET /v4/archive/events/clv_multi_opposite_by_foreign_ids?apiKey=YOUR_API_KEY&rawIdOriginBookmakerId=193&
-        rawEventId=BG-2475377&rawBetIds=BG-191941866:W2-1&bookmakerIds=335
+GET /v4/archive/events/clv_multi_opposite_by_foreign_ids?apiKey=YOUR_API_KEY&rawIdOriginBookmakerId=193&rawEventId=BG-2475377&rawBetIds=BG-191941866:W2-1&bookmakerIds=335
 ```
 
 OR
