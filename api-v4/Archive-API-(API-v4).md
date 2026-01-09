@@ -632,14 +632,13 @@ Content-Type: application/json
 
 #### BookmakerOutcomeCLV object
 
-| Field         | Description                       | [Type](https://mariadb.com/kb/en/data-types/)            |
-|---------------|-----------------------------------|----------------------------------------------------------|
-| eventId       | Event ID in our system            | BIGINT                                                   |
-| betSpec       | [BetSpec](#BetSpec-object) object | [BetSpec](#BetSpec-object)                               |
-| lastKnownOdds | Last known odds value             | FLOAT                                                    |
-| status        | Last known odds status            | Enumeration of (ACTIVE,DEACTIVATED,EXPIRED,UNRECOGNIZED) |
-
-| lastModifiedAt | Last odds modification time in milliseconds | BIGINT |
+| Field          | Description                                 | [Type](https://mariadb.com/kb/en/data-types/)                    |
+|----------------|---------------------------------------------|------------------------------------------------------------------|
+| eventId        | Event ID in our system                      | BIGINT                                                           |
+| betSpec        | [BetSpec](#BetSpec-object) object           | [BetSpec](#BetSpec-object)                                       |
+| lastKnownOdds  | Last known odds value                       | FLOAT                                                            |
+| status         | Last known odds status                      | Enumeration of (`ACTIVE`,`DEACTIVATED`,`EXPIRED`,`UNRECOGNIZED`) |
+| lastModifiedAt | Last odds modification time in milliseconds | BIGINT                                                           |
 
 ## Get Opposite/Multi-Opposite Closing Line Values (CLV) by Foreign IDs
 
@@ -762,9 +761,9 @@ Content-Type: application/json
 
 #### BetData object
 
-| Field          | Description                                 | [Type](https://mariadb.com/kb/en/data-types/)            |
-|----------------|---------------------------------------------|----------------------------------------------------------|
-| betSpec        | [BetSpec](#BetSpec-object) object           | [BetSpec](#BetSpec-object)                               |
-| lastKnownOdds  | Last known odds value                       | FLOAT                                                    |
-| status         | Last known odds status                      | Enumeration of (ACTIVE,DEACTIVATED,EXPIRED,UNRECOGNIZED) |
-| lastModifiedAt | Last odds modification time in milliseconds | BIGINT                                                   |
+| Field          | Description                                 | [Type](https://mariadb.com/kb/en/data-types/)                    |
+|----------------|---------------------------------------------|------------------------------------------------------------------|
+| betSpec        | [BetSpec](#BetSpec-object) object           | [BetSpec](#BetSpec-object)                                       |
+| lastKnownOdds  | Last known odds value                       | FLOAT                                                            |
+| status         | Last known odds status                      | Enumeration of (`ACTIVE`,`DEACTIVATED`,`EXPIRED`,`UNRECOGNIZED`) |
+| lastModifiedAt | Last odds modification time in milliseconds | BIGINT                                                           |
