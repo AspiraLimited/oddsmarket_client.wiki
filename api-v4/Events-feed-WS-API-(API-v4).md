@@ -269,8 +269,8 @@ Event players were updated (added or removed players).
   "type": "EVENT_PLAYERS",
   "data": [
     53936946,
-    [[1001, "Player 1", true]],
-    [1002]
+    [[1001, "Player 1", true], [1002, "Player 2", null]],
+    [1003]
   ]
 }
 ```
@@ -282,9 +282,10 @@ For example, the final object for the above message will be:
 {
   "eventId": 53936946,
   "players": [
-    { "id": 1001, "name": "Player 1", "isHome": true }
+    { "id": 1001, "name": "Player 1", "isHome": true },
+    { "id": 1002, "name": "Player 1", "isHome": null }
   ],
-  "removedPlayers": [1002]
+  "removedPlayers": [1003]
 }
 ```
 
