@@ -283,7 +283,7 @@ For example, the final object for the above message will be:
   "eventId": 53936946,
   "players": [
     { "id": 1001, "name": "Player 1", "isHome": true },
-    { "id": 1002, "name": "Player 1", "isHome": null }
+    { "id": 1002, "name": "Player 2", "isHome": null }
   ],
   "removedPlayers": [1003]
 }
