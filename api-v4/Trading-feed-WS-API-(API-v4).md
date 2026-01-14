@@ -30,17 +30,17 @@ All parameters are supplied via the WebSocket URL query string. No additional �
 
 ## Connection parameters
 
-| Name                       | Type          |   Required    | Description                                                                                                                                                      |
-|----------------------------|---------------|:-------------:|------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `apiKey`                   | string        |       +       | Your API key for authentication.                                                                                                                                 |
-| `tradingFeedId`            | integer       |       +       | Identifier of the trading feed to subscribe to.                                                                                                                  |
-| `sportIds`                 | comma‑separated integers |               | Filter by sport IDs. Empty → all sports.                                                                                                                         |
-| `locales`                  | comma‑separated strings |               | ISO 639‑1 language codes to include localized titles (e.g., `en,es`).                                                                                            |
-| `rawIdOriginBookmakerId`   | integer       |               | Use IDs from this bookmaker as the origin for `rawEventId` / `rawOutcomeId`.                                                                                     |
-| `fillRawOutcomeId`         | `false` / `0` / `true` / `1`   |               | Populate `rawOutcomeId` when origin bookmaker is set.                                                                                                            |
-| `fillDirectLink`           | `false` / `0` / `true` / `1`   |               | Populate `directLink` for EventMetaData and OutcomeData.                                                                                                         |
-| `resumeBufferLimitSeconds` | integer (seconds) |               | Max buffer size for storing pending session messages. Enables session resumption. If omitted or ≤ 0, resume is **disabled**. **Max:** 60 (live), 240 (prematch). |
-| `json`                     | `false` / `0` / `true` / `1` |               | **JSON test mode.** Serializes messages to JSON for manual/debugging use; **max session: 5 minutes**.                                                            |
+| Name                       | Type                         | Required | Description                                                                                                                                                      |
+|----------------------------|------------------------------|:--------:|------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `apiKey`                   | string                       |    +     | Your API key for authentication.                                                                                                                                 |
+| `tradingFeedId`            | integer                      |    +     | Identifier of the trading feed to subscribe to.                                                                                                                  |
+| `sportIds`                 | comma‑separated integers     |          | Filter by sport IDs. Empty → all sports.                                                                                                                         |
+| `locales`                  | comma‑separated strings      |          | ISO 639‑1 language codes to include localized titles (e.g., `en,es`).                                                                                            |
+| `rawIdOriginBookmakerId`   | integer                      |          | Use IDs from this bookmaker as the origin for `rawEventId` / `rawOutcomeId`.                                                                                     |
+| `fillRawOutcomeId`         | `false` / `0` / `true` / `1` |          | Populate `rawOutcomeId` when origin bookmaker is set.                                                                                                            |
+| `fillDirectLink`           | `false` / `0` / `true` / `1` |          | Populate `directLink` for EventMetaData and OutcomeData.                                                                                                         |
+| `resumeBufferLimitSeconds` | integer (seconds)            |          | Max buffer size for storing pending session messages. Enables session resumption. If omitted or ≤ 0, resume is **disabled**. **Max:** 60 (live), 240 (prematch). |
+| `json`                     | `false` / `0` / `true` / `1` |          | **JSON test mode.** Serializes messages to JSON for manual/debugging use; **max session: 5 minutes**.                                                            |
 
 ### Examples
 - Subscribe to feed **123**, all sports:
@@ -156,6 +156,13 @@ Full initial state for an event (match) including metadata, optional live info, 
           }
         ]
       }
+    ],
+    "players": [
+      {
+        "player": { "id": 1001, "names": [{ "languageIso2Code": "en", "name": "Player One"}] },
+        "active": true,
+        "home": true
+      }
     ]
   }
 }
@@ -178,6 +185,10 @@ Delta update for a previously sent event.
     - Identify the market by its `marketKey`.
     - If the **outcomes list is empty**, **remove** the market.
     - Otherwise, **replace** the market’s state with the provided snapshot.
+- For each `updatedPlayers` item:
+    - Identify the player by its `player.id`.
+    - If `active` is `false`, **remove** the player.
+    - Otherwise, **add or update** the player state.
 
 **Skeleton (JSON test mode):**
 ```json
@@ -194,6 +205,13 @@ Delta update for a previously sent event.
             "outcomeData": { "odds": 1.88, "shortOutcomeTitle": "Home" }
           }
         ]
+      }
+    ],
+    "updatedPlayers": [
+      {
+        "player": { "id": 1001, "names": [{ "languageIso2Code": "en", "name":"Player One" }] },
+        "active": true,
+        "home": true
       }
     ]
   }
@@ -232,16 +250,16 @@ If authentication fails, the HTTP request will **not** be upgraded to WebSocket 
 
 ### WebSocket close codes
 
-| Code | Message | Meaning |
-|---:|---|---|
-| 1000 |  | Normal closure. |
-| 4000 | BAD REQUEST | The server could not parse the message or an unknown command was received. |
-| 4001 | AUTHENTICATION FAILED | Invalid `apiKey`. |
-| 4003 | SUBSCRIPTION FAILED | Invalid subscription. |
-| 4004 | SESSION NOT FOUND | Invalid `sessionId` on resume. |
-| 4005 | JSON ACCESS TIMEOUT | JSON mode was used for more than 5 minutes. |
-| 4006 | SLOW CONSUMER        | Client is not consuming messages fast enough to catch up with the feed.  |
-| 4007 | ACK NOT RECEIVED     | Client is not sending Ack messages                           |
+| Code | Message               | Meaning                                                                    |
+|-----:|-----------------------|----------------------------------------------------------------------------|
+| 1000 |                       | Normal closure.                                                            |
+| 4000 | BAD REQUEST           | The server could not parse the message or an unknown command was received. |
+| 4001 | AUTHENTICATION FAILED | Invalid `apiKey`.                                                          |
+| 4003 | SUBSCRIPTION FAILED   | Invalid subscription.                                                      |
+| 4004 | SESSION NOT FOUND     | Invalid `sessionId` on resume.                                             |
+| 4005 | JSON ACCESS TIMEOUT   | JSON mode was used for more than 5 minutes.                                |
+| 4006 | SLOW CONSUMER         | Client is not consuming messages fast enough to catch up with the feed.    |
+| 4007 | ACK NOT RECEIVED      | Client is not sending Ack messages                                         |
 
 
 ---
@@ -253,9 +271,9 @@ To ensure uninterrupted service during service redeployment or single (of two) s
 
 Each service server has direct sub-domain which are used for WS connections:
 
-Service  | Server 1                   | Server 2                   |
-|---|----------------------------|----------------------------|
-| **Live** - `api-lv.oddsmarket.org` | `wsapi1‑lv.oddsmarket.org` | `wsapi2‑lv.oddsmarket.org` | 
+| Service                                | Server 1                   | Server 2                   |
+|----------------------------------------|----------------------------|----------------------------|
+| **Live** - `api-lv.oddsmarket.org`     | `wsapi1‑lv.oddsmarket.org` | `wsapi2‑lv.oddsmarket.org` | 
 | **Prematch** - `api-pr.oddsmarket.org` | `wsapi1‑pr.oddsmarket.org` | `wsapi2‑pr.oddsmarket.org` |
 
 Primary server should be chosen randomly when initiating new session.
@@ -269,10 +287,10 @@ Backend guarantees sending complete initial state in 2 minutes (prematch) or 30 
 
 ### Outage playbook
 
-| Scenario                       | Client action |
-|--------------------------------|---|
-| Transient drop (< 3 s)         | Attempt **one** resume immediately. |
-| Short outage (< resume buffer) | Continue resume attempts every 1 s; if resume fails (4xxx), start a **new session**. |
+| Scenario                       | Client action                                                                                        |
+|--------------------------------|------------------------------------------------------------------------------------------------------|
+| Transient drop (< 3 s)         | Attempt **one** resume immediately.                                                                  |
+| Short outage (< resume buffer) | Continue resume attempts every 1 s; if resume fails (4xxx), start a **new session**.                 |
 | Long outage                    | Stop accepting bets; consider deactivating live events after **30 s (live)** / **120 s (prematch)**. |
 
 ---

@@ -121,6 +121,16 @@ events. You MUST tolerate changing the order of fields and adding new fields, be
       "periodIdentifier",
       "scoreModifiedDateTime",
       "modifiedDateTime"
+    ],
+    "eventPlayers": [
+      "id",
+      "players",
+      "removedPlayers"
+    ],
+    "eventPlayer": [
+      "id",
+      "name",
+      "isHome"
     ]
   }
 }
@@ -249,6 +259,50 @@ For example, the final object for the above message will be:
 | periodIdentifier      | [Period identifier](Get-Period-Name-(API-v4))     | SMALLINT                                      | 2                |
 | scoreModifiedDateTime | Score last modified date time in milliseconds     | BIGINT                                        | 1697386057331    |
 | modifiedDateTime      | Live info last modified date time in milliseconds | BIGINT                                        | 1697386057331    |
+
+## Event players
+
+Event players were updated (added or removed players).
+
+```json
+{
+  "type": "EVENT_PLAYERS",
+  "data": [
+    53936946,
+    [[1001, "Player 1", true]],
+    [1002]
+  ]
+}
+```
+
+Final object can be created by mapping field names from `FIELDS` message to the values in the `EVENT_PLAYERS` message.
+For example, the final object for the above message will be:
+
+```json
+{
+  "eventId": 53936946,
+  "players": [
+    { "id": 1001, "name": "Player 1", "isHome": true }
+  ],
+  "removedPlayers": [1002]
+}
+```
+
+### Fields description:
+
+| Field name     | Description                     | [Type](https://mariadb.com/kb/en/data-types/) | Example          |
+|----------------|---------------------------------|-----------------------------------------------|------------------|
+| eventId        | Event ID                        | BIGINT                                        | 53936946         |
+| players        | List of created/updated players | [EventPlayer](#EventPlayer)[]                 |                  |
+| removedPlayers | List of removed player ids      | INT[]                                         |                  |
+
+### EventPlayer
+
+| Field name | Description                                                                                                 | [Type](https://mariadb.com/kb/en/data-types/) | Example    |
+|------------|-------------------------------------------------------------------------------------------------------------|-----------------------------------------------|------------|
+| id         | Player ID                                                                                                   | BIGINT                                        | 1001       |
+| name       | Player name                                                                                                 | VARCHAR                                       | "Player 1" |
+| isHome     | Indicates if the player is on home or away team. `true` - home team, `false` - away team, `null` - unknown. | BOOLEAN (NULLABLE)                            | true       |
 
 ## Initial state transferred
 
