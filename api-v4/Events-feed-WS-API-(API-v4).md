@@ -59,6 +59,13 @@ these cases and reconnect to the server if needed.
 | 4010 | Slow consumer | The client processes messages slowly                                |
 | 4500 |               | Session not reliable                                                |
 
+# Backward and forward compatibility:
+
+New fields and message types may be added to the API in the future without any notice. Clients must **ignore unknown
+fields and message types** to ensure forward compatibility with future versions of the API.
+
+Any breaking changes (like removing fields or changing field types) will be announced in advance.
+
 # Commands (client -> server):
 
 ## Ping

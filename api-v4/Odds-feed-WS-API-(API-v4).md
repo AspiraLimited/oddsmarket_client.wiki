@@ -71,6 +71,13 @@ Typical websocket session workflow is explained on the diagram below:
 
 ![](https://mermaid.ink/img/pako:eNqVksFuwjAMhl8lynUg7j1w2d4A7TJVqtLEBYvEZo7TiSHefZlKAU1j0nKIYvv7fytxTtZzANvYDO8FyMMLuq241FJLpq7niEC6XK83ICNIY1zRHQt-OkWmmXJecXQKZqLm9BRV8eRyE0OYkQAPtNfGT3PnXPrsBXv4b9erMDxEBoQY8lyOzAfzSorRfECf2e9BDWbjI-ebyZ3RnVPPvE9uD9LBWBN5xUU9J8irn5VOIPH4q9_NDgkVXeyy1ot2Ko7yACIQzNIwxWPd_PVBgP56V7uwCSQ5DHXcp2-stbqDBK1t6jHA4ErU1rZ0rmgdFW-O5G2jUmBhhct2Z5vBxVyjcgjV-vJXZuTg6I05XaDzF6Mf0gU)
 
+## Backward and forward compatibility:
+
+New fields and message types may be added to the API in the future without any notice. Clients must **ignore unknown
+fields and message types** to ensure forward compatibility with future versions of the API.
+
+Any breaking changes (like removing fields or changing field types) will be announced in advance.
+
 ## Request messages
 
 _Request messages_ are sent from client to server
