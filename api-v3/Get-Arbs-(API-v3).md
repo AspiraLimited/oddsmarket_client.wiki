@@ -53,118 +53,135 @@ Possible options for arbs sorting
 ```json
 {
   "arbs": {
-    "60f79e7fb18014ff5f1c17e7b1e2a83e": {
-      "eventId": 42676551,
-      "percent": 6.043,
+    "a92e822496d8ac2ca8664538067d6df1": {
+      "eventId": 410983152,
+      "percent": 3.824,
       "middle": 0.0,
-      "createdAt": 1658240539,
-      "updatedAt": 1658240798,
-      "roi": 0,
-      "arbType": "8:1",
-      "type": "live",
+      "createdAt": 1768945006,
+      "updatedAt": 1768945006,
+      "roi": 9,
+      "arbType": "7:2",
+      "type": "prematch",
       "betIds": [
-        "NjUyOTM1MDE1fDEsMC4wLDYsMCwwLDA",
-        "NjUyOTMxNTA1fDIsMC4wLDYsMSwwLDA"
+        "MTkwNjExNjk3NnwxNywxLjI1LDAsMCwwLDA",
+        "MTg4NTEwMDMzM3wxOCwtMS4yNSwwLDAsMCww"
       ],
-      "periodId": 6,
+      "periodId": 4,
+      "periodIdentifier": 0,
       "formulaId": 1
     }
   },
   "events": {
-    "42676551": {
-      "leagueId": 4535,
-      "name": "Sorrentino, Luigi - Virtanen, Otto",
-      "homeId": 755971,
-      "awayId": 893938,
-      "startedAt": 1658237400000
+    "410983152": {
+      "leagueId": 14887,
+      "name": "Saudi Arabia - Uruguay",
+      "homeId": 11797,
+      "awayId": 2232,
+      "startedAt": 1781560800000,
+      "status": 0
     }
   },
   "leagues": {
-    "4535": {
-      "sportId": 8,
-      "countryId": 284,
-      "name": "World. ATP. Tampere. Singles"
+    "14887": {
+      "sportId": 7,
+      "countryId": 1,
+      "name": "World. World Cup"
     }
   },
   "sports": {
-    "8": {
-      "name": "Tennis"
+    "7": {
+      "name": "Soccer"
     }
   },
   "countries": {
-    "284": {
-      "name": "ATP"
+    "1": {
+      "name": "World"
     }
   },
   "bets": {
-    "NjUyOTMxNTA1fDIsMC4wLDYsMSwwLDA": {
-      "bookmakerEventId": 652931505,
-      "bc": "ML-ML2()",
-      "koef": 2.6949153,
-      "commission": 2.0,
-      "koefLay": 1.59,
-      "isLay": true,
-      "marketDepth": 3.77,
-      "diff": 1,
-      "directLink": "set-2-winner|26302413|80537040|sell|0|0",
-      "updatedAt": 1658240798
-    },
-    "NjUyOTM1MDE1fDEsMC4wLDYsMCwwLDA": {
-      "bookmakerEventId": 652935015,
-      "bc": "ML-ML1()",
-      "koef": 1.763,
+    "MTkwNjExNjk3NnwxNywxLjI1LDAsMCwwLDA": {
+      "bookmakerEventId": 1906116976,
+      "bc": "F-F1(1.25)",
+      "koef": 1.86,
       "commission": 0.0,
       "koefLay": 0.0,
       "isLay": false,
       "marketDepth": 0.0,
-      "diff": 2,
-      "directLink": "1555947309/1757929096||M|0/0/1/0/1.763?line=",
-      "updatedAt": 1658240798
+      "diff": 0,
+      "directLink": "9878586079",
+      "updatedAt": 1769089202
+    },
+    "MTg4NTEwMDMzM3wxOCwtMS4yNSwwLDAsMCww": {
+      "bookmakerEventId": 1885100333,
+      "bc": "F-F2(-1.25)",
+      "koef": 2.35,
+      "commission": 0.0,
+      "koefLay": 0.0,
+      "isLay": false,
+      "marketDepth": 1000.0,
+      "diff": 0,
+      "directLink": "eventId=1620858181&periodId=0&ps3838ParentEventId=1620858181&alsParentEventId=1620858181&outcomeIndex=1&handicap=-1.25&totalType=&lineId=3414276951&marketTypeId=2&homeTeamType=Team1&source=als&alsEventId=1620858181&marketType=Spread&sportId=29&altLineId=54075651414&leagueId=2686&odds=2.35&outcomeTypeId=1&ps3838EventId=1620858181&parentEventId=1620858181&teamType=Away&specialOutcomeId=",
+      "updatedAt": 1769089630
     }
   },
   "bookmakerEvents": {
-    "652931505": {
-      "eventId": 42676551,
-      "bookmakerId": 50,
-      "bookmakerLeagueId": 114722175,
-      "home": "Luigi Sorrentino",
-      "away": "Otto Virtanen",
+    "1906116976": {
+      "eventId": 410983152,
+      "bookmakerId": 5,
+      "bookmakerLeagueId": 126630732,
+      "home": "Saudi Arabia",
+      "away": "Uruguay",
       "swap": false,
-      "startedAt": 1658237400000,
-      "score": "1:0 (6:4 1:0)",
-      "directLink": "42818710"
+      "startedAt": 1781560800000,
+      "directLink": "10218137/Saudi-Arabia-vs-Uruguay",
+      "rawId": "10218137",
+      "status": 0
     },
-    "652935015": {
-      "eventId": 42676551,
+    "1885100333": {
+      "eventId": 410983152,
       "bookmakerId": 1,
-      "bookmakerLeagueId": 18002441,
-      "home": "Luigi Sorrentino To Win",
-      "away": "Otto Virtanen To Win",
+      "bookmakerLeagueId": 117158710,
+      "home": "Saudi Arabia",
+      "away": "Uruguay",
       "swap": false,
-      "startedAt": 1658237400000,
-      "score": "0:0",
-      "directLink": "1555947309"
+      "startedAt": 1781560800000,
+      "directLink": "1620858181",
+      "rawId": "1620858181",
+      "status": 0
     }
   },
   "bookmakers": {
     "1": {
       "name": "Pinnacle"
     },
-    "50": {
-      "name": "Smarkets"
+    "5": {
+      "name": "188bet"
     }
   },
   "bookmakerLeagues": {
-    "114722175": {
-      "name": "Challenger. Atp challenger tampere finland men singles. Round of 32.. 13 30"
+    "126630732": {
+      "name": "World Cup 2026 (In Canada, Mexico & USA)"
     },
-    "18002441": {
-      "name": "ATP Challenger Tampere - R1"
+    "117158710": {
+      "name": "FIFA - World Cup"
     }
   },
   "periods": {
-    "6": {
-      "8": "2 set"
+    "4": {
+      "6": "Regular time",
+      "7": "Regular time"
+    },
+    "5": {
+      "6": "1st Period",
+      "7": "1st Half"
+    }
+  },
+  "periodNames": {
+    "0": {
+      "7": "Regular time"
+    },
+    "1": {
+      "7": "1st Half"
     }
   },
   "errors": {}
@@ -186,7 +203,8 @@ Possible options for arbs sorting
 | errors           | Errors container                                                          | Map from error type (VARCHAR) to error message (TEXT)                                   | true     |
 | events           | Events container                                                          | Map from event ID (BIGINT) to [Event object](#event-object)                             | true     |
 | leagues          | Leagues container                                                         | Map from league ID (INT) to [League object](#league-object)                             | true     |
-| periods          | Periods container: map from period ID to map from sport ID to period name | Map from period ID (SMALLINT) to map from sport ID (SMALLINT) period name (VARCHAR)     | true     |
+| periods          | Periods container: map from period ID to map from sport ID to period name **(DEPRECATED)** | Map from period ID (SMALLINT) to map from sport ID (SMALLINT) period name (VARCHAR)     | true     |
+| periodNames          | Periods container: map from periodIdentifier to map from sport ID to period name | Map from periodIdentifier (SMALLINT) to map from sport ID (SMALLINT) period name (VARCHAR)     | true     |
 | sports           | Sports container                                                          | Map from sport ID (SMALLINT) to [Sport object](#sport-object)                           | true     |
 
 ### Arb object
