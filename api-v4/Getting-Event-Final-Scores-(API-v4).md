@@ -14,8 +14,8 @@ make sure your HTTP client supports compression.
 
 ### URL examples
 
-* `https://api-lv.oddsmarket.org/v4/final-scores/batch/poll?apiKey=YOUR_API_KEY`
-* `https://api-pr.oddsmarket.org/v4/final-scores/batch/poll?apiKey=YOUR_API_KEY`
+* `https://api-lv.oddsmarket.org/v4/final-scores/batch/poll`
+* `https://api-pr.oddsmarket.org/v4/final-scores/batch/poll`
 
 ## Retrieve Final Scores by Event IDs (polling)
 
