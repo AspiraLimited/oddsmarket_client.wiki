@@ -9,13 +9,9 @@ make sure your HTTP client supports compression.
 
 ### Base URL
 
-* **Live**: `https://api-lv.oddsmarket.org`
-* **Prematch**: `https://api-pr.oddsmarket.org`
+* **Live**: `https://api-lv.oddsmarket.org/v4/final-scores/batch/poll`
+* **Prematch**: `https://api-pr.oddsmarket.org/v4/final-scores/batch/poll`
 
-### URL examples
-
-* `https://api-lv.oddsmarket.org/v4/final-scores/batch/poll`
-* `https://api-pr.oddsmarket.org/v4/final-scores/batch/poll`
 
 ## Retrieve Final Scores by Event IDs (polling)
 
