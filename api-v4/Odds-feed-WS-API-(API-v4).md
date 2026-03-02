@@ -128,6 +128,9 @@ Examples:
 {"cmd": "subscribe", "msg": {"bookmakerIds": [3]}}
 ```
 
+**Note**
+In rare cases, a bookmaker may change the sport assigned to an event. As a result, the `sportId` field in the `BookmakerEvent` model can be updated. From the client perspective, this may appear as receiving a `BookmakerEvent` message with a `sportId` that was not originally subscribed to. Although this situation is uncommon, integrators should be aware that it is possible.
+
 ### `ping` request message
 
 Used to check if connection is alive. Server responds with [pong](#pong-response-message) message. Ping message may
