@@ -38,6 +38,7 @@ GET /v4/settlements/events/{eventId}/poll?apiKey=YOUR_API_KEY&minEffectiveSince=
     * once per minute while match is live
     * each 5 minutes during one hour after match finish
     * once per hour during next 24 hours after match is finished
+* This endpoint has rate limits. If you need to poll a large set of events/outcomes you have to use **batch query** (see next section).
 
 ### Response
 
