@@ -66,7 +66,6 @@ Possible options for arbs sorting
         "MTkwNjExNjk3NnwxNywxLjI1LDAsMCwwLDA",
         "MTg4NTEwMDMzM3wxOCwtMS4yNSwwLDAsMCww"
       ],
-      "periodId": 4,
       "periodIdentifier": 0,
       "formulaId": 1
     }
@@ -203,7 +202,6 @@ Possible options for arbs sorting
 | errors           | Errors container                                                          | Map from error type (VARCHAR) to error message (TEXT)                                   | true     |
 | events           | Events container                                                          | Map from event ID (BIGINT) to [Event object](#event-object)                             | true     |
 | leagues          | Leagues container                                                         | Map from league ID (INT) to [League object](#league-object)                             | true     |
-| periods          | Periods container: map from period ID to map from sport ID to period name **(DEPRECATED)** | Map from period ID (SMALLINT) to map from sport ID (SMALLINT) period name (VARCHAR)     | true     |
 | periodNames          | Periods container: map from periodIdentifier to map from sport ID to period name | Map from periodIdentifier (SMALLINT) to map from sport ID (SMALLINT) period name (VARCHAR)     | true     |
 | sports           | Sports container                                                          | Map from sport ID (SMALLINT) to [Sport object](#sport-object)                           | true     |
 
@@ -217,7 +215,6 @@ Possible options for arbs sorting
 | eventId          | Event ID                                                                                                                          | BIGINT                                        | true     |
 | middle           | Middle width                                                                                                                      | DOUBLE                                        | true     |
 | percent          | Arb percentage                                                                                                                    | DOUBLE                                        | true     |
-| periodId         | Period ID (**DEPRECATED**)                                                                                                        | SMALLINT                                      | true     |
 | periodIdentifier | [Period identifier](Get-Period-Name-(API-v3))                                                                                     | SMALLINT                                      | true     |
 | roi              | ROI                                                                                                                               | DOUBLE                                        | true     |
 | type             | Arb type: prematch or live                                                                                                        | VARCHAR                                       | true     |
