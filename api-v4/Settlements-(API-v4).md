@@ -69,11 +69,11 @@ GET /v4/settlements/events/{eventId}/poll?apiKey=YOUR_API_KEY&minEffectiveSince=
 }
 ```
 
-| Field            | Description                                                                        | [Type](https://mariadb.com/kb/en/data-types/)                               |
-|------------------|------------------------------------------------------------------------------------|-----------------------------------------------------------------------------|
-| settlements      | List of [EventOutcomeSettlement](#EventOutcomeSettlement) objects                  | [EventOutcomeSettlement](#OutcomeSpec)[]                                    |
-| eventFinalStatus | [EventFinalStatus](/Getting-Event-Final-Statuses-(API-v4)#eventfinalstatus) object | [EventFinalStatus](/Getting-Event-Final-Statuses-(API-v4)#eventfinalstatus) |
-| effectiveSince   | Timestamp of the last effective update (milliseconds since epoch)                  | BIGINT                                                                      |
+| Field            | Description                                                                                                             | [Type](https://mariadb.com/kb/en/data-types/)                                                                    |
+|------------------|-------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------|
+| settlements      | List of [EventOutcomeSettlement](#EventOutcomeSettlement) objects                                                       | [EventOutcomeSettlement](#OutcomeSpec)[]                                                                         |
+| eventFinalStatus | [EventFinalStatus](/AspiraLimited/oddsmarket_client/wiki/Getting-Event-Final-Statuses-(API-v4)#eventfinalstatus) object | [EventFinalStatus](/AspiraLimited/oddsmarket_client/wiki/Getting-Event-Final-Statuses-(API-v4)#eventfinalstatus) |
+| effectiveSince   | Timestamp of the last effective update (milliseconds since epoch)                                                       | BIGINT                                                                                                           |
 
 ## Event settlements (batch query)
 
@@ -129,15 +129,15 @@ Root object is a map from event ID to list of [EventOutcomeSettlement](#EventOut
 
 ### EventOutcomeSettlement
 
-| Field            | Description                                                               | [Type](https://mariadb.com/kb/en/data-types/)                               | Optional |
-|------------------|---------------------------------------------------------------------------|-----------------------------------------------------------------------------|----------|
-| outcomeSpec      | Outcome specification                                                     | [OutcomeSpec](#OutcomeSpec)                                                 | No       |
-| settlementResult | Settlement result                                                         | [SettlementResult](#SettlementResult)                                       | No       |
-| effectiveSince   | Timestamp when the settlement was last updated (milliseconds since epoch) | BIGINT                                                                      | No       |
-| settlementType   | Either `LIVE` or `FINAL`                                                  | VARCHAR                                                                     | No       |
-| score            | Score of the event used for settlement                                    | VARCHAR                                                                     | Yes      |
-| scoreType        | Type of score (MAIN, CORNERS, etc.)                                       | [ScoreType](Getting-Event-Final-Scores-(API-v4)#ScoreType)                  | Yes      |
-| finalStatus      | Event final status                                                        | [EventFinalStatus](/Getting-Event-Final-Statuses-(API-v4)#eventfinalstatus) | Yes      |
+| Field            | Description                                                               | [Type](https://mariadb.com/kb/en/data-types/)                                                                    | Optional |
+|------------------|---------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------|----------|
+| outcomeSpec      | Outcome specification                                                     | [OutcomeSpec](#OutcomeSpec)                                                                                      | No       |
+| settlementResult | Settlement result                                                         | [SettlementResult](#SettlementResult)                                                                            | No       |
+| effectiveSince   | Timestamp when the settlement was last updated (milliseconds since epoch) | BIGINT                                                                                                           | No       |
+| settlementType   | Either `LIVE` or `FINAL`                                                  | VARCHAR                                                                                                          | No       |
+| score            | Score of the event used for settlement                                    | VARCHAR                                                                                                          | Yes      |
+| scoreType        | Type of score (MAIN, CORNERS, etc.)                                       | [ScoreType](Getting-Event-Final-Scores-(API-v4)#ScoreType)                                                       | Yes      |
+| finalStatus      | Event final status                                                        | [EventFinalStatus](/AspiraLimited/oddsmarket_client/wiki/Getting-Event-Final-Statuses-(API-v4)#eventfinalstatus) | Yes      |
 
 ### OutcomeSpec
 
