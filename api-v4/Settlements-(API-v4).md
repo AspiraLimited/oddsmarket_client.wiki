@@ -38,7 +38,8 @@ GET /v4/settlements/events/{eventId}/poll?apiKey=YOUR_API_KEY&minEffectiveSince=
     * once per minute while match is live
     * each 5 minutes during one hour after match finish
     * once per hour during next 24 hours after match is finished
-* This endpoint has rate limits. If you need to poll a large set of events/outcomes you have to use **batch query** (see next section).
+* This endpoint has rate limits. If you need to poll a large set of events/outcomes you have to use **batch query** (see
+  next section).
 
 ### Response
 
@@ -60,14 +61,19 @@ GET /v4/settlements/events/{eventId}/poll?apiKey=YOUR_API_KEY&minEffectiveSince=
       "scoreType": "MAIN"
     }
   ],
+  "eventFinalStatus": {
+    "status": "FINISHED",
+    "effectiveSince": 1710348713000
+  },
   "effectiveSince": 1710348713000
 }
 ```
 
-| Field          | Description                                                       | [Type](https://mariadb.com/kb/en/data-types/) |
-|----------------|-------------------------------------------------------------------|-----------------------------------------------|
-| settlements    | List of [EventOutcomeSettlement](#EventOutcomeSettlement) objects | [EventOutcomeSettlement](#OutcomeSpec)[]      |
-| effectiveSince | Timestamp of the last effective update (milliseconds since epoch) | BIGINT                                        |
+| Field            | Description                                                                        | [Type](https://mariadb.com/kb/en/data-types/)                               |
+|------------------|------------------------------------------------------------------------------------|-----------------------------------------------------------------------------|
+| settlements      | List of [EventOutcomeSettlement](#EventOutcomeSettlement) objects                  | [EventOutcomeSettlement](#OutcomeSpec)[]                                    |
+| eventFinalStatus | [EventFinalStatus](/Getting-Event-Final-Statuses-(API-v4)#eventfinalstatus) object | [EventFinalStatus](/Getting-Event-Final-Statuses-(API-v4)#eventfinalstatus) |
+| effectiveSince   | Timestamp of the last effective update (milliseconds since epoch)                  | BIGINT                                                                      |
 
 ## Event settlements (batch query)
 
@@ -110,7 +116,8 @@ POST /v4/settlements/batch/query?apiKey=YOUR_API
       "effectiveSince": 1710348713000,
       "settlementType": "FINAL",
       "score": "1:0 (0:0, 1:0)",
-      "scoreType": "MAIN"
+      "scoreType": "MAIN",
+      "finalStatus": "FINISHED"
     }
   ]
 }
@@ -122,14 +129,15 @@ Root object is a map from event ID to list of [EventOutcomeSettlement](#EventOut
 
 ### EventOutcomeSettlement
 
-| Field            | Description                                                               | [Type](https://mariadb.com/kb/en/data-types/)              | Optional |
-|------------------|---------------------------------------------------------------------------|------------------------------------------------------------|----------|
-| outcomeSpec      | Outcome specification                                                     | [OutcomeSpec](#OutcomeSpec)                                | No       |
-| settlementResult | Settlement result                                                         | [SettlementResult](#SettlementResult)                      | No       |
-| effectiveSince   | Timestamp when the settlement was last updated (milliseconds since epoch) | BIGINT                                                     | No       |
-| settlementType   | Either `LIVE` or `FINAL`                                                  | VARCHAR                                                    | No       |
-| score            | Score of the event used for settlement                                    | VARCHAR                                                    | Yes      |
-| scoreType        | Type of score (MAIN, CORNERS, etc.)                                       | [ScoreType](Getting-Event-Final-Scores-(API-v4)#ScoreType) | Yes      |
+| Field            | Description                                                               | [Type](https://mariadb.com/kb/en/data-types/)                               | Optional |
+|------------------|---------------------------------------------------------------------------|-----------------------------------------------------------------------------|----------|
+| outcomeSpec      | Outcome specification                                                     | [OutcomeSpec](#OutcomeSpec)                                                 | No       |
+| settlementResult | Settlement result                                                         | [SettlementResult](#SettlementResult)                                       | No       |
+| effectiveSince   | Timestamp when the settlement was last updated (milliseconds since epoch) | BIGINT                                                                      | No       |
+| settlementType   | Either `LIVE` or `FINAL`                                                  | VARCHAR                                                                     | No       |
+| score            | Score of the event used for settlement                                    | VARCHAR                                                                     | Yes      |
+| scoreType        | Type of score (MAIN, CORNERS, etc.)                                       | [ScoreType](Getting-Event-Final-Scores-(API-v4)#ScoreType)                  | Yes      |
+| finalStatus      | Event final status                                                        | [EventFinalStatus](/Getting-Event-Final-Statuses-(API-v4)#eventfinalstatus) | Yes      |
 
 ### OutcomeSpec
 
