@@ -298,17 +298,17 @@ For example, the final object for the above message will be:
 
 ### Fields description:
 
-| Field name     | Description                     | [Type](https://mariadb.com/kb/en/data-types/) | Example          |
-|----------------|---------------------------------|-----------------------------------------------|------------------|
-| eventId        | Event ID                        | BIGINT                                        | 53936946         |
-| players        | List of created/updated players | [EventPlayer](#EventPlayer)[]                 |                  |
-| removedPlayers | List of removed player ids      | INT[]                                         |                  |
+| Field name     | Description                                                                                         | [Type](https://mariadb.com/kb/en/data-types/) | Example  |
+|----------------|-----------------------------------------------------------------------------------------------------|-----------------------------------------------|----------|
+| eventId        | Event ID                                                                                            | BIGINT                                        | 53936946 |
+| players        | Players whose link to this event was created or updated                                             | [EventPlayer](#EventPlayer)[]                 |          |
+| removedPlayers | IDs of players whose link to this event was removed (they are no longer associated with this event) | INT[]                                         |          |
 
 ### EventPlayer
 
 | Field name | Description                                                                                                 | [Type](https://mariadb.com/kb/en/data-types/) | Example    |
 |------------|-------------------------------------------------------------------------------------------------------------|-----------------------------------------------|------------|
-| id         | Player ID                                                                                                   | BIGINT                                        | 1001       |
+| id         | Player ID                                                                                                   | INT                                           | 1001       |
 | name       | Player name                                                                                                 | VARCHAR                                       | "Player 1" |
 | isHome     | Indicates if the player is on home or away team. `true` - home team, `false` - away team, `null` - unknown. | BOOLEAN (NULLABLE)                            | true       |
 
