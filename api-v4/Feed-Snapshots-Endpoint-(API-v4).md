@@ -148,7 +148,7 @@ Requests are rate-limited per user and resource key:
 - Prematch nodes: 1 request per 5 minutes.
 
 If the limit is exceeded, the endpoint returns HTTP 429 with a message like:
-"Rate limit exceeded for request ... Allowed 1 request per <N> seconds."
+"Rate limit exceeded for request ... Allowed 1 request per {N} seconds."
 
 Note on a resource key:
 
