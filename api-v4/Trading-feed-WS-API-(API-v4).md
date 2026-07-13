@@ -334,8 +334,8 @@ sequenceDiagram
 
 ---
 
-## Proto schema
-The full schema is publied here:
+## Messages schema
+The full messages proto3 schema is published here:
 - https://github.com/AspiraLimited/oddsmarket_client/blob/master/api/src/main/resources/oddsmarket-trading-dto.proto
 
 It defines all message types, keys, enums (e.g., `LiveMatchStatus`, `MarketGroup`, `ScoreType`), and error codes used in this API.
