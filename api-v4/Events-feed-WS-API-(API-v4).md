@@ -51,14 +51,16 @@ these cases and reconnect to the server if needed.
 
 ## Close codes:
 
-| Code | Message           | Description                                                                                  |
-|------|-------------------|----------------------------------------------------------------------------------------------|
-| 1000 |                   | Normal close                                                                                 |
-| 4000 | Bad command       | The server cannot parse the message or unknown command was received                          |
-| 4001 | Unauthorized      | Invalid api key or tariff plan is not active                                                 |
-| 4010 | Slow consumer     | The client processes messages slowly                                                         |
-| 4029 | Too many sessions | The client opened too many websocket sessions (10 sessions per client is allowed by default) |
-| 4500 |                   | Session not reliable                                                                         |
+| Code | Message           | Description                                                         |
+|------|-------------------|---------------------------------------------------------------------|
+| 1000 |                   | Normal close                                                        |
+| 4000 | Bad command       | The server cannot parse the message or unknown command was received |
+| 4001 | Unauthorized      | Invalid api key or tariff plan is not active                        |
+| 4010 | Slow consumer     | The client processes messages slowly                                |
+| 4029 | Too many sessions | The client opened too many (*) websocket sessions                   |
+| 4500 |                   | Session not reliable                                                |
+
+**(*) Please note that only 10 sessions per client is allowed by default**
 
 # Backward and forward compatibility:
 
