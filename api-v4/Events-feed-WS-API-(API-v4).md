@@ -1,6 +1,6 @@
-Events WebSocket API provides real-time updates for events metadata (no odds data) in our system. It's a push-based API, meaning that the server
-will send updates to the client as soon as they are available, without the client having to request them. The client can
-subscribe to events for specific sports, or events, or for all events in the system.
+Events WebSocket API provides real-time updates for events metadata (no odds data) in our system. It's a push-based API,
+meaning that the server will send updates to the client as soon as they are available, without the client having to
+request them. The client can subscribe to events for specific sports, or events, or for all events in the system.
 
 # WebSocket URLs:
 
@@ -19,8 +19,8 @@ subscribe to events for specific sports, or events, or for all events in the sys
 Client must open connection for every subscription. Along with `apiKey`, the client may send the following parameters in
 the query string:
 
-* `eventIds` - comma-separated list of [event IDs](Get-Internal-Events-(API-v4)) to subscribe to
-* `sportIds` - comma-separated list of [sport IDs](Get-Sports-(API-v4)) to subscribe to
+* `eventIds` - comma-separated list of [event IDs](Get-Internal-Events- (API-v4)) to subscribe to
+* `sportIds` - comma-separated list of [sport IDs](Get-Sports- (API-v4)) to subscribe to
 
 Only one of `eventIds` and `sportIds` parameters can be specified. If `eventIds` and `sportIds` are not specified, the
 client will receive updates for all events in the system.
@@ -51,13 +51,14 @@ these cases and reconnect to the server if needed.
 
 ## Close codes:
 
-| Code | Message       | Description                                                         |
-|------|---------------|---------------------------------------------------------------------|
-| 1000 |               | Normal close                                                        |
-| 4000 | Bad command   | The server cannot parse the message or unknown command was received |
-| 4001 | Unauthorized  | Invalid api key or tariff plan is not active                        |
-| 4010 | Slow consumer | The client processes messages slowly                                |
-| 4500 |               | Session not reliable                                                |
+| Code | Message           | Description                                                                                  |
+|------|-------------------|----------------------------------------------------------------------------------------------|
+| 1000 |                   | Normal close                                                                                 |
+| 4000 | Bad command       | The server cannot parse the message or unknown command was received                          |
+| 4001 | Unauthorized      | Invalid api key or tariff plan is not active                                                 |
+| 4010 | Slow consumer     | The client processes messages slowly                                                         |
+| 4029 | Too many sessions | The client opened too many websocket sessions (10 sessions per client is allowed by default) |
+| 4500 |                   | Session not reliable                                                                         |
 
 # Backward and forward compatibility:
 
@@ -98,7 +99,8 @@ Server will respond with a pong message:
 Right after connecting to the server, the client will receive a message with the list of fields that will be used in the
 updates. The client should use this list to map the field names to the corresponding values in the update messages. This
 message can also be used as an acknowledgment that the client successfully connected to the server and subscribed to
-events. You MUST tolerate changing the order of fields and adding new fields, because such non-breaking API changes will be performed without additional notice.
+events. You MUST tolerate changing the order of fields and adding new fields, because such non-breaking API changes will
+be performed without additional notice.
 
 ```json
 {
@@ -276,8 +278,21 @@ Event players were updated (added or removed players).
   "type": "EVENT_PLAYERS",
   "data": [
     53936946,
-    [[1001, "Player 1", true], [1002, "Player 2", null]],
-    [1003]
+    [
+      [
+        1001,
+        "Player 1",
+        true
+      ],
+      [
+        1002,
+        "Player 2",
+        null
+      ]
+    ],
+    [
+      1003
+    ]
   ]
 }
 ```
@@ -289,10 +304,20 @@ For example, the final object for the above message will be:
 {
   "eventId": 53936946,
   "players": [
-    { "id": 1001, "name": "Player 1", "isHome": true },
-    { "id": 1002, "name": "Player 2", "isHome": null }
+    {
+      "id": 1001,
+      "name": "Player 1",
+      "isHome": true
+    },
+    {
+      "id": 1002,
+      "name": "Player 2",
+      "isHome": null
+    }
   ],
-  "removedPlayers": [1003]
+  "removedPlayers": [
+    1003
+  ]
 }
 ```
 
@@ -314,7 +339,9 @@ For example, the final object for the above message will be:
 
 ## Initial state transferred
 
-The **`INITIAL_STATE_TRANSFERRED`** message indicates that the server has finished sending the complete, up-to-date list of events (and their live data) that existed _at the moment you subscribed_. From this point on you can safely process or display events, confident you haven’t missed any active events.
+The **`INITIAL_STATE_TRANSFERRED`** message indicates that the server has finished sending the complete, up-to-date list
+of events (and their live data) that existed _at the moment you subscribed_. From this point on you can safely process
+or display events, confident you haven’t missed any active events.
 
 ```json
 {
@@ -324,11 +351,12 @@ The **`INITIAL_STATE_TRANSFERRED`** message indicates that the server has finish
 
 #### What to do after you receive it
 
-1.  **Prune stale events**  
-    If an event disappeared while the connection was down, its ID _won’t_ arrive later in an `EVENT_DELETED` message.
-    *   Compare your local list with the current active set received above.
-    *   Remove any events that no longer exist on the server.
-2.  **Timing of the cleanup**  
-    Perform the cleanup **immediately after** receiving `INITIAL_STATE_TRANSFERRED`. This guarantees you minimize exposure time of incorrect data.
+1. **Prune stale events**  
+   If an event disappeared while the connection was down, its ID _won’t_ arrive later in an `EVENT_DELETED` message.
+    * Compare your local list with the current active set received above.
+    * Remove any events that no longer exist on the server.
+2. **Timing of the cleanup**  
+   Perform the cleanup **immediately after** receiving `INITIAL_STATE_TRANSFERRED`. This guarantees you minimize
+   exposure time of incorrect data.
 
 > **Note:** This message is sent **once per connection**.
