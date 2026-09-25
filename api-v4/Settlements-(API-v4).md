@@ -73,7 +73,7 @@ GET /v4/settlements/events/{eventId}/poll?apiKey=YOUR_API_KEY&minEffectiveSince=
 |------------------|-------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------|
 | settlements      | List of [EventOutcomeSettlement](#EventOutcomeSettlement) objects                                                       | [EventOutcomeSettlement](#OutcomeSpec)[]                                                                         |
 | eventFinalStatus | [EventFinalStatus](/AspiraLimited/oddsmarket_client/wiki/Getting-Event-Final-Statuses-(API-v4)#eventfinalstatus) object | [EventFinalStatus](/AspiraLimited/oddsmarket_client/wiki/Getting-Event-Final-Statuses-(API-v4)#eventfinalstatus) |
-| effectiveSince   | Timestamp of the last effective update (milliseconds since epoch)                                                       | BIGINT                                                                                                           |
+| effectiveSince   | Position to continue polling from (milliseconds since epoch), may be later than any returned settlement                 | BIGINT                                                                                                           |
 
 ## Event settlements (batch query)
 
