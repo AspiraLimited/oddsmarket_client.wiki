@@ -8,6 +8,8 @@ First, you should download the main dictionary MarketsAndBetTypes that you will 
 
 See [MarketsAndBetTypes dictionary documentation](MarketAndBetType-dictionary-(API-v4)) for response details.
 
+Send the `Accept-Encoding: gzip` header with every REST request and decompress the response body, see [HTTP compression (gzip)](HTTP-compression-(API-v4)).
+
 <b>Step 2</b>
 
 Subscribe to the Odds WS feed:

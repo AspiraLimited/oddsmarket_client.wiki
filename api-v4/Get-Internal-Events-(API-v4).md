@@ -1,3 +1,5 @@
+Responses are gzip-compressed: send the `Accept-Encoding: gzip` header and decompress the response body, see [HTTP compression (gzip)](HTTP-compression-(API-v4)).
+
 1) Send REST request to the following endpoint: 
 * Prematch data: `https://api-pr.oddsmarket.org/v4/internal_events/{eventIds}`
 * Live data: `https://api-lv.oddsmarket.org/v4/internal_events/{eventIds}`

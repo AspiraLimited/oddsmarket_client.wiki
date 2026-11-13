@@ -1,3 +1,5 @@
+Responses are gzip-compressed: send the `Accept-Encoding: gzip` header and decompress the response body, see [HTTP compression (gzip)](HTTP-compression-(API-v4)).
+
 1) Send REST request to the following endpoint: `https://api-mst.oddsmarket.org/v4/markets`.
 2) The response is an array of Market objects. See the example below:
 

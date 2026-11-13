@@ -7,7 +7,7 @@ To get a list of arbitrage situations (arbs) that match your search criteria use
 
 Below is the query part construction template.
 The template is given for GET request, however you can send query either as GET, as well as POST request.
-It is also possible to include `Accept-Encoding: gzip` header in request to receive compressed response.
+Your HTTP client **must** send the `Accept-Encoding: gzip` header and decompress the response body, see [HTTP compression (gzip)](HTTP-compression-(API-v4)).
 
 `/v3/bookmakers/{bookmakerIds}/arbs?apiKey={apiKey}&requiredBookmakerIds={requiredBookmakerIds}&sportIds={sportIds}&grouped={grouped}&eventId={eventId}&minPercent={minPercent}&maxPercent={maxPercent}&limit={limit}&excludedBetIds={excludedBetIds}&excludedEventIds={excludedEventIds}&excludedBkEventIds={excludedBkEventIds}&excludedArbIds={excludedArbIds}&sortBy={sortBy}&format={format}`
 

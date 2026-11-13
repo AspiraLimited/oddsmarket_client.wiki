@@ -4,6 +4,8 @@
 Parameter `sportId` supports multiple comma-separated values, so periods structure of several sports could be retrieved by a single API call.
 This endpoint supports both XML and JSON format, e.g. you can set query parameter `format=json` or `format=xml`
 
+Responses are gzip-compressed: send the `Accept-Encoding: gzip` header and decompress the response body, see [HTTP compression (gzip)](HTTP-compression-(API-v4)).
+
 ## Examples
 
 `sportId=2` (Basketball)

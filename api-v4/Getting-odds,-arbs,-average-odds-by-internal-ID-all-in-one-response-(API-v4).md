@@ -6,6 +6,8 @@ identified by `eventId` and outcome (uniquely identified by `marketAndBetTypeId`
 * Live: `GET https://api-lv.oddsmarket.org/v4/all_outcome_info`
 * Prematch: `GET https://api-pr.oddsmarket.org/v4/all_outcome_info`
 
+Responses are gzip-compressed: send the `Accept-Encoding: gzip` header and decompress the response body, see [HTTP compression (gzip)](HTTP-compression-(API-v4)).
+
 ## Request parameters
 
 | Parameter | Description | [Type](https://mariadb.com/kb/en/data-types/) | Required |

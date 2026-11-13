@@ -2,6 +2,8 @@ This is the main dictionary that should be used to map data from BookmakerEvent 
 
 REST API endpoint: `https://api-mst.oddsmarket.org/v4/market_and_bet_types`
 
+Responses are gzip-compressed: send the `Accept-Encoding: gzip` header and decompress the response body, see [HTTP compression (gzip)](HTTP-compression-(API-v4)).
+
 The response is an array of MarketAndBetType objects. See the example below:
 
 ```

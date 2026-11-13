@@ -2,6 +2,8 @@ This endpoint deals with `marketAndBetTypeId` and `marketAndBetTypeParam`. For m
 
 **Note:** The response examples include comments in the format `// MarketCode(Parameter)` to help identify the specific market and bet type being referenced (e.g., `F2(2.5)` represents a specific formatted outcome).
 
+Responses are gzip-compressed: send the `Accept-Encoding: gzip` header and decompress the response body, see [HTTP compression (gzip)](HTTP-compression-(API-v4)).
+
 ## One direct opposite
 
 Get one direct opposite (marketAndBetTypeId, marketAndBetTypeParam) pair by given marketAndBetTypeId,

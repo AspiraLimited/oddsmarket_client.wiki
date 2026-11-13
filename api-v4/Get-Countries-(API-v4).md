@@ -2,6 +2,8 @@
 
 `https://api-mst.oddsmarket.org/v4/countries?sportId={sportId}`
 
+Responses are gzip-compressed: send the `Accept-Encoding: gzip` header and decompress the response body, see [HTTP compression (gzip)](HTTP-compression-(API-v4)).
+
 | Name    | Description                                                                                                 | [Type](https://mariadb.com/kb/en/data-types/) | Required |
 |---------|-------------------------------------------------------------------------------------------------------------|-----------------------------------------------|----------|
 | sportId | Filter countries by available [leagues](Get-Leagues-(API-v4)) for specified [Sport ID](Get-Sports-(API-v4)) | SMALLINT                                      | No       |

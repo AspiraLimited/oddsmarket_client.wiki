@@ -1,3 +1,5 @@
+Responses are gzip-compressed: send the `Accept-Encoding: gzip` header and decompress the response body, see [HTTP compression (gzip)](HTTP-compression-(API-v4)).
+
 1) Send REST request to the following endpoint: `GET https://api-mst.oddsmarket.org/v4/players/{playerIds}`.
 
 Players' IDs should be taken from **Outcome** object from websocket feed.

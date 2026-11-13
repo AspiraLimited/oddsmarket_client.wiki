@@ -3,9 +3,9 @@
 All requests must be authenticated using an API key in the `apiKey` query parameter. Please contact your account
 manager to receive your personal API key.
 
-We strongly recommend using gzip or deflate compression for all requests. It will reduce traffic usage and response
-time. To enable compression, add `Accept-Encoding: gzip, deflate` header to your requests. Before adding this header,
-make sure your HTTP client supports compression.
+Responses are gzip-compressed. Your HTTP client **must** send the `Accept-Encoding: gzip` header and decompress the
+response body, see [HTTP compression (gzip)](HTTP-compression-(API-v4)) for details and examples for popular HTTP
+clients.
 
 ### Base URL
 

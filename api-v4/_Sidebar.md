@@ -65,6 +65,8 @@
 
 ## Integration guidelines
 
+[HTTP compression (gzip)](HTTP-compression-(API-v4))
+
 [Odds feed Java client](Java-client-integration-example-(API-v4))
 
 [Trading feed integration for accepting bets](Trading-feed-integration-for-accepting-bets-(API-v4))

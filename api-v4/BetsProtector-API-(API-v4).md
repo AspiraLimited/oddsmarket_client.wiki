@@ -7,6 +7,8 @@ provide information about:
 * the liquidity of the outcome on popular exchanges
 * the Avgline odds
 
+Responses are gzip-compressed: send the `Accept-Encoding: gzip` header and decompress the response body, see [HTTP compression (gzip)](HTTP-compression-(API-v4)).
+
 ## Avgline odds retrieval
 
 Oddsmarket calculates and provides feeds for a set of "Avgline" (Average Line)

@@ -17,6 +17,8 @@ your internal state of events is correct**
 
 The endpoint allows getting a snapshot of a bookmaker event with active odds.
 
+Responses are gzip-compressed: send the `Accept-Encoding: gzip` header and decompress the response body, see [HTTP compression (gzip)](HTTP-compression-(API-v4)).
+
 ### Parameters
 
 The endpoint accepts two combinations of parameters to identify the bookmaker event:

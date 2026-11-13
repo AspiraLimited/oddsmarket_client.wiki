@@ -3,6 +3,8 @@
 * Live: `https://api-lv.oddsmarket.org/v4/leagues?sportId={sportId}&countryId={countryId}`
 * Prematch: `https://api-pr.oddsmarket.org/v4/leagues?sportId={sportId}&countryId={countryId}`
 
+Responses are gzip-compressed: send the `Accept-Encoding: gzip` header and decompress the response body, see [HTTP compression (gzip)](HTTP-compression-(API-v4)).
+
 | Name        | Description                                                                                                                                              | [Type](https://mariadb.com/kb/en/data-types/) | Required |
 |-------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------|----------|
 | sportId     | [Sport ID](Get-Sports-(API-v4))                                                                                                                          | SMALLINT                                      | *No      |

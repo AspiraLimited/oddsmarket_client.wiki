@@ -2,6 +2,8 @@ Data health request:
 * Live: `GET https://api-lv.oddsmarket.org/v4/data_health?apiKey={apiKey}&bookmakerId={bookmakerId}`
 * Prematch: `GET https://api-pr.oddsmarket.org/v4/data_health?apiKey={apiKey}&bookmakerId={bookmakerId}`
 
+Responses are gzip-compressed: send the `Accept-Encoding: gzip` header and decompress the response body, see [HTTP compression (gzip)](HTTP-compression-(API-v4)).
+
 ## Request parameters
 |Parameter|Description|[Type](https://mariadb.com/kb/en/data-types/)|Required|
 |---|---|---|---|
