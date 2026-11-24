@@ -244,7 +244,7 @@ Possible options for arbs sorting
 | errors           | Errors container                                                          | Map from error type (VARCHAR) to error message (TEXT)                                   |
 | events           | [Internal events](Get-Internal-Events-(API-v4)) container                 | Map from event ID (BIGINT) to [Event object](#event-object)                             |
 | leagues          | Leagues container                                                         | Map from league ID (INT) to [League object](#league-object)                             |
-| periods          | Periods container: map from period ID to map from sport ID to period name | Map from period ID (SMALLINT) to map from sport ID (SMALLINT) period name (VARCHAR)     |
+| periods          | Periods container: map from periodIdentifier to map from sport ID to period name | Map from periodIdentifier (SMALLINT) to map from sport ID (SMALLINT) period name (VARCHAR) |
 | sports           | Sports container                                                          | Map from sport ID (SMALLINT) to [Sport object](#sport-object)                           |
 
 ### Arb object

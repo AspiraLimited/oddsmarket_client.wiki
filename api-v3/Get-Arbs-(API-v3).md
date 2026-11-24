@@ -165,16 +165,6 @@ Possible options for arbs sorting
       "name": "FIFA - World Cup"
     }
   },
-  "periods": {
-    "4": {
-      "6": "Regular time",
-      "7": "Regular time"
-    },
-    "5": {
-      "6": "1st Period",
-      "7": "1st Half"
-    }
-  },
   "periodNames": {
     "0": {
       "7": "Regular time"

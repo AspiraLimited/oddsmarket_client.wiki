@@ -143,7 +143,7 @@ Example:
     "cmd":"fields", 
     "msg": {
         "BookmakerEvent": ["id", "bookmakerId", "active", "eventId", "name", "swapTeams", "currentScore", "startedAt", "sportId", "sportName", "leagueName", "rawId", "directLink", "updatedAt"],
-        "Odd":["id", "bookmakerEventId", "periodId", "periodIdentifier", "periodName", "betCombinationId", "betCombination", "marketAndBetTypeId", "marketAndBetTypeTitle", "marketAndBetTypeParameterValue", "playerId1", "playerName1", "playerId2", "playerName2", "active", "odd", "oddLay", "marketDepth", "directLink", "updatedAt"]
+        "Odd":["id", "bookmakerEventId", "periodIdentifier", "periodName", "betCombinationId", "betCombination", "marketAndBetTypeId", "marketAndBetTypeTitle", "marketAndBetTypeParameterValue", "playerId1", "playerName1", "playerId2", "playerName2", "active", "odd", "oddLay", "marketDepth", "directLink", "updatedAt"]
     }
 ```
 
@@ -217,7 +217,6 @@ Message contains array of "Odd" array-objects. Mapping of array position to fiel
 |--------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------|---------------|
 | id                             | ID of the outcome in our system                                                                                                                       | VARCHAR                                       ||
 | bookmakerEventId               | References BookmakerEvent object by it's "id" property                                                                                                | BIGINT                                        ||
-| periodId                       | Internal period ID. Being deprecated.                                                                                                                 | SMALLINT                                      | 4             |
 | periodIdentifier               | Identifies a period. One can [use periodIdentifier and sportId to generate own period names or do period name translation](Get-Period-Name-(API-v3)). | SMALLINT                                      | 2             |
 | periodName                     | Returns the period name how it is defined in our system.                                                                                              | VARCHAR                                       | match         |
 | ~~betCombinationId~~               | ~~Bet combination (outcome) ID. Being deprecated.~~                                                                                                       |||
