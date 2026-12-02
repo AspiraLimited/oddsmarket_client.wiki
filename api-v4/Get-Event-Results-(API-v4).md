@@ -1,3 +1,11 @@
+> **Deprecated.** The Event Results endpoints (`/v4/eventResults`, `/v4/eventResults/live/{eventId}`,
+> `/v4/eventResults/prematch/{eventId}`) are deprecated and will be removed in the future;
+> 
+> Please switch to
+> [Getting Event Final Scores (API v4)](Getting-Event-Final-Scores-(API-v4)). 
+> 
+> Should you have any questions, please contact the Oddsmarket Support team.
+
 Responses are gzip-compressed: send the `Accept-Encoding: gzip` header and decompress the response body, see [HTTP compression (gzip)](HTTP-compression-(API-v4)).
 
 1) Send REST GET request

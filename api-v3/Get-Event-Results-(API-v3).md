@@ -1,3 +1,7 @@
+> **Deprecated.** The legacy `/v1/eventResults` endpoint is no longer supported and may stop working at any time.
+> Its successor [`/v4/eventResults`](Get-Event-Results-(API-v4)) is deprecated as well. Please switch to
+> [Getting Event Final Scores (API v4)](Getting-Event-Final-Scores-(API-v4)).
+
 1) Send REST GET request 
 
 Request URL template: `https://api-mst.oddsmarket.org/v1/eventResults?apiKey={apiKey}&sportIds={sportIds}&leagueId={leagueId}&startedFrom={startedFrom}&startedTo={startedTo}`
