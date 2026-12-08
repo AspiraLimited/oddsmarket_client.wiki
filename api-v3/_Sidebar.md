@@ -12,9 +12,6 @@
 
 [Arbs REST API](Get-Arbs-(API-v3))
 
-[Event Results REST API (deprecated)](Get-Event-Results-(API-v3))
-
-
 ### REST dictionaries
 
 [MarketAndBetTypes](MarketAndBetType-dictionary-(API-v3))

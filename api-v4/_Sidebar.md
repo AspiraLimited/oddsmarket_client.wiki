@@ -25,8 +25,6 @@
 
 ### REST APIs - Historical data
 
-[Event Results REST API (deprecated)](Get-Event-Results-(API-v4))
-
 [Settlements REST API](Settlements-(API-v4))
 
 [Archive REST API](Archive-API-(API-v4))
