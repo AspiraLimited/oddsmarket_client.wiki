@@ -130,28 +130,6 @@ Internal error (HTTP status `500`):
 }
 ```
 
-## curl example
-
-```bash
-curl -X POST 'https://rmd.oddsmarket.org/api/v1/bets' \
-  -H 'X-API-Key: YOUR_API_KEY' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "betId": "1001",
-    "playerId": "77",
-    "placedAt": 1794492207000,
-    "rawEventId": "130",
-    "rawOutcomeId": "2302",
-    "eventMode": "LIVE",
-    "stake": 25.0,
-    "marketOutcomes": [
-      {"rawOutcomeId": "2302", "odds": 1.95},
-      {"rawOutcomeId": "2303", "odds": 3.4},
-      {"rawOutcomeId": "2304", "odds": 4.1}
-    ]
-  }'
-```
-
 ## Types
 
 ### MarketOutcome
