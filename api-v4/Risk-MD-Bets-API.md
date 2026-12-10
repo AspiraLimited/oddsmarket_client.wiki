@@ -104,8 +104,7 @@ Invalid fields (HTTP status `400`). The invalid fields of the request are listed
 }
 ```
 
-* Errors of any element of `marketOutcomes` are reported under the `marketOutcomes` key.
-* The texts in `message` and `fieldErrors` are intended for a developer. Do not parse them in your code.
+The texts in `message` and `fieldErrors` are intended for a developer. Do not parse them in your code.
 
 Empty body, invalid JSON or a `Content-Type` other than `application/json` (HTTP status `400`):
 
