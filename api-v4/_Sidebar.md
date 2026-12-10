@@ -23,6 +23,10 @@
 
 [Odds Comparison REST API](Odds-Comparison-(API-v4))
 
+### REST APIs - RMD (Risk MD)
+
+[RMD Bets API](RMD-Bets-API)
+
 ### REST APIs - Historical data
 
 [Settlements REST API](Settlements-(API-v4))
