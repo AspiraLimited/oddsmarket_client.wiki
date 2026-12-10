@@ -1,7 +1,6 @@
 ## RMD Bets API
 
-RMD (Risk MD) analyses a bookmaker's bets and helps its risk managers find sharp players: players who keep getting
-better odds than the market.
+RMD (Risk MD) analyses a bookmaker's bets and helps its risk managers find sharp players.
 
 RMD Bets API allows the bookmaker's system to send each accepted bet to RMD for this analysis in real time, instead of
 uploading bets files. One request carries one single bet.
