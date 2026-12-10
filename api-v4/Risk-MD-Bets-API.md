@@ -1,9 +1,9 @@
-## RMD Bets API
+## Risk MD Bets API
 
-RMD (Risk MD) analyses a bookmaker's bets and helps its risk managers find sharp players.
+Risk MD analyses a bookmaker's bets and helps its risk managers find sharp players.
 
-RMD Bets API allows the bookmaker's system to send each accepted bet to RMD for this analysis in real time, instead of
-uploading bets files. One request carries one single bet.
+Risk MD Bets API allows the bookmaker's system to send each accepted bet to Risk MD for this analysis in real time,
+instead of uploading bets files. One request carries one single bet.
 
 All requests must be authenticated using an API key in the `X-API-Key` HTTP header. Please contact your account
 manager to receive your personal API key.
@@ -75,10 +75,10 @@ Content-Type: application/json
 
 A successfully stored bet is confirmed with HTTP status `200` and an empty response body.
 
-A bet is stored only once per `betId`. When you send a `betId` that RMD has already stored for you, the response is
-the same `200`, and the bet stored first stays unchanged, even if the new request carries other data. This makes
-retries safe: if you received no response, or received `500`, send the same request again. `betId` values are compared
-ignoring letter case, so `aB1` and `Ab1` are the same bet.
+A bet is stored only once per `betId`. When you send a `betId` that Risk MD has already stored for you, the response is
+the same `200`, and the bet stored first stays unchanged, even if the new request carries other data. This makes retries
+safe: if you received no response, or received `500`, send the same request again. `betId` values are compared ignoring
+letter case, so `aB1` and `Ab1` are the same bet.
 
 ### Errors
 
