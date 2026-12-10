@@ -79,11 +79,11 @@ the same `200`, and the bet stored first stays unchanged, even if the new reques
 
 Every error response has a JSON body with the [Error](#error) object.
 
-| HTTP status | Description                                                                                          | What to do                                                           |
-|-------------|------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------|
-| 400         | The request cannot be read as a bet, or some of its fields are missing or invalid. Nothing is stored | Fix the request. Sending the same request again gives the same error |
-| 401         | The `X-API-Key` header is missing, or the API key is unknown. Nothing is stored                      | Check your API key                                                   |
-| 500         | The bet was not stored because of an internal error                                                  | Send the same request again later                                    |
+| HTTP status | Description                                                                                          |
+|-------------|------------------------------------------------------------------------------------------------------|
+| 400         | The request cannot be read as a bet, or some of its fields are missing or invalid. Nothing is stored |
+| 401         | The `X-API-Key` header is missing, or the API key is unknown. Nothing is stored                      |
+| 500         | The bet was not stored because of an internal error. Send the same request again later               |
 
 Invalid fields (HTTP status `400`). All invalid fields of the request are listed in one response:
 
