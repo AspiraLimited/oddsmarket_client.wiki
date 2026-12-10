@@ -57,7 +57,7 @@ Content-Type: application/json
 | rawEventId     | ID of the event in your system. Maximum 255 characters                                                                                        | VARCHAR                                       | Yes      |
 | rawOutcomeId   | ID of the outcome the bet was placed on, in your system. Maximum 255 characters                                                               | VARCHAR                                       | Yes      |
 | eventMode      | Either `LIVE` or `PREMATCH`, in capital letters: whether the bet was accepted on a live or on a prematch event                                | VARCHAR                                       | Yes      |
-| marketOutcomes | Outcomes of the bet's market with the odds you offered when you accepted the bet. Must contain at least the outcome the bet was placed on     | [MarketOutcome](#marketoutcome)[]             | Yes      |
+| marketOutcomes | All outcomes of the bet's market, including the outcome the bet was placed on, with the odds you offered when you accepted the bet            | [MarketOutcome](#marketoutcome)[]             | Yes      |
 | stake          | Stake of the bet. Must be `0` or greater, use `0` for a free bet. May be omitted if you do not share stakes                                   | FLOAT                                         | No       |
 
 * Only single bets are accepted. Split a combo bet into its single bets and send each of them with its own `betId`.
