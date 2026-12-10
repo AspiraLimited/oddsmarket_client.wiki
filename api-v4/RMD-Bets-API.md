@@ -4,10 +4,7 @@ RMD Bets API allows a bookmaker's system to send each accepted bet to RMD (Risk 
 uploading bets files. One request carries one single bet.
 
 All requests must be authenticated using an API key in the `X-API-Key` HTTP header. Please contact your account
-manager to receive your personal API key. This key is issued for RMD only: it is not the Oddsmarket `apiKey` used by
-the other APIs of this wiki, and it is never sent as a query parameter.
-
-RMD Bets API is versioned separately from Oddsmarket API v4. Its current version is `v1`.
+manager to receive your personal API key.
 
 ### Base URL
 
