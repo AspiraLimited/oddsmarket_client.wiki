@@ -85,7 +85,7 @@ Every error response has a JSON body with the [Error](#error) object.
 | 401         | The `X-API-Key` header is missing, or the API key is unknown. Nothing is stored                      |
 | 500         | The bet was not stored because of an internal error. Send the same request again later               |
 
-Invalid fields (HTTP status `400`). All invalid fields of the request are listed in one response:
+Invalid fields (HTTP status `400`). The invalid fields of the request are listed in `fieldErrors`:
 
 ```json
 {
@@ -104,8 +104,6 @@ Invalid fields (HTTP status `400`). All invalid fields of the request are listed
 }
 ```
 
-* A value of a wrong JSON type (for example, `placedAt` sent as `"2026-11-12T14:03:27Z"`) is reported alone. The
-  other invalid fields of the same request are reported after this value is fixed.
 * Errors of any element of `marketOutcomes` are reported under the `marketOutcomes` key.
 * The texts in `message` and `fieldErrors` are intended for a developer. Do not parse them in your code.
 
