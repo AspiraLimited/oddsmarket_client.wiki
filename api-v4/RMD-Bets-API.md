@@ -1,6 +1,9 @@
 ## RMD Bets API
 
-RMD Bets API allows a bookmaker's system to send each accepted bet to RMD (Risk MD) in real time, instead of
+RMD (Risk MD) analyses a bookmaker's bets and helps its risk managers find sharp players: players who keep getting
+better odds than the market.
+
+RMD Bets API allows the bookmaker's system to send each accepted bet to RMD for this analysis in real time, instead of
 uploading bets files. One request carries one single bet.
 
 All requests must be authenticated using an API key in the `X-API-Key` HTTP header. Please contact your account
