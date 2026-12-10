@@ -64,8 +64,7 @@ Content-Type: application/json
 * Send each bet right after you accept it. The API is designed for real-time delivery, one bet per request.
 * Send in `marketOutcomes` every outcome of the market the bet was placed on, including the outcome of the bet itself
   (`rawOutcomeId`). For example, for a bet on the home win in a 1X2 market send the home win, the draw and the away
-  win. A request without the bet's own outcome is rejected. The API does not detect other missing outcomes, so make
-  sure that the list is complete.
+  win.
 * The odds of the bet are the `odds` of its own outcome in `marketOutcomes`. There is no separate field for them.
 * Each `rawOutcomeId` may appear in `marketOutcomes` only once.
 * A blank string in a required field is rejected like a missing value.
