@@ -68,7 +68,6 @@ Content-Type: application/json
 * The odds of the bet are the `odds` of its own outcome in `marketOutcomes`. There is no separate field for them.
 * Each `rawOutcomeId` may appear in `marketOutcomes` only once.
 * A blank string in a required field is rejected like a missing value.
-* Fields that are not listed in the table above are ignored.
 
 ### Response
 
