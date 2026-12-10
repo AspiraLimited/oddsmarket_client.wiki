@@ -73,9 +73,7 @@ Content-Type: application/json
 A successfully stored bet is confirmed with HTTP status `200` and an empty response body.
 
 A bet is stored only once per `betId`. When you send a `betId` that Risk MD has already stored for you, the response is
-the same `200`, and the bet stored first stays unchanged, even if the new request carries other data. This makes retries
-safe: if you received no response, or received `500`, send the same request again. `betId` values are compared ignoring
-letter case, so `aB1` and `Ab1` are the same bet.
+the same `200`, and the bet stored first stays unchanged, even if the new request carries other data.
 
 ### Errors
 
