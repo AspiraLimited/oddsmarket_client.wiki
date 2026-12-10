@@ -25,24 +25,24 @@ X-API-Key: YOUR_API_KEY
 Content-Type: application/json
 
 {
-  "betId": "B-1001",
-  "playerId": "P-77",
+  "betId": "1001",
+  "playerId": "77",
   "placedAt": 1794492207000,
-  "rawEventId": "ev-55012",
-  "rawOutcomeId": "oc-9931",
+  "rawEventId": "130",
+  "rawOutcomeId": "2302",
   "eventMode": "LIVE",
   "stake": 25.0,
   "marketOutcomes": [
     {
-      "rawOutcomeId": "oc-9931",
+      "rawOutcomeId": "2302",
       "odds": 1.95
     },
     {
-      "rawOutcomeId": "oc-9932",
+      "rawOutcomeId": "2303",
       "odds": 3.4
     },
     {
-      "rawOutcomeId": "oc-9933",
+      "rawOutcomeId": "2304",
       "odds": 4.1
     }
   ]
@@ -145,17 +145,17 @@ curl -X POST 'https://rmd.oddsmarket.org/api/v1/bets' \
   -H 'X-API-Key: YOUR_API_KEY' \
   -H 'Content-Type: application/json' \
   -d '{
-    "betId": "B-1001",
-    "playerId": "P-77",
+    "betId": "1001",
+    "playerId": "77",
     "placedAt": 1794492207000,
-    "rawEventId": "ev-55012",
-    "rawOutcomeId": "oc-9931",
+    "rawEventId": "130",
+    "rawOutcomeId": "2302",
     "eventMode": "LIVE",
     "stake": 25.0,
     "marketOutcomes": [
-      {"rawOutcomeId": "oc-9931", "odds": 1.95},
-      {"rawOutcomeId": "oc-9932", "odds": 3.4},
-      {"rawOutcomeId": "oc-9933", "odds": 4.1}
+      {"rawOutcomeId": "2302", "odds": 1.95},
+      {"rawOutcomeId": "2303", "odds": 3.4},
+      {"rawOutcomeId": "2304", "odds": 4.1}
     ]
   }'
 ```
