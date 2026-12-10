@@ -10,12 +10,12 @@ manager to receive your personal API key.
 
 ### Base URL
 
-* `https://rmd.oddsmarket.org`
+* <https://rmd.oddsmarket.org>
 
 ### OpenAPI
 
-* Swagger UI: `https://rmd.oddsmarket.org/swagger-ui.html`
-* OpenAPI document (JSON): `https://rmd.oddsmarket.org/v3/api-docs`
+* Swagger UI: <https://rmd.oddsmarket.org/swagger-ui.html>
+* OpenAPI document (JSON): <https://rmd.oddsmarket.org/v3/api-docs>
 
 ## Send a bet
 
